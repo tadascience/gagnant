@@ -122,3 +122,73 @@ test_that("tools are checked", {
   expect_equal(add(1, 2), 3)
   expect_output(print(weather()), "get_weather\\(city\\)")
 })
+
+test_that("arguments are described from the function", {
+  f <- function(city, days = 3L, ratio = -0.5, all = TRUE, unit = c("c", "f"), at = c(1, -2), note = NULL, ...) NULL
+  schema <- tool_info(tool_function(f, "d"))$parameters
+  expect_equal(schema$required, list("city"))
+  expect_false(schema$additionalProperties)
+  expect_equal(schema$properties, list(
+    city = list(type = "string"),
+    days = list(type = "integer"),
+    ratio = list(type = "number"),
+    all = list(type = "boolean"),
+    unit = list(type = "string", enum = list("c", "f")),
+    at = list(type = "array", items = list(type = "number")),
+    note = list(type = "string")
+  ))
+
+  none <- function() 1
+  expect_equal(as.character(jsonlite::toJSON(tool_info(tool_function(none, "d"))$parameters, auto_unbox = TRUE)),
+    '{"type":"object","properties":{},"additionalProperties":false}')
+})
+
+test_that("descriptions choose what the model can use", {
+  tool <- tool_function(get_weather, "Current weather", list(city = "A city"))
+  schema <- tool_info(tool)$parameters
+  expect_equal(schema$properties, list(city = list(type = "string", description = "A city")))
+  expect_warning(
+    out <- chat_tool_results(resp_chat(json(asks('{"city":"Lyon","secret":"yes"}'))), tool),
+    class = "gagnant_warning_tool_failed"
+  )
+  expect_match(out$results$content, "Unknown arguments: secret")
+  expect_equal(tool_info(tool_function(get_weather, "d", c(city = "A city")))$parameters, schema)
+
+  add <- function(x, y = 1, type = "a") x + y
+  tool <- tool_function(add, "Adds", list(
+    x = list(type = "number", description = "First"),
+    y = list(minimum = 0),
+    type = "Kind"
+  ))
+  expect_equal(tool_info(tool)$parameters$properties, list(
+    x = list(type = "number", description = "First"),
+    y = list(type = "number", minimum = 0),
+    type = list(type = "string", description = "Kind")
+  ))
+  expect_output(print(tool), "* x: number, required. First\n* y: number\n* type: string. Kind", fixed = TRUE)
+})
+
+test_that("a JSON schema is sent as it is", {
+  list_schema <- list(type = "object", properties = list(city = list(type = "string")), required = "city")
+  expected <- tool_info(weather())$parameters
+  expect_null(expected$additionalProperties)
+  expect_equal(tool_info(tool_function(get_weather, "d", list_schema))$parameters, expected)
+  expect_equal(tool_info(tool_function(get_weather, "d", jsonlite::toJSON(list_schema, auto_unbox = TRUE)))$parameters, expected)
+})
+
+test_that("describing a function does not run its defaults", {
+  ran <- FALSE
+  f <- function(x = {ran <<- TRUE}) x
+  expect_error(tool_function(f, "d"), "does not tell its type")
+  expect_false(ran)
+  expect_equal(tool_info(tool_function(f, "d", list(x = list(type = "string"))))$parameters$properties$x, list(type = "string"))
+  g <- function(x = NA) x
+  expect_error(tool_function(g, "d"), "does not tell its type")
+})
+
+test_that("descriptions are checked", {
+  expect_error(tool_function(get_weather, "d", list(town = "A town", city = "A city")), "town")
+  expect_error(tool_function(get_weather, "d", list(secret = "A secret")), "must have city")
+  expect_error(tool_function(get_weather, "d", list("A city")), "named list")
+  expect_error(tool_function(get_weather, "d", list(city = 1)), "must be a description")
+})

@@ -153,8 +153,22 @@ for the last three. A sentence that is not in the document would have
 ### Let the model call R functions
 
 With `tool_function()`, a model can ask for an R function to be called.
-It only asks: you see the call, and decide whether to run it. See
-`?chat_tools`.
+It only asks: you see the call, and decide whether to run it. The types
+of the arguments come from the function, so you only describe what they
+mean:
+
+``` r
+get_forecast <- function(city, days = 3L, unit = c("celsius", "fahrenheit")) {
+  # ...
+}
+
+forecast <- tool_function(
+  get_forecast, "Weather forecast for a city",
+  parameters = list(city = "A city, such as Lyon", days = "From 1 to 7", unit = "Unit")
+)
+```
+
+A JSON schema works too, as a string or a list. See `?chat_tools`.
 
 `tool_ocr()` is such a tool, for a model to read the documents of a
 folder:

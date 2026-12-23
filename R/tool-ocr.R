@@ -99,16 +99,12 @@ tool_ocr <- function(dir, ..., max_pages = 20) {
       "Without a path, list the documents that can be read."
     ),
     parameters = list(
-      type = "object",
-      properties = list(
-        path = list(type = "string", description = "Path of the document, as given by the list"),
-        pages = list(
-          type = "array",
-          items = list(type = "integer"),
-          description = paste0("Pages to read, counted from 1, at most ", max_pages, ". By default, the first ones.")
-        )
-      ),
-      additionalProperties = FALSE
+      path = "Path of the document, as given by the list",
+      pages = list(
+        type = "array",
+        items = list(type = "integer"),
+        description = paste0("Pages to read, counted from 1, at most ", max_pages, ". By default, the first ones.")
+      )
     )
   )
 }
