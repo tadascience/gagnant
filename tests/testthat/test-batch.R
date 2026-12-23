@@ -160,3 +160,12 @@ test_that("mistakes are found before anything is sent", {
   expect_error(batch_create(list("a"), "/v1/embeddings", "m"), "named list")
   expect_error(batch_get(1), "must be a job")
 })
+
+test_that("an error that is JSON gives its message", {
+  error <- function(message) answer_error(list(error = list(message = message), response = list(status_code = 400)), "SUCCESS")
+  expect_equal(error('{"object":"error","message":"File could not be fetched","code":"3310"}'), "File could not be fetched")
+  body <- '{"object":"error","message":"File could not be fetched"}'
+  expect_equal(answer_error(list(response = list(status_code = 400, body = body)), "SUCCESS"), "File could not be fetched")
+  expect_equal(error("{not JSON"), "{not JSON")
+  expect_equal(error('{"code":"3310"}'), '{"code":"3310"}')
+})

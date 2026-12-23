@@ -353,7 +353,13 @@ answer_error <- function(answer, status) {
   if (is.null(message) && is.list(body)) {
     message <- format_error_message(body[["message"]] %||% body[["detail"]] %||% body[["error"]])
   }
-  message %||% (if (is_string(body)) body) %||% paste("HTTP", code)
+  message <- message %||% (if (is_string(body)) body) %||% paste("HTTP", code)
+  # the error of the endpoint can be JSON in a string
+  if (startsWith(message, "{")) {
+    parsed <- tryCatch(jsonlite::parse_json(message), error = function(cnd) NULL)
+    message <- format_error_message(parsed) %||% message
+  }
+  message
 }
 
 # The same objects as without a batch.
