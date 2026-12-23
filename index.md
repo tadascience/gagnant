@@ -174,8 +174,9 @@ forecast <- tool_function(
 When the function does not tell the type of an argument, use the fields
 of a JSON schema for it, such as
 `list(type = "number", description = "In euros")`. A complete JSON
-schema works too. See
-[`?chat_tools`](https://tada.science/gagnant/reference/chat_tools.md).
+schema works too. An
+[article](https://tada.science/gagnant/articles/tools.html) has
+examples.
 
 [`tool_ocr()`](https://tada.science/gagnant/reference/tool_ocr.md) is
 such a tool, for a model to read the documents of a folder:
