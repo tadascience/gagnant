@@ -14,6 +14,36 @@
 #' The model may then ask for more calls: repeat the last step until
 #' `chat_tool_calls()` has no rows.
 #'
+#' @section Arguments of a tool:
+#' `tool_function()` finds the type of each argument in its default value, without
+#' running any code. An argument without a default is required.
+#'
+#' | In the function | For the model |
+#' |---|---|
+#' | `x` | text, required |
+#' | `x = "a"`, `x = NULL` | text |
+#' | `x = 1L` | whole number |
+#' | `x = 0.5` | number |
+#' | `x = TRUE` | true or false |
+#' | `x = c("a", "b")` | one of these, as with [match.arg()] |
+#'
+#' When this is not right, give a list with the type instead of the description:
+#' `list(type = "dbl", description = "Price in euros")`. This is needed for a number
+#' without a default, and for other defaults, such as `Sys.Date()` or `c(1, 2)`. The
+#' list can have other fields of a JSON schema, such as `enum` or `minimum`. The types
+#' are:
+#'
+#' * `"character"`, `"string"`, `"str"` or `"chr"`
+#' * `"integer"` or `"int"`
+#' * `"numeric"`, `"number"`, `"double"` or `"dbl"`
+#' * `"logical"`, `"boolean"`, `"bool"` or `"lgl"`
+#'
+#' An argument is **a single value, unless its type ends with `[]`**: with `"int[]"`,
+#' the function receives a vector of whole numbers. `enum` then has the possible
+#' elements. Print the tool to see the result.
+#'
+#' The model cannot use the arguments that a list of descriptions leaves out.
+#'
 #' @section Safety:
 #' The model chooses the arguments, and what it has read can influence it, such as
 #' instructions hidden in a document. Look at `chat_tool_calls()` before running
@@ -38,9 +68,12 @@
 #'   when it comes from [ocr()], and as JSON otherwise.
 #' @param description What the function does, and when to use it. The model
 #'   chooses from this.
-#' @param parameters The arguments of the function, as a
-#'   [JSON schema](https://json-schema.org) of type object: a string of JSON, or
-#'   the same as an R list. `NULL` for a function without arguments.
+#' @param parameters What the arguments are, for the model. One of:
+#'   * a named list with a description for each argument that the model can use. The
+#'     rest comes from the function: see below.
+#'   * `NULL`, for all the arguments of the function, without descriptions.
+#'   * a [JSON schema](https://json-schema.org) of type object: a string of JSON, or
+#'     the same as an R list. It is sent as it is.
 #' @param name The name of the tool for the model. By default, the name of the
 #'   function.
 #' @param x A result of [chat_complete()], or a conversation from
@@ -60,14 +93,28 @@
 #'
 #' @name chat_tools
 #' @examplesIf FALSE
-#' get_weather <- function(city) paste("Heavy rain in", city)
+#' get_weather <- function(city, unit = c("celsius", "fahrenheit")) {
+#'   unit <- match.arg(unit)
+#'   paste("Heavy rain in", city, "and 12 degrees", unit)
+#' }
 #'
+#' weather <- tool_function(
+#'   get_weather,
+#'   description = "Current weather in a city",
+#'   parameters = list(city = "Name of the city", unit = "Unit of the temperature")
+#' )
+#' weather
+#'
+#' # the same, with a JSON schema
 #' weather <- tool_function(
 #'   get_weather,
 #'   description = "Current weather in a city",
 #'   parameters = r"({
 #'     "type": "object",
-#'     "properties": {"city": {"type": "string"}},
+#'     "properties": {
+#'       "city": {"type": "string", "description": "Name of the city"},
+#'       "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+#'     },
 #'     "required": ["city"]
 #'   })"
 #' )
@@ -101,7 +148,10 @@ tool_function <- function(fn, description, parameters = NULL, name = NULL) {
     )
   }
 
-  parameters <- check_schema(parameters %||% list(type = "object", properties = list()), "parameters")
+  if (!is_schema(parameters)) {
+    parameters <- signature_schema(fn, parameters, name)
+  }
+  parameters <- check_schema(parameters, "parameters")
   unknown <- setdiff(names(parameters$properties), names(formals(args(fn))))
   if (length(unknown) && !"..." %in% names(formals(args(fn)))) {
     cli::cli_abort("{.arg parameters} has {.field {unknown}}, which {.fn {name}} does not have as {?an argument/arguments}.")
@@ -112,6 +162,151 @@ tool_function <- function(fn, description, parameters = NULL, name = NULL) {
     tool = list(name = name, description = description, parameters = parameters),
     class = c("gagnant_tool", "function")
   )
+}
+
+# A string is JSON. A list is a schema when its type is "object": otherwise its names
+# are arguments.
+is_schema <- function(x) {
+  (is_string(x) && is.null(names(x))) || (is.list(x) && identical(x[["type"]], "object"))
+}
+
+# The schema of the arguments of a function, from their default values.
+signature_schema <- function(fn, described = NULL, name, error_call = caller_env()) {
+  arguments <- as.list(formals(args(fn)))
+  dots <- "..." %in% names(arguments)
+  arguments <- arguments[names(arguments) != "..."]
+  required <- names(arguments)[vapply(arguments, is_missing, NA)]
+
+  if (is.null(described)) {
+    described <- set_names(vector("list", length(arguments)), names(arguments))
+  }
+  if (is.character(described)) {
+    described <- as.list(described)
+  }
+  if (!is_bare_list(described) || (length(described) && !is_named(described)) || anyDuplicated(names(described))) {
+    cli::cli_abort(
+      "{.arg parameters} must be a named list with a description for each argument, or a JSON schema.",
+      call = error_call
+    )
+  }
+  unknown <- setdiff(names(described), names(arguments))
+  if (length(unknown) && !dots) {
+    cli::cli_abort(
+      "{.arg parameters} has {.field {unknown}}, which {.fn {name}} does not have as {?an argument/arguments}.",
+      call = error_call
+    )
+  }
+  hidden <- setdiff(required, names(described))
+  if (length(hidden)) {
+    cli::cli_abort(
+      "{.arg parameters} must have {.field {hidden}}: {.fn {name}} needs {?it/them}.",
+      call = error_call
+    )
+  }
+
+  properties <- lapply(set_names(names(described) %||% character()), function(argument) {
+    given <- described[[argument]]
+    if (is_string(given)) given <- list(description = as.character(given))
+    if (!is.null(given) && !(is_bare_list(given) && is_named(given))) {
+      cli::cli_abort(
+        "{.field {argument}} in {.arg parameters} must be a description, or a named list.",
+        call = error_call
+      )
+    }
+    given <- expand_type(given, argument, error_call = error_call)
+    if (any(c("type", "enum", "const", "anyOf", "oneOf", "allOf", "$ref") %in% names(given))) {
+      return(given)
+    }
+    type <- if (argument %in% c(required, unknown)) list(type = "string") else default_type(arguments[[argument]])
+    if (is.null(type)) {
+      cli::cli_abort(
+        c(
+          "The default value of {.field {argument}} does not tell its type.",
+          i = "Give it in {.arg parameters}, such as {.code {argument} = list(type = \"string\")}, or {.code \"string[]\"} for several values."
+        ),
+        call = error_call
+      )
+    }
+    c(type, given)
+  })
+  schema <- list(type = "object", properties = properties, additionalProperties = FALSE)
+  if (length(required)) schema$required <- as.list(required)
+  schema
+}
+
+# The type that a default value shows, or NULL. Only constants are looked at, alone or
+# in c(): describing a function must not run code.
+default_type <- function(x) {
+  if (is.null(x)) {
+    return(list(type = "string"))
+  }
+  if (is_call(x, "c") && length(x) > 1) {
+    values <- lapply(as.list(x)[-1], default_constant)
+    if (any(vapply(values, is.null, NA))) {
+      return(NULL)
+    }
+    x <- unlist(values, use.names = FALSE)
+  } else {
+    x <- default_constant(x)
+  }
+  if (is.null(x) || identical(x, NA)) {
+    return(NULL)
+  }
+  type <- switch(typeof(x), character = "string", integer = "integer", double = "number", logical = "boolean")
+  if (is.null(type)) {
+    return(NULL)
+  }
+  if (length(x) == 1) {
+    list(type = type)
+  } else if (type == "string") {
+    list(type = type, enum = as.list(x))
+  }
+}
+
+# The types of JSON schemas, and the names that R users give them.
+schema_types <- c(
+  string = "string", str = "string", chr = "string", character = "string",
+  integer = "integer", int = "integer",
+  number = "number", numeric = "number", double = "number", dbl = "number",
+  boolean = "boolean", bool = "boolean", logical = "boolean", lgl = "boolean",
+  array = "array", object = "object", null = "null"
+)
+
+# "int[]" is an array of integers. The fields that are not about the array, such as
+# `enum`, are about its elements.
+expand_type <- function(x, argument, error_call = caller_env()) {
+  if (is.null(x[["type"]])) {
+    return(x)
+  }
+  given <- unlist(x[["type"]])
+  several <- is_string(given) && endsWith(given, "[]")
+  type <- if (several) sub("[]", "", given, fixed = TRUE) else given
+  if (!is.character(type) || !all(type %in% names(schema_types))) {
+    cli::cli_abort(
+      c(
+        "{.field {argument}} in {.arg parameters} has an unknown type: {.val {given}}.",
+        i = "See {.help gagnant::tool_function} for the types."
+      ),
+      call = error_call
+    )
+  }
+  x$type <- unname(schema_types[type])
+  if (!several) {
+    return(x)
+  }
+  if ("items" %in% names(x)) {
+    cli::cli_abort("{.field {argument}} in {.arg parameters} has both {.val {given}} and {.field items}.", call = error_call)
+  }
+  about_array <- names(x) %in% c("description", "title", "default", "examples", "minItems", "maxItems", "uniqueItems")
+  c(list(type = "array", items = x[!about_array]), x[about_array])
+}
+
+# A constant, which can be a negative number.
+default_constant <- function(x) {
+  if (is_call(x, "-", n = 1) && is.numeric(x[[2]])) {
+    return(-x[[2]])
+  }
+  if (is.atomic(x) && length(x) == 1) x
 }
 
 tool_info <- function(tool) {
@@ -275,11 +470,31 @@ parse_arguments <- function(x) {
   if (is.list(parsed) && !is.data.frame(parsed) && (length(parsed) == 0 || is_named(parsed))) parsed else x
 }
 
+property_type <- function(x, one = "one of") {
+  if (identical(x[["type"]], "array") && is.list(x[["items"]])) {
+    if (length(x[["items"]][["enum"]])) {
+      return(property_type(x[["items"]], "several of"))
+    }
+    return(paste0(property_type(x[["items"]]), "[]"))
+  }
+  if (length(x[["enum"]])) {
+    return(paste(one, paste(vapply(x[["enum"]], function(value) as.character(jsonlite::toJSON(value, auto_unbox = TRUE, null = "null")), ""), collapse = ", ")))
+  }
+  type <- paste(unlist(x[["type"]]), collapse = " or ")
+  if (nzchar(type)) type else "any"
+}
+
 #' @export
 print.gagnant_tool <- function(x, ...) {
   info <- tool_info(x)
   cat("<gagnant_tool> ", info$name, "(", paste(names(info$parameters$properties), collapse = ", "), ")\n", sep = "")
   cat(info$description, "\n", sep = "")
+  properties <- info$parameters$properties
+  for (name in names(properties)) {
+    required <- if (name %in% unlist(info$parameters$required)) ", required"
+    description <- properties[[name]][["description"]]
+    cat("* ", name, ": ", property_type(properties[[name]]), required, if (is_string(description)) paste0(". ", description), "\n", sep = "")
+  }
   invisible(x)
 }
 

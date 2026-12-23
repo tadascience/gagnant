@@ -20,9 +20,14 @@ when it comes from \code{\link[=ocr]{ocr()}}, and as JSON otherwise.}
 \item{description}{What the function does, and when to use it. The model
 chooses from this.}
 
-\item{parameters}{The arguments of the function, as a
-\href{https://json-schema.org}{JSON schema} of type object: a string of JSON, or
-the same as an R list. \code{NULL} for a function without arguments.}
+\item{parameters}{What the arguments are, for the model. One of:
+\itemize{
+\item a named list with a description for each argument that the model can use. The
+rest comes from the function: see below.
+\item \code{NULL}, for all the arguments of the function, without descriptions.
+\item a \href{https://json-schema.org}{JSON schema} of type object: a string of JSON, or
+the same as an R list. It is sent as it is.
+}}
 
 \item{name}{The name of the tool for the model. By default, the name of the
 function.}
@@ -60,6 +65,39 @@ them to \code{\link[=chat_complete]{chat_complete()}}, without a prompt, for the
 The model may then ask for more calls: repeat the last step until
 \code{chat_tool_calls()} has no rows.
 }
+\section{Arguments of a tool}{
+
+\code{tool_function()} finds the type of each argument in its default value, without
+running any code. An argument without a default is required.\tabular{ll}{
+   In the function \tab For the model \cr
+   \code{x} \tab text, required \cr
+   \code{x = "a"}, \code{x = NULL} \tab text \cr
+   \code{x = 1L} \tab whole number \cr
+   \code{x = 0.5} \tab number \cr
+   \code{x = TRUE} \tab true or false \cr
+   \code{x = c("a", "b")} \tab one of these, as with \code{\link[=match.arg]{match.arg()}} \cr
+}
+
+
+When this is not right, give a list with the type instead of the description:
+\code{list(type = "dbl", description = "Price in euros")}. This is needed for a number
+without a default, and for other defaults, such as \code{Sys.Date()} or \code{c(1, 2)}. The
+list can have other fields of a JSON schema, such as \code{enum} or \code{minimum}. The types
+are:
+\itemize{
+\item \code{"character"}, \code{"string"}, \code{"str"} or \code{"chr"}
+\item \code{"integer"} or \code{"int"}
+\item \code{"numeric"}, \code{"number"}, \code{"double"} or \code{"dbl"}
+\item \code{"logical"}, \code{"boolean"}, \code{"bool"} or \code{"lgl"}
+}
+
+An argument is \strong{a single value, unless its type ends with \verb{[]}}: with \code{"int[]"},
+the function receives a vector of whole numbers. \code{enum} then has the possible
+elements. Print the tool to see the result.
+
+The model cannot use the arguments that a list of descriptions leaves out.
+}
+
 \section{Safety}{
 
 The model chooses the arguments, and what it has read can influence it, such as
@@ -85,14 +123,28 @@ for each call, with the \code{id} from \code{chat_tool_calls()}:
 
 \examples{
 \dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_weather <- function(city) paste("Heavy rain in", city)
+get_weather <- function(city, unit = c("celsius", "fahrenheit")) {
+  unit <- match.arg(unit)
+  paste("Heavy rain in", city, "and 12 degrees", unit)
+}
 
+weather <- tool_function(
+  get_weather,
+  description = "Current weather in a city",
+  parameters = list(city = "Name of the city", unit = "Unit of the temperature")
+)
+weather
+
+# the same, with a JSON schema
 weather <- tool_function(
   get_weather,
   description = "Current weather in a city",
   parameters = r"({
     "type": "object",
-    "properties": {"city": {"type": "string"}},
+    "properties": {
+      "city": {"type": "string", "description": "Name of the city"},
+      "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+    },
     "required": ["city"]
   })"
 )
