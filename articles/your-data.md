@@ -121,12 +121,28 @@ These settings are in your Mistral account, not in gagnant:
   cover](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention)
   files, batches, conversations and libraries, nor models in preview. As
   [`ocr()`](https://tada.science/gagnant/reference/ocr.md) uploads local
-  files, they are outside of it until they are deleted.
-- **Region.** gagnant uses `api.mistral.ai`, and Mistral does not commit
-  to a place for its requests. Mistral also has [endpoints for the
-  European Union and the United
-  States](https://docs.mistral.ai/inference/regional-inference), which
-  gagnant cannot use yet.
+  files, they are outside of it until they are deleted, except with
+  `MISTRAL_REGION`.
+- **Region.** By default, gagnant uses `api.mistral.ai`, and Mistral
+  does not commit to a place for its requests. See the next section.
+
+## In the European Union or in the United States
+
+With the `MISTRAL_REGION` environment variable, all the requests go to
+an address where the models run in one region, `"eu"` or `"us"`:
+
+``` r
+
+Sys.setenv(MISTRAL_REGION = "eu")
+```
+
+Nothing is then sent to another address: what is not available in the
+region is an error.
+[`ocr()`](https://tada.science/gagnant/reference/ocr.md) puts local
+documents in its requests, so nothing is uploaded. What Mistral has to
+keep, such as conversations, libraries and search indexes, is not
+available. The [help](https://tada.science/gagnant/reference/regions.md)
+has the details.
 
 ## To send less
 

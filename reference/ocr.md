@@ -111,6 +111,10 @@ gives the identifier of the file, for
 Meanwhile, only you can see the file. If R stops before the file is
 deleted, Mistral deletes it after an hour.
 
+With the `MISTRAL_REGION` environment variable, nothing is uploaded: the
+document is in the request. See
+[regions](https://tada.science/gagnant/reference/regions.md).
+
 A file that you uploaded yourself with
 [`file_upload()`](https://tada.science/gagnant/reference/files.md) is
 never deleted.

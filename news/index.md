@@ -33,5 +33,8 @@ First version.
   [`code_complete()`](https://tada.science/gagnant/reference/code_complete.md),
   and check texts with
   [`moderate()`](https://tada.science/gagnant/reference/moderate.md).
+- Process data in the European Union or in the United States with
+  `MISTRAL_REGION`: see
+  [`?regions`](https://tada.science/gagnant/reference/regions.md).
 - Keep files, conversations, libraries, prompts and skills at Mistral,
   and run workflows.

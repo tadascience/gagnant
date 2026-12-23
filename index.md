@@ -22,6 +22,10 @@ pak::pak("tadascience/gagnant")
 gagnant needs an API key from Mistral, in the `MISTRAL_API_KEY`
 environment variable.
 
+To have your data processed in the European Union or in the United
+States, set `MISTRAL_REGION` to `eu` or `us`: see
+[`?regions`](https://tada.science/gagnant/reference/regions.md).
+
 ## From a scanned PDF to a chat
 
 [`ocr()`](https://tada.science/gagnant/reference/ocr.md) reads a

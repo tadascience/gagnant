@@ -162,3 +162,8 @@ Stored at Mistral, with versions. Experimental.
 
 - [`models()`](https://tada.science/gagnant/reference/models.md) : List
   the available models
+
+## Settings
+
+- [`regions`](https://tada.science/gagnant/reference/regions.md) :
+  Process data in the European Union or in the United States

@@ -45,14 +45,6 @@ or combine several operations, such as
 | Administration | 84 | Users, workspaces, API keys, spending and billing. Rarely done from R. |
 | Others | 4 | Ingestion pipelines and watermarks. |
 
-## Addresses in the European Union and the United States
-
-gagnant sends its requests to `api.mistral.ai`. Mistral also has
-[addresses that process requests in the European Union or in the United
-States](https://docs.mistral.ai/inference/regional-inference), which
-gagnant cannot use yet. See [where your data
-goes](https://tada.science/gagnant/articles/your-data.md).
-
 ## Something is missing
 
 If you need one of these, [open an
