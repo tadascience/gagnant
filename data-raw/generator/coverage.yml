@@ -1,0 +1,125 @@
+# The parts of the API, for the coverage table. In each part:
+#
+# path: a regular expression, for the paths of the operations. The first part that
+#   matches is used
+# functions: the handwritten functions, with the operations that they use. The generated
+#   ones are in overrides.yml
+# note: what is left out, and why
+
+- part: Chat
+  path: ^/v1/chat/completions
+  functions:
+    chat_complete: POST /v1/chat/completions
+- part: OCR
+  path: ^/v1/ocr
+  functions:
+    ocr: POST /v1/ocr
+- part: Files
+  path: ^/v1/files
+  functions:
+    file_upload: POST /v1/files
+    file_list: GET /v1/files
+    file_get: GET /v1/files/{file_id}
+    file_delete: DELETE /v1/files/{file_id}
+    file_download: GET /v1/files/{file_id}/content
+    file_url: GET /v1/files/{file_id}/url
+- part: Models
+  path: ^/v1/(models|fine_tuning)
+  functions:
+    models: GET /v1/models
+  note: Retrieving one model, and changing fine-tuned models.
+- part: Embeddings
+  path: ^/v1/embeddings
+  functions:
+    embeddings: POST /v1/embeddings
+- part: Batches
+  path: ^/v1/batch
+  functions:
+    batch_create: POST /v1/batch/jobs
+    batch_get: GET /v1/batch/jobs/{job_id}
+    batch_list: GET /v1/batch/jobs
+    batch_cancel: POST /v1/batch/jobs/{job_id}/cancel
+    batch_delete: DELETE /v1/batch/jobs/{job_id}
+- part: Code completion
+  path: ^/v1/fim
+  functions:
+    code_complete: POST /v1/fim/completions
+- part: Moderation
+  path: ^/v1/(chat/)?moderations
+  functions:
+    moderate: [POST /v1/moderations, POST /v1/chat/moderations]
+- part: Transcription
+  path: ^/v1/audio/transcriptions
+  functions:
+    transcribe: POST /v1/audio/transcriptions
+- part: Speech and voices
+  path: ^/v[12]/audio/(speech|voices)
+  functions:
+    speak: POST /v1/audio/speech
+    voices: GET /v2/audio/voices
+  note: Creating and changing voices.
+- part: Search indexes
+  path: ^/v1/context
+  functions:
+    index_create: POST /v1/context/search-indexes
+    index_list: GET /v1/context/search-indexes
+    index_get: GET /v1/context/search-indexes/{index_name}
+    index_delete: DELETE /v1/context/search-indexes/{index_name}
+    index_add: POST /v1/context/search-indexes/{index_name}/documents
+    index_remove: DELETE /v1/context/search-indexes/{index_name}/documents
+    index_search: POST /v1/context/search-indexes/{index_name}/search
+  note: Changing the fields of an index, reading around a passage, and summaries.
+- part: Conversations
+  path: ^/v1/conversations
+  functions:
+    conversation_start: POST /v1/conversations
+    conversation_append: POST /v1/conversations/{conversation_id}
+    conversation_restart: POST /v1/conversations/{conversation_id}/restart
+    conversation_get: GET /v1/conversations/{conversation_id}
+    conversation_history: GET /v1/conversations/{conversation_id}/history
+    conversation_list: GET /v1/conversations
+    conversation_delete: DELETE /v1/conversations/{conversation_id}
+  note: Messages without the other entries. Mistral is about to deprecate this part.
+- part: Libraries
+  path: ^/v1/libraries
+  functions:
+    library_create: POST /v1/libraries
+    library_list: GET /v1/libraries
+    library_get: GET /v1/libraries/{library_id}
+    library_delete: DELETE /v1/libraries/{library_id}
+    library_upload: POST /v1/libraries/{library_id}/documents
+    library_documents: GET /v1/libraries/{library_id}/documents
+    library_text: GET /v1/libraries/{library_id}/documents/{document_id}/text_content
+    library_remove: DELETE /v1/libraries/{library_id}/documents/{document_id}
+  note: Sharing a library, and changing a library or a document.
+- part: Prompts
+  path: ^/v2/prompts
+  note: "One version: `prompt_get()` retrieves it with `version`."
+- part: Skills
+  path: ^/v2/skills
+  note: "One version: `skill_get()` retrieves it with `version`."
+- part: Workflows
+  path: ^/v1/workflows
+  note: Deployments, live streams, histories, traces, archives and changes.
+- part: Agents
+  path: ^/v1/agents
+  note: Mistral is about to deprecate this part.
+- part: Classification
+  path: ^/v1/(chat/)?classifications
+  note: Mistral has deprecated classifiers.
+- part: Observability
+  path: ^/v1/observability
+  note: Only for Enterprise organizations.
+- part: Connectors, triggers and webhooks
+  path: ^/v1/(connectors|triggers|webhooks)
+- part: Responses
+  path: ^/v1/responses
+  note: Another way to get an answer from a model.
+- part: Realtime voice
+  path: ^/v1/(audio/(agents|sessions)|client/sessions)
+- part: Administration
+  path: ^/v1/(admin|billing|service-accounts|users|whoami)
+  note: Users, workspaces, API keys, spending and billing.
+- part: Others
+  path: ^/v1/(rag|watermarking)
+  note: Ingestion pipelines and watermarks.

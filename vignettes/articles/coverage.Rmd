@@ -1,0 +1,45 @@
+---
+title: "What is covered"
+---
+
+<!-- Written by data-raw/generator/coverage.R: do not edit by hand. -->
+
+The Mistral API has 372 operations, and gagnant has functions for 77 of them. An operation is a method and a path, such as `POST /v1/ocr`.
+
+## Covered
+
+| Part of the API | Functions | Operations | Left out |
+|---|---|---|---|
+| Chat | `chat_complete()` | 1 of 1 |  |
+| OCR | `ocr()` | 1 of 1 |  |
+| Files | `file_upload()`, `file_list()`, `file_get()`, `file_delete()`, `file_download()`, `file_url()` | 6 of 6 |  |
+| Models | `models()` | 1 of 6 | Retrieving one model, and changing fine-tuned models. |
+| Embeddings | `embeddings()` | 1 of 1 |  |
+| Batches | `batch_create()`, `batch_get()`, `batch_list()`, `batch_cancel()`, `batch_delete()` | 5 of 5 |  |
+| Code completion | `code_complete()` | 1 of 1 |  |
+| Moderation | `moderate()` | 2 of 2 |  |
+| Transcription | `transcribe()` | 1 of 1 |  |
+| Speech and voices | `speak()`, `voices()` | 2 of 8 | Creating and changing voices. |
+| Search indexes | `index_create()`, `index_list()`, `index_get()`, `index_delete()`, `index_add()`, `index_remove()`, `index_search()` | 7 of 17 | Changing the fields of an index, reading around a passage, and summaries. |
+| Conversations | `conversation_start()`, `conversation_append()`, `conversation_restart()`, `conversation_get()`, `conversation_history()`, `conversation_list()`, `conversation_delete()` | 7 of 8 | Messages without the other entries. Mistral is about to deprecate this part. |
+| Libraries | `library_create()`, `library_list()`, `library_get()`, `library_delete()`, `library_upload()`, `library_documents()`, `library_text()`, `library_remove()` | 8 of 20 | Sharing a library, and changing a library or a document. |
+| Prompts | `prompt_list()`, `prompt_get()`, `prompt_create()`, `prompt_update()`, `prompt_delete()`, `prompt_versions()`, `prompt_version_create()`, `prompt_version_update()` | 8 of 9 | One version: `prompt_get()` retrieves it with `version`. |
+| Skills | `skill_list()`, `skill_get()`, `skill_create()`, `skill_update()`, `skill_delete()`, `skill_versions()`, `skill_version_create()`, `skill_version_update()` | 8 of 9 | One version: `skill_get()` retrieves it with `version`. |
+| Workflows | `workflow_list()`, `workflow_get()`, `workflow_start()`, `execution_list()`, `execution_get()`, `execution_logs()`, `execution_signal()`, `execution_query()`, `execution_update()`, `execution_cancel()`, `execution_terminate()`, `schedule_list()`, `schedule_get()`, `schedule_create()`, `schedule_pause()`, `schedule_resume()`, `schedule_trigger()`, `schedule_delete()` | 18 of 58 | Deployments, live streams, histories, traces, archives and changes. |
+
+Other functions work on the results, such as `ocr_pages()`, or combine several operations, such as `batch_wait()`.
+
+## Not covered
+
+| Part of the API | Operations | Note |
+|---|---|---|
+| Agents | 13 | Mistral is about to deprecate this part. |
+| Classification | 2 | Mistral has deprecated classifiers. |
+| Observability | 67 | Only for Enterprise organizations. |
+| Connectors, triggers and webhooks | 34 |  |
+| Responses | 2 | Another way to get an answer from a model. |
+| Realtime voice | 13 |  |
+| Administration | 84 | Users, workspaces, API keys, spending and billing. |
+| Others | 4 | Ingestion pipelines and watermarks. |
+
+If you need one of these, [open an issue](https://github.com/tadascience/gagnant/issues).

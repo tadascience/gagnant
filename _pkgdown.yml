@@ -5,7 +5,9 @@ template:
 articles:
 - title: Articles
   navbar: ~
-  contents: articles/ask-documents
+  contents:
+  - articles/ask-documents
+  - articles/coverage
 
 reference:
 - title: Chat

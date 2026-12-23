@@ -58,7 +58,14 @@ operations changed, it opens an issue that lists them, or updates the open one. 
 Rscript data-raw/update-openapi.R
 Rscript data-raw/generator/generate.R
 Rscript -e 'devtools::document()'
+Rscript data-raw/generator/coverage.R
 ```
+
+### The coverage table
+
+An article shows which parts of the API are covered. For a new handwritten function,
+add its operations to `data-raw/generator/coverage.yml`, then run
+`Rscript data-raw/generator/coverage.R`.
 
 ### Streaming
 
