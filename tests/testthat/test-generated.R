@@ -25,7 +25,7 @@ test_that("generated functions create, retrieve, change and delete", {
   expect_equal(log$requests[[5]]$body$data, list(aliases = list(values = list())))
   expect_invisible(expect_null(prompt_delete(prompt)))
   expect_equal(sent(log), c(
-    "POST /v2/prompts", "GET /v2/prompts/prompt:reply?version=3", "PATCH /v2/prompts/p1",
+    "POST /v2/prompts", "GET /v2/prompts/prompt%3Areply?version=3", "PATCH /v2/prompts/p1",
     "POST /v2/prompts/p1/versions", "PATCH /v2/prompts/p1/versions/2", "DELETE /v2/prompts/p1"
   ))
 })

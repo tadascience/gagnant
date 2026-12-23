@@ -3,7 +3,7 @@
 
 call_api <- function(method, path, query = list(), body = NULL, repeatable = TRUE, error_call = caller_env()) {
   req <- inject(req_gagnant(!!!path, repeatable = repeatable, error_call = error_call))
-  req <- httr2::req_url_query(req, !!!compact(query), .multi = "explode")
+  req <- req_query(req, !!!compact(query))
   if (!is.null(body)) {
     body <- compact(body)
     # without fields, still an object

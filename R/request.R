@@ -12,6 +12,10 @@ base_url <- "https://api.mistral.ai"
 #' @noRd
 req_gagnant <- function(..., repeatable = TRUE, error_call = caller_env()) {
   path <- vapply(list2(...), utils::URLencode, "", reserved = TRUE)
+  if (any(path %in% c(".", ".."))) {
+    # they have a meaning in a path, and cannot be escaped
+    cli::cli_abort("{.val {path[path %in% c('.', '..')]}} is not an identifier.", call = error_call)
+  }
 
   req <- httr2::request(base_url)
   req <- httr2::req_url_path_append(req, path)
@@ -25,6 +29,16 @@ req_gagnant <- function(..., repeatable = TRUE, error_call = caller_env()) {
   )
   # perform() turns error responses into conditions
   httr2::req_error(req, is_error = function(resp) FALSE)
+}
+
+#' Add a query to a request
+#'
+#' httr2 parses the URL again when it adds a query, and may lose the escaping of the
+#' path: the query is made apart, and the path is left alone. To use once per request.
+#' @noRd
+req_query <- function(req, ..., .multi = "explode") {
+  query <- httr2::req_url_query(httr2::request(base_url), ..., .multi = .multi)
+  httr2::req_url(req, paste0(req$url, sub("^[^?]*", "", query$url)))
 }
 
 api_key <- function(error_call = caller_env()) {

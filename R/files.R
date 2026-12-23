@@ -107,7 +107,7 @@ file_list <- function(purpose = NULL, search = NULL, source = NULL, sample_type 
 
 req_file_list <- function(page = 0, page_size = 100, purpose = NULL, search = NULL, source = NULL,
                           sample_type = NULL, mimetypes = NULL, error_call = caller_env()) {
-  httr2::req_url_query(
+  req_query(
     req_gagnant("v1", "files", error_call = error_call),
     page = page,
     page_size = page_size,
@@ -115,8 +115,7 @@ req_file_list <- function(page = 0, page_size = 100, purpose = NULL, search = NU
     search = search,
     source = source,
     sample_type = sample_type,
-    mimetypes = mimetypes,
-    .multi = "explode"
+    mimetypes = mimetypes
   )
 }
 
@@ -156,7 +155,7 @@ file_download <- function(file, path, overwrite = FALSE) {
 #' @rdname files
 #' @export
 file_url <- function(file, expiry = 24) {
-  req <- httr2::req_url_query(req_file(file, "url"), expiry = expiry)
+  req <- req_query(req_file(file, "url"), expiry = expiry)
   httr2::resp_body_json(perform(req))$url
 }
 

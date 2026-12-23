@@ -45,7 +45,9 @@ for (case in list(
   new <- do.call(sent, c(list(generated[[case[[1]]]]), case[-1]))
   old <- do.call(sent, c(list(getExportedValue("gagnant", case[[1]])), case[-1]))
   parts <- function(url) sort(strsplit(url, "[?&]")[[1]])
-  stopifnot(identical(lapply(new$log, parts), lapply(old$log, parts)))
+  if (!identical(lapply(new$log, parts), lapply(old$log, parts))) {
+    stop(case[[1]], " sends other requests.\nGenerated: ", paste(new$log, collapse = "\n"), "\nBy hand: ", paste(old$log, collapse = "\n"))
+  }
   if (is.data.frame(new$value)) stopifnot(identical(new$value$id, old$value$id)) else stopifnot(identical(unclass(new$value), unclass(old$value)))
 }
 
