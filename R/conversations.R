@@ -62,6 +62,8 @@
 #' @param system Instructions for the model: a string.
 #' @param tools Tools that the model can use: a result of [chat_tool()], a tool
 #'   in the format of the API, or a list of them.
+#' @param library A library that the model can search, from [library_create()], or
+#'   a list of them. Identifiers also work.
 #' @param name A name for the conversation.
 #' @param options A named list with other fields of the request, such as
 #'   `metadata`. Other settings of the model go in `completion_args`, for example
@@ -100,6 +102,7 @@ conversation_start <- function(...,
                                system = NULL,
                                schema = NULL,
                                tools = NULL,
+                               library = NULL,
                                model = "mistral-small-latest",
                                temperature = NULL,
                                max_tokens = NULL,
@@ -119,7 +122,7 @@ conversation_start <- function(...,
     model = model,
     inputs = as_entries(messages[!is_system]),
     instructions = if (length(instructions)) paste(instructions, collapse = "\n\n"),
-    tools = tools_field(tools),
+    tools = c(tools_field(tools), library_tool(library)),
     name = name
   ))
   converse(

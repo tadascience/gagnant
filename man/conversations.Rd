@@ -16,6 +16,7 @@ conversation_start(
   system = NULL,
   schema = NULL,
   tools = NULL,
+  library = NULL,
   model = "mistral-small-latest",
   temperature = NULL,
   max_tokens = NULL,
@@ -66,6 +67,9 @@ below.}
 
 \item{tools}{Tools that the model can use: a result of \code{\link[=chat_tool]{chat_tool()}}, a tool
 in the format of the API, or a list of them.}
+
+\item{library}{A library that the model can search, from \code{\link[=library_create]{library_create()}}, or
+a list of them. Identifiers also work.}
 
 \item{model}{The model to use. See \code{\link[=models]{models()}}.}
 
