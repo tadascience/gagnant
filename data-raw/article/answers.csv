@@ -1,0 +1,2564 @@
+"route","question","readable","tokens","seconds","answer"
+"context","one",TRUE,60340,2.9,"The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."
+"context","several",TRUE,60781,3.4,"The chinstrap penguin declined the most at Signy Island, with a 68% decrease in breeding pairs from 1978/79 to 2009/10. According to the other documents, chinstrap penguins are the most sexually size dimorphic among the three Pygoscelis species, with males being larger than females. Additionally, chinstrap penguins primarily consume krill, as indicated by stomach content analyses showing that krill made up 99.6% and 99.1% of their diet by wet mass in 2008 and 2009, respectively, compared to gentoo penguins, which had a more varied diet including a higher proportion of fish."
+"context","none",TRUE,60304,0.9,"The documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."
+"tool","one",TRUE,5933,6.8,"The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."
+"tool","several",FALSE,61084,39,"NOT READABLE: The reply is not structured data.
+ℹ It was cut before the end: increase `max_tokens`. ```json
+{
+  ""found"": true,
+The chinstrap penguin (Pygoscelis antarctica) declined the most at Signy Island, with a 68% decrease in breeding pairs from 1978/79 to 2009/10. For this species, males are generally larger than females in culmen length and depth, with an average size dimorphism index (SDI) of -0.09 (overall) and -0.09 excluding body mass. Regarding diet, chinstrap penguins primarily consume krill but also include fish in their diet. Compared to gentoo penguins, chinstraps tend to eat more krill and less fish, as indicated by stable isotope analyses and stomach content studies.
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 6,
+      ""quote"": ""Chinstrap penguins declined by 67.7% (-3.6% per annum) in pair numbers over the 32 year period between 1978/79 and 2009/10.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Chinstrap penguins were more sexually dimorphic in culmen and flipper features than Adélie and gentoo penguins.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Size dimorphism indices for Adélie and gentoo penguins hold the same levels of SSD, while chinstrap penguins are slightly less dimorphic.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin diets had lower MNI and reconstituted fish mass than Gentoo penguins.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin stomach samples had a higher percent contribution of krill relative to Gentoo penguin samples.""
+    }
+  ]
+}
+``````json
+{
+  ""found"": true,
+  ""answer"": ""The chinstrap penguin (Pygoscelis antarctica) declined the most at Signy Island, with a 68% decrease in breeding pairs from 1978/79 to 2009/10. For this species, males are generally larger than females in culmen length and depth, with an average size dimorphism index (SDI) of -0.09 (overall) and -0.09 excluding body mass. Regarding diet, chinstrap penguins primarily consume krill but also include fish in their diet. Compared to gentoo penguins, chinstraps tend to eat more krill and less fish, as indicated by stable isotope analyses and stomach content studies."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 6,
+      ""quote"": ""Chinstrap penguins declined by 67.7% (-3.6% per annum) in pair numbers over the 32 year period between 1978/79 and 2009/10.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Chinstrap penguins were more sexually dimorphic in culmen and flipper features than Adélie and gentoo penguins.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Size dimorphism indices for Adélie and gentoo penguins hold the same levels of SSD, while chinstrap penguins are slightly less dimorphic.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin diets had lower MNI and reconstituted fish mass than Gentoo penguins.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin stomach samples had a higher percent contribution of krill relative to Gentoo penguin samples.""
+    }
+  ]
+}
+``````json
+{
+  ""found"": true,
+  ""answer"": ""The chinstrap penguin (Pygoscelis antarctica) declined the most at Signy Island, with a 68% decrease in breeding pairs from 1978/79 to 2009/10. For this species, males are generally larger than females in culmen length and depth, with an average size dimorphism index (SDI) of -0.09 (overall) and -0.09 excluding body mass. Regarding diet, chinstrap penguins primarily consume krill but also include fish in their diet. Compared to gentoo penguins, chinstraps tend to eat more krill and less fish, as indicated by stable isotope analyses and stomach content studies."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 6,
+      ""quote"": ""Chinstrap penguins declined by 67.7% (-3.6% per annum) in pair numbers over the 32 year period between 1978/79 and 2009/10.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Chinstrap penguins were more sexually dimorphic in culmen and flipper features than Adélie and gentoo penguins.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Size dimorphism indices for Adélie and gentoo penguins hold the same levels of SSD, while chinstrap penguins are slightly less dimorphic.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin diets had lower MNI and reconstituted fish mass than Gentoo penguins.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin stomach samples had a higher percent contribution of krill relative to Gentoo penguin samples.""
+    }
+  ]
+}
+``````json
+{
+  ""found"": true,
+  ""answer"": ""The chinstrap penguin (Pygoscelis antarctica) declined the most at Signy Island, with a 68% decrease in breeding pairs from 1978/79 to 2009/10. For this species, males are generally larger than females in culmen length and depth, with an average size dimorphism index (SDI) of -0.09 (overall) and -0.09 excluding body mass. Regarding diet, chinstrap penguins primarily consume krill but also include fish in their diet. Compared to gentoo penguins, chinstraps tend to eat more krill and less fish, as indicated by stable isotope analyses and stomach content studies."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 6,
+      ""quote"": ""Chinstrap penguins declined by 67.7% (-3.6% per annum) in pair numbers over the 32 year period between 1978/79 and 2009/10.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Chinstrap penguins were more sexually dimorphic in culmen and flipper features than Adélie and gentoo penguins.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Size dimorphism indices for Adélie and gentoo penguins hold the same levels of SSD, while chinstrap penguins are slightly less dimorphic.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin diets had lower MNI and reconstituted fish mass than Gentoo penguins.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin stomach samples had a higher percent contribution of krill relative to Gentoo penguin samples.""
+    }
+  ]
+}
+``````json
+{
+  ""found"": true,
+  ""answer"": ""The chinstrap penguin (Pygoscelis antarctica) declined the most at Signy Island, with a 68% decrease in breeding pairs from 1978/79 to 2009/10. For this species, males are generally larger than females in culmen length and depth, with an average size dimorphism index (SDI) of -0.09 (overall) and -0.09 excluding body mass. Regarding diet, chinstrap penguins primarily consume krill but also include fish in their diet. Compared to gentoo penguins, chinstraps tend to eat more krill and less fish, as indicated by stable isotope analyses and stomach content studies."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 6,
+      ""quote"": ""Chinstrap penguins declined by 67.7% (-3.6% per annum) in pair numbers over the 32 year period between 1978/79 and 2009/10.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Chinstrap penguins were more sexually dimorphic in culmen and flipper features than Adélie and gentoo penguins.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Size dimorphism indices for Adélie and gentoo penguins hold the same levels of SSD, while chinstrap penguins are slightly less dimorphic.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin diets had lower MNI and reconstituted fish mass than Gentoo penguins.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin stomach samples had a higher percent contribution of krill relative to Gentoo penguin samples.""
+    }
+  ]
+}
+``````json
+{
+  ""found"": true,
+  ""answer"": ""The chinstrap penguin (Pygoscelis antarctica) declined the most at Signy Island, with a 68% decrease in breeding pairs from 1978/79 to 2009/10. For this species, males are generally larger than females in culmen length and depth, with an average size dimorphism index (SDI) of -0.09 (overall) and -0.09 excluding body mass. Regarding diet, chinstrap penguins primarily consume krill but also include fish in their diet. Compared to gentoo penguins, chinstraps tend to eat more krill and less fish, as indicated by stable isotope analyses and stomach content studies."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 6,
+      ""quote"": ""Chinstrap penguins declined by 67.7% (-3.6% per annum) in pair numbers over the 32 year period between 1978/79 and 2009/10.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Chinstrap penguins were more sexually dimorphic in culmen and flipper features than Adélie and gentoo penguins.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Size dimorphism indices for Adélie and gentoo penguins hold the same levels of SSD, while chinstrap penguins are slightly less dimorphic.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin diets had lower MNI and reconstituted fish mass than Gentoo penguins.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin stomach samples had a higher percent contribution of krill relative to Gentoo penguin samples.""
+    }
+  ]
+}
+``````json
+{
+  ""found"": true,
+  ""answer"": ""The chinstrap penguin (Pygoscelis antarctica) declined the most at Signy Island, with a 68% decrease in breeding pairs from 1978/79 to 2009/10. For this species, males are generally larger than females in culmen length and depth, with an average size dimorphism index (SDI) of -0.09 (overall) and -0.09 excluding body mass. Regarding diet, chinstrap penguins primarily consume krill but also include fish in their diet. Compared to gentoo penguins, chinstraps tend to eat more krill and less fish, as indicated by stable isotope analyses and stomach content studies."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 6,
+      ""quote"": ""Chinstrap penguins declined by 67.7% (-3.6% per annum) in pair numbers over the 32 year period between 1978/79 and 2009/10.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Chinstrap penguins were more sexually dimorphic in culmen and flipper features than Adélie and gentoo penguins.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Size dimorphism indices for Adélie and gentoo penguins hold the same levels of SSD, while chinstrap penguins are slightly less dimorphic.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin diets had lower MNI and reconstituted fish mass than Gentoo penguins.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin stomach samples had a higher percent contribution of krill relative to Gentoo penguin samples.""
+    }
+  ]
+}
+``````json
+{
+  ""found"": true,
+  ""answer"": ""The chinstrap penguin (Pygoscelis antarctica) declined the most at Signy Island, with a 68% decrease in breeding pairs from 1978/79 to 2009/10. For this species, males are generally larger than females in culmen length and depth, with an average size dimorphism index (SDI) of -0.09 (overall) and -0.09 excluding body mass. Regarding diet, chinstrap penguins primarily consume krill but also include fish in their diet. Compared to gentoo penguins, chinstraps tend to eat more krill and less fish, as indicated by stable isotope analyses and stomach content studies."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 6,
+      ""quote"": ""Chinstrap penguins declined by 67.7% (-3.6% per annum) in pair numbers over the 32 year period between 1978/79 and 2009/10.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Chinstrap penguins were more sexually dimorphic in culmen and flipper features than Adélie and gentoo penguins.""
+    },
+    {
+      ""document"": ""gorman-2014.pdf"",
+      ""page"": 7,
+      ""quote"": ""Size dimorphism indices for Adélie and gentoo penguins hold the same levels of SSD, while chinstrap penguins are slightly less dimorphic.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin diets had lower MNI and reconstituted fish mass than Gentoo penguins.""
+    },
+    {
+      ""document"": ""polito-2011.pdf"",
+      ""page"": 3,
+      ""quote"": ""Chinstrap penguin stomach samples had a higher percent contribution of krill relative to Gentoo penguin samples.""
+    }
+  ]
+}
+``````json
+{
+  ""found"": true,
+  ""answer"": ""The chinstrap penguin (Pygoscelis antarctica) declined the most at Signy Island, with a 68% decrease in breeding pairs from 1978/79 to 2009/10. For this species, males are generally larger than females in culmen length and depth, with an average size dimorphism index (SDI) of -0.09 (overall) and -0.09 excluding body mass. Regarding diet, chinstrap penguins primarily consume krill but also include fish in their diet. Compared to gentoo penguins, chinstraps tend to eat more krill and less fish, as indicated by stable isotope analyses and stomach content studies."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 6"
+"tool","none",FALSE,22189,79,"NOT READABLE: The reply is not structured data.
+ℹ Use the `schema` argument of `chat_complete()`. ```json
+{
+  ""found"": false,
+The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16.
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{""found"": false, ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."", ""quotes"": []}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not contain information about the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{""found"": false, ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."", ""quotes"": []}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of the emperor penguins at Signy Island in 2015/16."",
+"
+"tool-then-schema","several",TRUE,57039,10.6,"The chinstrap penguin (*Pygoscelis antarctica*) declined the most at Signy Island, with a 68% decrease in breeding pairs from 1978/79 to 2009/10. 
+
+Regarding the other documents:
+
+1. **Size difference between males and females**: The chinstrap penguin is the most sexually size-dimorphic species among the three Pygoscelis penguins studied. Males are larger than females, particularly in culmen (bill) length and depth. The size dimorphism index (SDI) for chinstrap penguins, excluding body mass, is approximately -0.09, indicating males are about 9% larger than females in structural size (Gorman et al., 2014, page 7).
+
+2. **Diet comparison with gentoo penguin**: 
+   - Chinstrap penguins primarily consume krill (*Euphausia superba*) but also include fish in their diet. In 2008, the fish portion of Chinstrap penguin chick diets at Cape Shirreff included six fish species, with *Pleuragramma antarcticum* being the most common (Polito et al., 2011, page 3, Table 1).
+   - Gentoo penguins consume a higher proportion of fish relative to krill compared to chinstrap penguins. In 2008, Gentoo penguin chick diets consisted of 16.3% fish by wet mass, while Chinstrap penguins had only 0.4% fish by wet mass (Polito et al., 2011, page 3, Table 1).
+   - Chinstrap penguins eat more krill than fish compared to gentoo penguins, as indicated by stable isotope analysis and stomach content data (Polito et al., 2011, pages 5-6)."
+"tool-then-schema","none",TRUE,18798,1.1,"The document does not provide the mean weight of emperor penguins at Signy Island in 2015/16."
+"library","one",FALSE,101712,133.3,"NOT READABLE: The reply is not structured data.
+ℹ Use the `schema` argument of `chat_complete()`. ```json
+{
+  ""found"": true,
+The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+  ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'T
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's"" people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heavi ""emperor penguin"" killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+  ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds. ""```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+  ""page"": 6,
+  ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+    ""page"": 6,
+    ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's"" people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+    ""page"": 6,
+    ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```88.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+
+
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}
+```{""type"":""text"",""text"":""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds.\n\nsclater-1888.pdf, page 6: \""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""}```json
+{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]{
+  ""found"": true,
+  ""answer"": ""The heaviest emperor penguin killed by the people of the ship Terror weighed 78 pounds."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 6,
+      ""quote"": ""The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.""
+    }
+  ]
+}"
+"library","several",TRUE,14847,5.6,"The chinstrap penguin declined the most at Signy Island, with a 68% decrease in population from 1978/79 to 2015/16. For this species, males are significantly larger than females, and it eats more krill than fish compared to the gentoo penguin."
+"library","none",FALSE,119048,84.6,"NOT READABLE: The reply is not structured data.
+ℹ Use the `schema` argument of `chat_complete()`. ```json
+{
+  ""found"": false,
+The document does not provide the mean weight of emperor penguins at Signy Island in 2015/16.
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The document does not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document 'sclater-1888.pdf' does not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document 'gorman-2014.pdf' does not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document 'polito-2011.pdf' does not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document 'dunn-2016.pdf' does not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document 'sclater-1888.pdf' does not provide the mean weight of emperor penguins at Signy Island in 2015/16. It only mentions historical weights of emperor penguins (e.g., 40 pounds in 1775, 60-75 pounds in 1842, and 57-66 pounds in 1841) but does not reference Signy Island or the year 2015/16."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 328,
+      ""quote"": ""\""Here we likewise found a flock of about twenty Penguins, of a much greater size than any we had hitherto seen : they were 39 inches long, and weighed 40 pounds.\""""
+    },
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 329,
+      ""quote"": ""\""These enormous birds varied in weight from sixty to seventy-five pounds. The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""
+    },
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 330,
+      ""quote"": ""\""each of the two larger weighed sixty-six pounds, and the smallest fifty-seven pounds\""""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins (Aptenodytes forsteri) at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The document 'sclater-1888.pdf' does not provide the mean weight of emperor penguins at Signy Island in 2015/16. It only provides historical weights of emperor penguins (e.g., 40 pounds in 1775, 60-75 pounds in 1842, and 57-66 pounds in 1841) but does not reference Signy Island or the year 2015/16."",
+  ""quotes"": [
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 328,
+      ""quote"": ""\""Here we likewise found a flock of about twenty Penguins, of a much greater size than any we had hitherto seen : they were 39 inches long, and weighed 40 pounds.\""""
+    },
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 329,
+      ""quote"": ""\""These enormous birds varied in weight from sixty to seventy-five pounds. The largest was killed by the 'Terror's' people, and weighed seventy-eight pounds.\""""
+    },
+    {
+      ""document"": ""sclater-1888.pdf"",
+      ""page"": 330,
+      ""quote"": ""\""each of the two larger weighed sixty-six pounds, and the smallest fifty-seven pounds\""""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins (Aptenodytes forsteri) at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins (Aptenodytes forsteri) at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins (Aptenodytes forsteri) at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins (Aptenodytes forsteri) at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins (Aptenodytes forsteri) at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins (Aptenodytes forsteri) at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins (Aptenodytes forsteri) at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins (Aptenodytes forsteri) at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+``````json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins (Aptenodytes forsteri) at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}
+```{}```json
+{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16."",
+  ""quotes"": []
+}
+```{
+  ""found"": false,
+  ""answer"": ""The available documents do not provide the mean weight of emperor penguins at Signy Island in 2015/16. The study at Signy Island focuses only on Adélie, chinstrap, and gentoo penguins, and does not mention emperor penguins."",
+  ""quotes"": [
+    {
+      ""document"": ""dunn-2016.pdf"",
+      ""page"": 2,
+      ""quote"": ""Adélie, chinstrap and gentoo penguins breed sympatrically at Signy Island.""
+    }
+  ]
+}"

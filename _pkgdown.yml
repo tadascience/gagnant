@@ -2,6 +2,11 @@ url: http://mistral.tada.science
 template:
   bootstrap: 5
 
+articles:
+- title: Articles
+  navbar: ~
+  contents: articles/ask-documents
+
 reference:
 - title: Chat
   contents:

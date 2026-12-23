@@ -159,3 +159,9 @@ test_that("an empty object stays a list, and a reply without a schema is read as
   expect_identical(data_for('{"x":{}}', list(type = "object", properties = list(a = list(type = "string")))), set_names(list(), character()))
   expect_identical(chat_data(reply_with('{"x":[]}'))$x, list())
 })
+
+test_that("chat_data() says what to do when the answer is repeated", {
+  local_api(json(list(choices = list(list(index = 0, finish_reason = "stop", message = list(role = "assistant", content = '{"a":1}{"a":1}'))))))
+  schema <- list(type = "object", properties = list(a = list(type = "integer")))
+  expect_error(chat_data(chat_complete("Hi", schema = schema)), "without them", class = "gagnant_error_no_data")
+})
