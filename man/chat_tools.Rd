@@ -27,7 +27,8 @@ the same as an R list. \code{NULL} for a function without arguments.}
 \item{name}{The name of the tool for the model. By default, the name of the
 function.}
 
-\item{x}{A result of \code{\link[=chat_complete]{chat_complete()}}.}
+\item{x}{A result of \code{\link[=chat_complete]{chat_complete()}}, or a conversation from
+\code{\link[=conversation_start]{conversation_start()}}.}
 
 \item{tools}{A tool from \code{chat_tool()}, or a list of them.}
 }
@@ -38,8 +39,8 @@ function.
 \item \code{chat_tool_calls()}: a tibble with one row per call, and the columns \code{id},
 \code{name} and \code{arguments}, a list-column. Arguments that are not valid JSON are
 left as a string.
-\item \code{chat_run_tools()}: a \code{gagnant_tool_results} object, for \code{\link[=chat_complete]{chat_complete()}}.
-Its \code{results} are a tibble with the columns \code{id}, \code{name}, \code{content} and
+\item \code{chat_run_tools()}: a \code{gagnant_tool_results} object, for \code{\link[=chat_complete]{chat_complete()}}
+or \code{\link[=conversation_append]{conversation_append()}}. Its \code{results} are a tibble with the columns \code{id}, \code{name}, \code{content} and
 \code{is_error}. When a function fails, there is a warning, and the model receives
 the message of the error.
 }

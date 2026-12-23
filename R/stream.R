@@ -55,7 +55,8 @@ next_event <- function(resp, error_call = caller_env()) {
 
 # An error can happen after the stream has started, with a status of 200.
 abort_event <- function(data, error_call = caller_env()) {
-  is_error <- identical(data[["object"]], "error") || !is.null(data[["error"]])
+  is_error <- identical(data[["object"]], "error") || !is.null(data[["error"]]) ||
+    identical(data[["type"]], "conversation.response.error")
   if (!is_error) {
     return(invisible())
   }
@@ -70,6 +71,36 @@ abort_event <- function(data, error_call = caller_env()) {
     class = c("gagnant_error_stream", "gagnant_error"),
     api_message = api_message,
     call = error_call
+  )
+}
+
+# The `stream` argument is TRUE, FALSE, or a function called with the text.
+check_stream <- function(stream, error_call = caller_env()) {
+  if (is.function(stream)) {
+    return(TRUE)
+  }
+  check_bool(stream, error_call = error_call)
+  stream
+}
+
+with_stream <- function(stream, run) {
+  if (is.function(stream)) {
+    return(run(stream))
+  }
+  # end the line, also after an error or an interrupt
+  on.exit(cat("\n"), add = TRUE)
+  invisible(run(print_text))
+}
+
+print_text <- function(text) {
+  cat(text)
+  utils::flush.console()
+}
+
+warn_incomplete <- function() {
+  cli::cli_warn(
+    "The connection ended before the reply was complete.",
+    class = "gagnant_warning_incomplete"
   )
 }
 
@@ -90,10 +121,7 @@ stream_chat <- function(req, messages, on_text, schema = NULL, error_call = call
 
   complete <- length(reply$choices) > 0 && !is.null(reply$choices[[1]]$finish_reason)
   if (!done && !complete) {
-    cli::cli_warn(
-      "The connection ended before the reply was complete.",
-      class = "gagnant_warning_incomplete"
-    )
+    warn_incomplete()
   }
   new_chat(reply, messages, schema = schema)
 }
