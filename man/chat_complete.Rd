@@ -5,7 +5,6 @@
 \title{Ask a model}
 \usage{
 chat_complete(
-  prompt,
   ...,
   system = NULL,
   model = "mistral-small-latest",
@@ -15,10 +14,8 @@ chat_complete(
 )
 }
 \arguments{
-\item{prompt}{What to ask now: a string.}
-
-\item{...}{<\code{\link[rlang:dyn-dots]{dynamic-dots}}> Context for the prompt. See
-the section below.}
+\item{...}{<\code{\link[rlang:dyn-dots]{dynamic-dots}}> The prompt, and its context.
+See the section below.}
 
 \item{system}{Instructions for the model: a string. They replace those of a
 previous reply.}
@@ -40,12 +37,19 @@ returned. Use \code{\link[=chat_text]{chat_text()}} and \code{\link[=chat_usage]
 }
 \description{
 \code{chat_complete()} sends a prompt to a model, and returns its reply. Nothing
-is remembered between calls: what the model should know comes after the
+is remembered between calls: give what the model should know with the
 prompt, such as a previous reply or a document.
 }
-\section{Context}{
+\section{Prompt and context}{
 
-After the prompt, give any number of these:
+The prompt is the string without a name. It can come first, or after its
+context, which makes pipelines possible:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{chat_complete("What are the main findings?", doc)
+doc |> chat_complete("What are the main findings?")
+}\if{html}{\out{</div>}}
+
+Everything else is context, in any number:
 \itemize{
 \item \strong{A previous reply}, to continue from it. It stands for all of its
 messages.
@@ -58,8 +62,11 @@ format of the API: \code{list(role = "user", content = "Hello")}.
 \item \strong{A list} of any of these.
 }
 
-Messages are sent in the order in which they are given, and the prompt comes
-last. Documents are sent with the prompt.
+Earlier messages are sent in the order in which they are given. The prompt is
+always sent last, with the documents.
+
+A string that is only a URL is a document. To use one as the prompt, name it:
+\code{prompt = "https://example.com"}.
 
 A reply includes the documents that were sent before it: do not give them
 again to continue. They count in the tokens of each call.
@@ -71,15 +78,16 @@ reply <- chat_complete("What is the capital of France?")
 reply
 chat_text(reply)
 
-# continue from the reply
+# continue from the reply: these are the same
 chat_complete("And of Italy?", reply)
+reply |> chat_complete("And of Italy?")
 
 # give instructions
 chat_complete("What is the capital of France?", system = "Answer in one word.")
 
 # ask about a document, then continue
-doc <- ocr("report.pdf")
-reply <- chat_complete("What are the main findings? Cite the pages.", doc)
-chat_complete("Which of them are new?", reply)
+ocr("report.pdf") |>
+  chat_complete("What are the main findings? Cite the pages.") |>
+  chat_complete("Which of them are new?")
 \dontshow{\}) # examplesIf}
 }

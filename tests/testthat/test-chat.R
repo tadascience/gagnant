@@ -27,11 +27,31 @@ test_that("chat_complete() sends a string, and returns the reply", {
   expect_equal(capture.output(print(reply)), c("<gagnant_chat> m-1, 7 tokens", "Paris"))
 })
 
-test_that("the prompt comes last, after the context in its order", {
+test_that("the prompt can come before or after its context", {
+  log <- local_api(json(chat_body()), json(chat_body()), json(chat_body()), json(chat_body()))
+  chat_complete("Findings?", ocr_result())
+  reply <- ocr_result() |> chat_complete("Findings?")
+  expect_equal(body_of(log, 1), body_of(log, 2))
+
+  chat_complete("More?", reply)
+  reply |> chat_complete("More?")
+  expect_equal(body_of(log, 3), body_of(log, 4))
+  expect_equal(body_of(log, 4)$messages[[3]], list(role = "user", content = "More?"))
+})
+
+test_that("a URL is a document, unless it is named", {
+  log <- local_api(json(chat_body()))
+  chat_complete(prompt = "https://example.com", "https://example.com/a.pdf")
+  content <- body_of(log)$messages[[1]]$content
+  expect_equal(content[[1]]$document_url, "https://example.com/a.pdf")
+  expect_equal(content[[2]]$text, "https://example.com")
+})
+
+test_that("the prompt is sent last, after the context in its order", {
   log <- local_api(json(chat_body()), json(chat_body()))
   api <- list(role = "user", content = "c")
   chat_complete("now", user = "a", assistant = "b", api, system = "s")
-  chat_complete("now", !!!list(user = "a", assistant = "b"), list(api), system = "s")
+  chat_complete(!!!list(user = "a", assistant = "b", "now"), list(api), system = "s")
 
   messages <- body_of(log)$messages
   expect_equal(vapply(messages, `[[`, "", "role"), c("system", "user", "assistant", "user", "user"))
@@ -123,11 +143,17 @@ test_that("documents are sent with the prompt", {
 test_that("mistakes are found before anything is sent", {
   local_api()
   path <- local_pdf()
-  expect_error(chat_complete(1), "single string")
-  expect_error(chat_complete(c("a", "b")), "single string")
-  expect_error(chat_complete("a", "b"), "Name earlier messages")
+  expect_error(chat_complete(), "no prompt")
+  expect_error(chat_complete(1), "no prompt")
+  expect_error(chat_complete(c("a", "b")), "no prompt")
+  expect_error(chat_complete(ocr_result()), "no prompt")
+  expect_error(chat_complete("https://example.com"), "no prompt")
+  expect_error(chat_complete(""), "single string")
+  expect_error(chat_complete(prompt = 1), "single string")
+  expect_error(chat_complete("a", "b"), "one prompt, not 2.*Name earlier messages")
+  expect_error(chat_complete("a", list("b")), "In a list, name messages")
   expect_error(chat_complete("a", path), "ocr(", fixed = TRUE)
-  expect_error(chat_complete("a", 1), "After the prompt")
+  expect_error(chat_complete("a", 1), "context of a prompt")
   expect_error(chat_complete("a", user = 1), "single string")
   expect_error(chat_complete("a", temprature = 1), "Unknown argument .*temprature")
   expect_error(chat_complete("a", options = list(1)), "named list")

@@ -1,11 +1,19 @@
 #' Ask a model
 #'
 #' `chat_complete()` sends a prompt to a model, and returns its reply. Nothing
-#' is remembered between calls: what the model should know comes after the
+#' is remembered between calls: give what the model should know with the
 #' prompt, such as a previous reply or a document.
 #'
-#' @section Context:
-#' After the prompt, give any number of these:
+#' @section Prompt and context:
+#' The prompt is the string without a name. It can come first, or after its
+#' context, which makes pipelines possible:
+#'
+#' ```r
+#' chat_complete("What are the main findings?", doc)
+#' doc |> chat_complete("What are the main findings?")
+#' ```
+#'
+#' Everything else is context, in any number:
 #'
 #' * **A previous reply**, to continue from it. It stands for all of its
 #'   messages.
@@ -17,15 +25,17 @@
 #'   format of the API: `list(role = "user", content = "Hello")`.
 #' * **A list** of any of these.
 #'
-#' Messages are sent in the order in which they are given, and the prompt comes
-#' last. Documents are sent with the prompt.
+#' Earlier messages are sent in the order in which they are given. The prompt is
+#' always sent last, with the documents.
+#'
+#' A string that is only a URL is a document. To use one as the prompt, name it:
+#' `prompt = "https://example.com"`.
 #'
 #' A reply includes the documents that were sent before it: do not give them
 #' again to continue. They count in the tokens of each call.
 #'
-#' @param prompt What to ask now: a string.
-#' @param ... <[`dynamic-dots`][rlang::dyn-dots]> Context for the prompt. See
-#'   the section below.
+#' @param ... <[`dynamic-dots`][rlang::dyn-dots]> The prompt, and its context.
+#'   See the section below.
 #' @param system Instructions for the model: a string. They replace those of a
 #'   previous reply.
 #' @param model The model to use. See [models()].
@@ -44,28 +54,28 @@
 #' reply
 #' chat_text(reply)
 #'
-#' # continue from the reply
+#' # continue from the reply: these are the same
 #' chat_complete("And of Italy?", reply)
+#' reply |> chat_complete("And of Italy?")
 #'
 #' # give instructions
 #' chat_complete("What is the capital of France?", system = "Answer in one word.")
 #'
 #' # ask about a document, then continue
-#' doc <- ocr("report.pdf")
-#' reply <- chat_complete("What are the main findings? Cite the pages.", doc)
-#' chat_complete("Which of them are new?", reply)
-chat_complete <- function(prompt,
-                          ...,
+#' ocr("report.pdf") |>
+#'   chat_complete("What are the main findings? Cite the pages.") |>
+#'   chat_complete("Which of them are new?")
+chat_complete <- function(...,
                           system = NULL,
                           model = "mistral-small-latest",
                           temperature = NULL,
                           max_tokens = NULL,
                           options = list()) {
-  check_string(prompt)
+  input <- split_prompt(list2(...))
   if (!is.null(system)) check_string(system)
   check_options(options)
 
-  messages <- chat_messages(prompt, chat_context(list2(...)), system = system)
+  messages <- chat_messages(input$prompt, chat_context(input$context), system = system)
   options <- c(compact(list(temperature = temperature, max_tokens = max_tokens)), options)
 
   req <- req_chat(messages, model = model, options = options)
@@ -96,6 +106,38 @@ check_options <- function(options, error_call = caller_env()) {
 }
 
 # Messages ---------------------------------------------------------------------
+
+# The prompt is the only string without a name, unless it is named `prompt`.
+split_prompt <- function(x, error_call = caller_env()) {
+  unnamed <- names2(x) == "" & vapply(x, function(item) is_string(item) && !is_url(item), NA)
+  is_prompt <- names2(x) == "prompt" | unnamed
+
+  if (sum(is_prompt) == 0) {
+    cli::cli_abort(
+      c("There is no prompt.", i = "Give what to ask as a string: {.code chat_complete(\"Hello\")}."),
+      call = error_call
+    )
+  }
+  if (sum(is_prompt) > 1) {
+    strings <- Filter(is_string, x[is_prompt])
+    path <- Find(function(string) !is.na(string) && file.exists(string), strings)
+    cli::cli_abort(
+      c(
+        "There must be one prompt, not {sum(is_prompt)}.",
+        i = if (is.null(path)) {
+          "Name earlier messages {.arg user} or {.arg assistant}."
+        } else {
+          "To use a local file, read it first with {.code ocr(\"{path}\")}."
+        }
+      ),
+      call = error_call
+    )
+  }
+
+  prompt <- x[[which(is_prompt)]]
+  check_string(prompt, error_call = error_call)
+  list(prompt = prompt, context = x[!is_prompt])
+}
 
 chat_messages <- function(prompt, context = list(), system = NULL) {
   messages <- context$messages
@@ -156,15 +198,10 @@ context_item <- function(x, name = "", error_call = caller_env()) {
     return(chat_context(x, error_call = error_call))
   }
 
-  hint <- if (is_string(x) && file.exists(x)) {
-    "To use a local file, read it first with {.code ocr(\"{x}\")}."
-  } else if (is_string(x)) {
-    "Name earlier messages {.arg user} or {.arg assistant}."
-  }
   cli::cli_abort(
     c(
-      "After the prompt, give previous replies, documents or earlier messages, not {.obj_type_friendly {x}}.",
-      i = hint
+      "The context of a prompt is made of previous replies, documents and earlier messages, not {.obj_type_friendly {x}}.",
+      i = if (is_string(x)) "In a list, name messages {.arg user} or {.arg assistant}."
     ),
     call = error_call
   )
