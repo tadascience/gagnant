@@ -2,7 +2,7 @@
 
 A search index keeps the text of documents at Mistral, and finds the
 passages that answer a question. It does not need a conversation, unlike
-a [library](https://mistral.tada.science/reference/libraries.md).
+a [library](https://tada.science/gagnant/reference/libraries.md).
 
 **Experimental**: Mistral presents this part of its API as a public
 preview.
@@ -10,7 +10,7 @@ preview.
 - `index_create()` creates an index, and waits until it is ready.
 
 - `index_add()` adds documents. The text is cut in passages, and their
-  [`embeddings()`](https://mistral.tada.science/reference/embeddings.md)
+  [`embeddings()`](https://tada.science/gagnant/reference/embeddings.md)
   are computed, which costs tokens.
 
 - `index_search()` finds passages, with their document and their page.
@@ -73,7 +73,7 @@ index_delete(index)
 - model, dimension:
 
   The model for the
-  [`embeddings()`](https://mistral.tada.science/reference/embeddings.md),
+  [`embeddings()`](https://tada.science/gagnant/reference/embeddings.md),
   and their size.
 
 - timeout:
@@ -92,10 +92,10 @@ index_delete(index)
 - documents:
 
   The documents: a result of
-  [`ocr()`](https://mistral.tada.science/reference/ocr.md), a list of
+  [`ocr()`](https://tada.science/gagnant/reference/ocr.md), a list of
   them, or a character vector of texts. The names identify the
   documents: they are needed for texts, and the default for a result of
-  [`ocr()`](https://mistral.tada.science/reference/ocr.md) is its file.
+  [`ocr()`](https://tada.science/gagnant/reference/ocr.md) is its file.
   A document that is already in the index is replaced.
 
 - size:

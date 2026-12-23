@@ -4,10 +4,10 @@
 API, which it calls the Agents API, "is about to be deprecated", without
 a date. Its replacement is only for Python. For code that has to last,
 use
-[`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md).
+[`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md).
 
 With
-[`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md),
+[`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md),
 each call sends everything that was said before. Here Mistral keeps the
 conversation, and each call only sends what is new.
 
@@ -27,12 +27,12 @@ conversation, and each call only sends what is new.
 - `conversation_delete()` deletes a conversation.
 
 The functions that read a reply work here too:
-[`chat_text()`](https://mistral.tada.science/reference/chat_results.md),
-[`chat_data()`](https://mistral.tada.science/reference/chat_results.md),
-[`chat_usage()`](https://mistral.tada.science/reference/chat_results.md),
-[`chat_tool_calls()`](https://mistral.tada.science/reference/chat_tools.md)
+[`chat_text()`](https://tada.science/gagnant/reference/chat_results.md),
+[`chat_data()`](https://tada.science/gagnant/reference/chat_results.md),
+[`chat_usage()`](https://tada.science/gagnant/reference/chat_results.md),
+[`chat_tool_calls()`](https://tada.science/gagnant/reference/chat_tools.md)
 and
-[`chat_run_tools()`](https://mistral.tada.science/reference/chat_tools.md).
+[`chat_run_tools()`](https://tada.science/gagnant/reference/chat_tools.md).
 
 ## Usage
 
@@ -87,7 +87,7 @@ conversation_delete(conversation)
 
   \<[`dynamic-dots`](https://rlang.r-lib.org/reference/dyn-dots.html)\>
   The prompt, and its context, as in
-  [`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md):
+  [`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md):
   documents, previous replies and earlier messages. The prompt is
   optional in `conversation_restart()`, and after the results of tools.
 
@@ -104,19 +104,19 @@ conversation_delete(conversation)
 - tools:
 
   Tools that the model can use: a result of
-  [`chat_tool()`](https://mistral.tada.science/reference/chat_tools.md),
+  [`chat_tool()`](https://tada.science/gagnant/reference/chat_tools.md),
   a tool in the format of the API, or a list of them.
 
 - library:
 
   A library that the model can search, from
-  [`library_create()`](https://mistral.tada.science/reference/libraries.md),
+  [`library_create()`](https://tada.science/gagnant/reference/libraries.md),
   or a list of them. Identifiers also work.
 
 - model:
 
   The model to use. See
-  [`models()`](https://mistral.tada.science/reference/models.md).
+  [`models()`](https://tada.science/gagnant/reference/models.md).
 
 - temperature:
 
@@ -148,7 +148,7 @@ conversation_delete(conversation)
   A conversation, from one of these functions or from the `conversation`
   column of `conversation_list()`. `conversation_append()` also takes a
   result of
-  [`chat_run_tools()`](https://mistral.tada.science/reference/chat_tools.md).
+  [`chat_run_tools()`](https://tada.science/gagnant/reference/chat_tools.md).
   The identifier of a conversation works too.
 
 - from:
@@ -195,7 +195,7 @@ The identifier is enough to continue in another session:
 **The whole history stays on Mistral's servers**: prompts, the text of
 documents, results of tools and replies. Delete it with
 `conversation_delete()`. To keep nothing there, use
-[`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md),
+[`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md),
 or `options = list(store = FALSE)` for a conversation that cannot be
 continued.
 
@@ -203,9 +203,9 @@ continued.
 
 The tools and the instructions are set when the conversation starts. As
 with
-[`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md),
+[`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md),
 functions from
-[`chat_tool()`](https://mistral.tada.science/reference/chat_tools.md) do
+[`chat_tool()`](https://tada.science/gagnant/reference/chat_tools.md) do
 not run by themselves:
 
     conv <- conversation_start("Do I need an umbrella in Lyon?", tools = weather)

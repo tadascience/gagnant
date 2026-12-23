@@ -5,13 +5,13 @@ called, and use the result that you send back:
 
 1.  `chat_tool()` describes an R function to the model. Give it in the
     `tools` argument of
-    [`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md).
+    [`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md).
 
 2.  `chat_tool_calls()` shows which calls the model asks for in its
     reply. **None has run at this point.**
 
 3.  `chat_run_tools()` runs them. Give the result to
-    [`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md),
+    [`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md),
     without a prompt, for the model to continue.
 
 The model may then ask for more calls: repeat the last step until
@@ -33,7 +33,7 @@ chat_run_tools(x, tools)
 
   A function. Its result is sent as it is when it is a string, as text
   when it comes from
-  [`ocr()`](https://mistral.tada.science/reference/ocr.md), and as JSON
+  [`ocr()`](https://tada.science/gagnant/reference/ocr.md), and as JSON
   otherwise.
 
 - description:
@@ -55,9 +55,9 @@ chat_run_tools(x, tools)
 - x:
 
   A result of
-  [`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md),
+  [`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md),
   or a conversation from
-  [`conversation_start()`](https://mistral.tada.science/reference/conversations.md).
+  [`conversation_start()`](https://tada.science/gagnant/reference/conversations.md).
 
 - tools:
 
@@ -73,9 +73,9 @@ chat_run_tools(x, tools)
   valid JSON are left as a string.
 
 - `chat_run_tools()`: a `gagnant_tool_results` object, for
-  [`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md)
+  [`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md)
   or
-  [`conversation_append()`](https://mistral.tada.science/reference/conversations.md).
+  [`conversation_append()`](https://tada.science/gagnant/reference/conversations.md).
   Its `results` are a tibble with the columns `id`, `name`, `content`
   and `is_error`. When a function fails, there is a warning, and the
   model receives the message of the error.

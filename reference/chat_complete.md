@@ -41,14 +41,14 @@ chat_complete(
 - tools:
 
   Tools that the model can ask for: a result of
-  [`chat_tool()`](https://mistral.tada.science/reference/chat_tools.md),
+  [`chat_tool()`](https://tada.science/gagnant/reference/chat_tools.md),
   or a list of them. They do not run by themselves: see
-  [`chat_run_tools()`](https://mistral.tada.science/reference/chat_tools.md).
+  [`chat_run_tools()`](https://tada.science/gagnant/reference/chat_tools.md).
 
 - model:
 
   The model to use. See
-  [`models()`](https://mistral.tada.science/reference/models.md).
+  [`models()`](https://tada.science/gagnant/reference/models.md).
 
 - temperature:
 
@@ -75,10 +75,10 @@ chat_complete(
 
 A `gagnant_chat` object: a list with the fields that the API returned.
 Use
-[`chat_text()`](https://mistral.tada.science/reference/chat_results.md),
-[`chat_data()`](https://mistral.tada.science/reference/chat_results.md)
+[`chat_text()`](https://tada.science/gagnant/reference/chat_results.md),
+[`chat_data()`](https://tada.science/gagnant/reference/chat_results.md)
 and
-[`chat_usage()`](https://mistral.tada.science/reference/chat_results.md)
+[`chat_usage()`](https://tada.science/gagnant/reference/chat_results.md)
 to work with it.
 
 ## Prompt and context
@@ -95,11 +95,11 @@ Everything else is context, in any number:
   messages.
 
 - **A document**: a result of
-  [`ocr()`](https://mistral.tada.science/reference/ocr.md), a URL, or a
+  [`ocr()`](https://tada.science/gagnant/reference/ocr.md), a URL, or a
   file from
-  [`file_upload()`](https://mistral.tada.science/reference/files.md).
+  [`file_upload()`](https://tada.science/gagnant/reference/files.md).
   The text of an
-  [`ocr()`](https://mistral.tada.science/reference/ocr.md) result is
+  [`ocr()`](https://tada.science/gagnant/reference/ocr.md) result is
   sent with a marker around each page, so that the model can say which
   page its answer comes from. Mistral reads URLs and files itself.
 
@@ -107,7 +107,7 @@ Everything else is context, in any number:
   the format of the API: `list(role = "user", content = "Hello")`.
 
 - **Results of tools**, from
-  [`chat_run_tools()`](https://mistral.tada.science/reference/chat_tools.md).
+  [`chat_run_tools()`](https://tada.science/gagnant/reference/chat_tools.md).
   There is then usually no prompt: the model continues from the results.
 
 - **A list** of any of these.
@@ -124,14 +124,14 @@ them again to continue. They count in the tokens of each call.
 ## Structured data
 
 With a `schema`, the reply is JSON that follows it, and
-[`chat_data()`](https://mistral.tada.science/reference/chat_results.md)
+[`chat_data()`](https://tada.science/gagnant/reference/chat_results.md)
 turns it into R objects. The top level of a schema must be an object.
 For a table, use an array of objects inside it.
 
 The schema controls the form of the reply, not whether it is true: a
 model can still make up values. Ask for an exact quote with each value,
 then look for it in
-[`ocr_pages()`](https://mistral.tada.science/reference/ocr_results.md):
+[`ocr_pages()`](https://tada.science/gagnant/reference/ocr_results.md):
 this is more reliable than the page that the model gives.
 
 With both a `schema` and `tools`, the model may repeat its answer, which

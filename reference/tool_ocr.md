@@ -1,7 +1,7 @@
 # Let a model read the documents of a folder
 
 `tool_ocr()` creates a tool for
-[`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md).
+[`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md).
 With it, a model can list the documents of one folder, and read the ones
 it needs.
 
@@ -21,7 +21,7 @@ tool_ocr(dir, ..., max_pages = 20)
 
   \<[`dynamic-dots`](https://rlang.r-lib.org/reference/dyn-dots.html)\>
   Other arguments of
-  [`ocr()`](https://mistral.tada.science/reference/ocr.md), such as
+  [`ocr()`](https://tada.science/gagnant/reference/ocr.md), such as
   `model` or `table_format`.
 
 - max_pages:
@@ -32,7 +32,7 @@ tool_ocr(dir, ..., max_pages = 20)
 ## Value
 
 A tool, as from
-[`chat_tool()`](https://mistral.tada.science/reference/chat_tools.md),
+[`chat_tool()`](https://tada.science/gagnant/reference/chat_tools.md),
 named `read_document`.
 
 ## What is sent to Mistral
@@ -40,15 +40,15 @@ named `read_document`.
 The names of the documents in `dir` and its subfolders are sent when the
 model asks for the list. When it reads a document, **the file is
 uploaded to Mistral**, processed by
-[`ocr()`](https://mistral.tada.science/reference/ocr.md), then deleted
+[`ocr()`](https://tada.science/gagnant/reference/ocr.md), then deleted
 from their servers. The text of the pages then stays in the messages of
 the chat.
 
 With
-[`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md),
+[`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md),
 nothing is sent before
-[`chat_run_tools()`](https://mistral.tada.science/reference/chat_tools.md):
-[`chat_tool_calls()`](https://mistral.tada.science/reference/chat_tools.md)
+[`chat_run_tools()`](https://tada.science/gagnant/reference/chat_tools.md):
+[`chat_tool_calls()`](https://tada.science/gagnant/reference/chat_tools.md)
 shows which document the model wants to read. Only put in `dir` what the
 model may see.
 

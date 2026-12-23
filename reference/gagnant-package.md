@@ -13,7 +13,7 @@ Useful links:
 
 - <https://github.com/tadascience/gagnant>
 
-- <https://mistral.tada.science/>
+- <https://tada.science/gagnant/>
 
 - Report bugs at <https://github.com/tadascience/gagnant/issues>
 

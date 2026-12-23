@@ -27,7 +27,7 @@ environment variable.
 
 ## From a scanned PDF to a chat
 
-[`ocr()`](https://mistral.tada.science/reference/ocr.md) reads a
+[`ocr()`](https://tada.science/gagnant/reference/ocr.md) reads a
 document: a file, or a URL as here with a paper from arXiv.
 
 ``` r
@@ -41,7 +41,7 @@ doc
 #> arXiv:2201.04234v3 [cs.LG] 15 Oct 2022 Published as a conference paper at ICLR …
 ```
 
-[`ocr_pages()`](https://mistral.tada.science/reference/ocr_results.md)
+[`ocr_pages()`](https://tada.science/gagnant/reference/ocr_results.md)
 turns the result into a tibble, with one row per page:
 
 ``` r
@@ -153,12 +153,12 @@ for the last three. A sentence that is not in the document would have
 ### Let the model call R functions
 
 With
-[`chat_tool()`](https://mistral.tada.science/reference/chat_tools.md), a
+[`chat_tool()`](https://tada.science/gagnant/reference/chat_tools.md), a
 model can ask for an R function to be called. It only asks: you see the
 call, and decide whether to run it. See
-[`?chat_tools`](https://mistral.tada.science/reference/chat_tools.md).
+[`?chat_tools`](https://tada.science/gagnant/reference/chat_tools.md).
 
-[`tool_ocr()`](https://mistral.tada.science/reference/tool_ocr.md) is
+[`tool_ocr()`](https://tada.science/gagnant/reference/tool_ocr.md) is
 such a tool, for a model to read the documents of a folder:
 
 ``` r
@@ -174,11 +174,11 @@ reply |> chat_run_tools(reports) |> chat_complete(tools = reports)
 ### Let Mistral keep the conversation
 
 With
-[`conversation_start()`](https://mistral.tada.science/reference/conversations.md),
+[`conversation_start()`](https://tada.science/gagnant/reference/conversations.md),
 the history stays at Mistral, and each call only sends what is new.
 Mistral says that this part of its API is about to be deprecated: for
 code that has to last, use
-[`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md).
+[`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md).
 
 ``` r
 
@@ -193,7 +193,7 @@ conversation_delete(conv)
 
 A library is a set of documents that Mistral stores and searches during
 a conversation. As this depends on conversations, it may stop working
-too: [`tool_ocr()`](https://mistral.tada.science/reference/tool_ocr.md)
+too: [`tool_ocr()`](https://tada.science/gagnant/reference/tool_ocr.md)
 does not have this problem.
 
 ``` r
@@ -221,9 +221,9 @@ transcription_segments(interview)
 The segments are a tibble that says who spoke, and when.
 
 The other way round,
-[`speak()`](https://mistral.tada.science/reference/speak.md) reads a
+[`speak()`](https://tada.science/gagnant/reference/speak.md) reads a
 text aloud.
-[`voices()`](https://mistral.tada.science/reference/speak.md) lists the
+[`voices()`](https://tada.science/gagnant/reference/speak.md) lists the
 voices.
 
 ``` r
@@ -270,7 +270,7 @@ execution_get(execution)$status
 
 ### Search by meaning
 
-[`embeddings()`](https://mistral.tada.science/reference/embeddings.md)
+[`embeddings()`](https://tada.science/gagnant/reference/embeddings.md)
 turns texts into a matrix of numbers, with one row per text. Texts with
 a similar meaning have similar rows.
 
@@ -290,7 +290,7 @@ once it has been processed, unless you ask to keep it.
 
 ### What is covered
 
-An [article](https://mistral.tada.science/articles/coverage.html) lists
+An [article](https://tada.science/gagnant/articles/coverage.html) lists
 the parts of the API that have functions, and those that do not.
 
 ## Previously mistral.ai

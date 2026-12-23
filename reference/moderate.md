@@ -14,7 +14,7 @@ moderate(x, ..., model = "mistral-moderation-2603")
 - x:
 
   A character vector, or a reply from
-  [`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md).
+  [`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md).
   For a reply, its last message is scored, given the rest of the chat.
 
 - ...:

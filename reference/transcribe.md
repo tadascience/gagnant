@@ -32,7 +32,7 @@ transcription_segments(x)
 - audio:
 
   The recording: the path of a file, a URL, or a file from
-  [`file_upload()`](https://mistral.tada.science/reference/files.md)
+  [`file_upload()`](https://tada.science/gagnant/reference/files.md)
   with `purpose = "audio"`.
 
 - ...:

@@ -126,7 +126,7 @@ skill_version_update(skill, version, ..., notes = NULL, aliases = NULL)
 ## Versions and aliases
 
 They work as for
-[prompts](https://mistral.tada.science/reference/prompts.md).
+[prompts](https://tada.science/gagnant/reference/prompts.md).
 
 ## Examples
 

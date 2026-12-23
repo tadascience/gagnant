@@ -1,7 +1,7 @@
 # Files stored by Mistral
 
 Upload files to Mistral, and manage them.
-[`ocr()`](https://mistral.tada.science/reference/ocr.md) uploads and
+[`ocr()`](https://tada.science/gagnant/reference/ocr.md) uploads and
 deletes files by itself, so these functions are only needed to keep
 files or to use them several times.
 

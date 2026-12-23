@@ -13,17 +13,17 @@ Center](https://trust.mistral.ai/).
 
 | You use | What is sent | What stays until it is deleted |
 |----|----|----|
-| [`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md), [`code_complete()`](https://mistral.tada.science/reference/code_complete.md) | The whole chat, each time: messages, text of documents, results of tools | Nothing that you can list |
-| [`embeddings()`](https://mistral.tada.science/reference/embeddings.md), [`moderate()`](https://mistral.tada.science/reference/moderate.md) | The texts | Nothing that you can list |
-| [`speak()`](https://mistral.tada.science/reference/speak.md), [`transcribe()`](https://mistral.tada.science/reference/transcribe.md) | The text, or the audio | Nothing that you can list |
-| [`ocr()`](https://mistral.tada.science/reference/ocr.md), [`tool_ocr()`](https://mistral.tada.science/reference/tool_ocr.md) | The document | Nothing: the uploaded file is deleted |
-| [`file_upload()`](https://mistral.tada.science/reference/files.md), `ocr(keep = TRUE)` | The file | The file |
-| [`batch_chat()`](https://mistral.tada.science/reference/batch.md), [`batch_ocr()`](https://mistral.tada.science/reference/batch.md) | All the requests, with the text of the documents | The requests and the results |
-| [`conversation_start()`](https://mistral.tada.science/reference/conversations.md) | What is new, each time | The whole history |
-| [`library_upload()`](https://mistral.tada.science/reference/libraries.md) | The files | The files and their text |
-| [`index_add()`](https://mistral.tada.science/reference/search_index.md) | The text of the documents | The text, and its embeddings |
-| [`prompt_create()`](https://mistral.tada.science/reference/prompts.md), [`skill_create()`](https://mistral.tada.science/reference/skills.md) | The content | The content, with all its versions |
-| [`workflow_start()`](https://mistral.tada.science/reference/workflows.md) | The input | The execution, with its input and its result |
+| [`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md), [`code_complete()`](https://tada.science/gagnant/reference/code_complete.md) | The whole chat, each time: messages, text of documents, results of tools | Nothing that you can list |
+| [`embeddings()`](https://tada.science/gagnant/reference/embeddings.md), [`moderate()`](https://tada.science/gagnant/reference/moderate.md) | The texts | Nothing that you can list |
+| [`speak()`](https://tada.science/gagnant/reference/speak.md), [`transcribe()`](https://tada.science/gagnant/reference/transcribe.md) | The text, or the audio | Nothing that you can list |
+| [`ocr()`](https://tada.science/gagnant/reference/ocr.md), [`tool_ocr()`](https://tada.science/gagnant/reference/tool_ocr.md) | The document | Nothing: the uploaded file is deleted |
+| [`file_upload()`](https://tada.science/gagnant/reference/files.md), `ocr(keep = TRUE)` | The file | The file |
+| [`batch_chat()`](https://tada.science/gagnant/reference/batch.md), [`batch_ocr()`](https://tada.science/gagnant/reference/batch.md) | All the requests, with the text of the documents | The requests and the results |
+| [`conversation_start()`](https://tada.science/gagnant/reference/conversations.md) | What is new, each time | The whole history |
+| [`library_upload()`](https://tada.science/gagnant/reference/libraries.md) | The files | The files and their text |
+| [`index_add()`](https://tada.science/gagnant/reference/search_index.md) | The text of the documents | The text, and its embeddings |
+| [`prompt_create()`](https://tada.science/gagnant/reference/prompts.md), [`skill_create()`](https://tada.science/gagnant/reference/skills.md) | The content | The content, with all its versions |
+| [`workflow_start()`](https://tada.science/gagnant/reference/workflows.md) | The input | The execution, with its input and its result |
 
 “Nothing that you can list” does not mean that Mistral keeps nothing:
 see [below](#what-mistral-keeps-on-its-side).
@@ -35,14 +35,14 @@ or in errors.
 
 ## Documents
 
-[`ocr()`](https://mistral.tada.science/reference/ocr.md) uploads a local
+[`ocr()`](https://tada.science/gagnant/reference/ocr.md) uploads a local
 file, asks for its text, then deletes the file, also when there is an
 error. If the file cannot be deleted, a warning gives its identifier. In
 the meantime, only you can see it. If R stops before the end, Mistral
 deletes the file after an hour.
 
 A file from
-[`file_upload()`](https://mistral.tada.science/reference/files.md) or
+[`file_upload()`](https://tada.science/gagnant/reference/files.md) or
 `ocr(keep = TRUE)` stays until you delete it, and the members of your
 workspace at Mistral can see it. For a file that only you can see, and
 that Mistral deletes after a day:
@@ -54,7 +54,7 @@ file <- file_upload("report.pdf", visibility = "user", expiry = 24)
 
 With a URL, nothing is uploaded: Mistral downloads the document.
 
-With [`tool_ocr()`](https://mistral.tada.science/reference/tool_ocr.md),
+With [`tool_ocr()`](https://tada.science/gagnant/reference/tool_ocr.md),
 the model chooses the files to read, in the folder that you gave. It
 sees the names of all the documents of this folder. Only the files that
 it reads are uploaded, then deleted.
@@ -98,12 +98,12 @@ for (file in old) file_delete(file)
 The list has the files of your workspace, which can include those of
 your colleagues: look at it first.
 
-[`file_url()`](https://mistral.tada.science/reference/files.md) makes a
+[`file_url()`](https://tada.science/gagnant/reference/files.md) makes a
 link that works without a key, for 24 hours by default. Anyone who has
 the link can read the file until then.
 
 A chat from
-[`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md)
+[`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md)
 is in your R session. If you save it, for example with
 [`saveRDS()`](https://rdrr.io/r/base/readRDS.html), the file has all the
 messages and the text of the documents.
@@ -120,7 +120,7 @@ These settings are in your Mistral account, not in gagnant:
   speech and transcription. It [does not
   cover](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention)
   files, batches, conversations and libraries, nor models in preview. As
-  [`ocr()`](https://mistral.tada.science/reference/ocr.md) uploads local
+  [`ocr()`](https://tada.science/gagnant/reference/ocr.md) uploads local
   files, they are outside of it until they are deleted.
 - **Region.** gagnant uses `api.mistral.ai`, and Mistral does not commit
   to a place for its requests. Mistral also has [endpoints for the
@@ -134,7 +134,7 @@ These settings are in your Mistral account, not in gagnant:
   `ocr(pages = )` only processes some pages, but the whole file is
   uploaded.
 - Prefer
-  [`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md)
+  [`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md)
   to a conversation: the history stays in R.
 - When you use a batch, a library or an index, delete it when you have
   the results.
