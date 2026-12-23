@@ -19,6 +19,8 @@ reference:
   contents:
   - ocr
   - ocr_results
+- title: Embeddings
+  contents: embeddings
 - title: Files
   contents: files
 - title: Models
