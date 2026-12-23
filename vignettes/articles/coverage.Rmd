@@ -44,10 +44,6 @@ Other functions work on the results, such as `ocr_pages()`, or combine several o
 | Administration | 84 | Users, workspaces, API keys, spending and billing. Rarely done from R. |
 | Others | 4 | Ingestion pipelines and watermarks. |
 
-## Addresses in the European Union and the United States
-
-gagnant sends its requests to `api.mistral.ai`. Mistral also has [addresses that process requests in the European Union or in the United States](https://docs.mistral.ai/inference/regional-inference), which gagnant cannot use yet. See [where your data goes](your-data.html).
-
 ## Something is missing
 
 If you need one of these, [open an issue](https://github.com/tadascience/gagnant/issues).

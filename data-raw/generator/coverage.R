@@ -62,8 +62,6 @@ new <- c(
   "## Not covered", "",
   "| Part of the API | Operations | Note |", "|---|---|---|",
   vapply(rows[!covered], `[[`, "", "missing"), "",
-  "## Addresses in the European Union and the United States", "",
-  "gagnant sends its requests to `api.mistral.ai`. Mistral also has [addresses that process requests in the European Union or in the United States](https://docs.mistral.ai/inference/regional-inference), which gagnant cannot use yet. See [where your data goes](your-data.html).", "",
   "## Something is missing", "",
   "If you need one of these, [open an issue](https://github.com/tadascience/gagnant/issues)."
 )

@@ -1,7 +1,26 @@
 # The request layer: every endpoint builds its request with req_gagnant() and
 # performs it with perform(). See CONTRIBUTING.md.
 
-base_url <- "https://api.mistral.ai"
+# The global address, or the one of the region that the user has chosen.
+base_url <- function(error_call = caller_env()) {
+  region <- api_region(error_call = error_call)
+  if (is.null(region)) "https://api.mistral.ai" else paste0("https://api.", region, ".mistral.ai")
+}
+
+# A mistake must not send the data elsewhere: it is an error.
+api_region <- function(error_call = caller_env()) {
+  region <- Sys.getenv("MISTRAL_REGION")
+  if (!nzchar(region)) {
+    return(NULL)
+  }
+  if (!region %in% c("eu", "us")) {
+    cli::cli_abort(
+      "The {.envvar MISTRAL_REGION} environment variable must be {.val eu} or {.val us}, not {.val {region}}.",
+      class = "gagnant_error", call = error_call
+    )
+  }
+  region
+}
 
 #' Start a request to the Mistral API
 #'
@@ -17,7 +36,7 @@ req_gagnant <- function(..., repeatable = TRUE, error_call = caller_env()) {
     cli::cli_abort("{.val {path[path %in% c('.', '..')]}} is not an identifier.", call = error_call)
   }
 
-  req <- httr2::request(base_url)
+  req <- httr2::request(base_url(error_call = error_call))
   req <- httr2::req_url_path_append(req, path)
   req <- httr2::req_auth_bearer_token(req, api_key(error_call = error_call))
   req <- httr2::req_user_agent(req, user_agent())
@@ -37,7 +56,7 @@ req_gagnant <- function(..., repeatable = TRUE, error_call = caller_env()) {
 #' path: the query is made apart, and the path is left alone. To use once per request.
 #' @noRd
 req_query <- function(req, ..., .multi = "explode") {
-  query <- httr2::req_url_query(httr2::request(base_url), ..., .multi = .multi)
+  query <- httr2::req_url_query(httr2::request(base_url()), ..., .multi = .multi)
   httr2::req_url(req, paste0(req$url, sub("^[^?]*", "", query$url)))
 }
 
@@ -95,15 +114,23 @@ abort_connection <- function(cnd, error_call = caller_env()) {
 abort_api <- function(resp, error_call = caller_env()) {
   status <- httr2::resp_status(resp)
   api_message <- redact_key(resp_error_message(resp))
+  region <- api_region(error_call = error_call)
+  # the reply of a regional address that does not have this part of the API
+  elsewhere <- !is.null(region) && status == 404 && grepl("no Route matched", api_message %||% "", fixed = TRUE)
+  no_model <- !is.null(region) && grepl("Invalid model", api_message %||% "", fixed = TRUE)
+  if (elsewhere) api_message <- paste0("This is not available at api.", region, ".mistral.ai.")
 
   # The condition does not hold the request, whose headers have the key.
   cli::cli_abort(
     c(
       "The Mistral API returned an error: HTTP {status} {httr2::resp_status_desc(resp)}.",
       x = if (!is.null(api_message)) "{api_message}",
-      i = if (status == 401) "Is the key in {.envvar MISTRAL_API_KEY} valid?"
+      i = if (status == 401) "Is the key in {.envvar MISTRAL_API_KEY} valid?",
+      i = if (elsewhere) "It was not sent to another address. See {.topic gagnant::regions}.",
+      i = if (no_model) "{.fn models} lists the ones of {.val {region}}: see {.topic gagnant::regions}."
     ),
     class = c(
+      if (elsewhere) "gagnant_error_region",
       paste0("gagnant_error_http_", status),
       "gagnant_error_http",
       "gagnant_error"

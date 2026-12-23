@@ -8,4 +8,5 @@ First version.
 * Send many requests for half the price with `batch_chat()` and `batch_ocr()`.
 * Turn audio into text with `transcribe()`, and text into audio with `speak()`.
 * Complete code with `code_complete()`, and check texts with `moderate()`.
+* Process data in the European Union or in the United States with `MISTRAL_REGION`: see `?regions`.
 * Keep files, conversations, libraries, prompts and skills at Mistral, and run workflows.

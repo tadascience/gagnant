@@ -1,11 +1,11 @@
 # Answers requests in order, and records them. Nothing reaches the network:
 # a request without an answer is an error.
-local_api <- function(..., key = "not-a-real-key", env = parent.frame()) {
+local_api <- function(..., key = "not-a-real-key", region = NA, env = parent.frame()) {
   answers <- list(...)
   log <- new.env()
   log$requests <- list()
 
-  withr::local_envvar(MISTRAL_API_KEY = key, .local_envir = env)
+  withr::local_envvar(MISTRAL_API_KEY = key, MISTRAL_REGION = region, .local_envir = env)
   httr2::local_mocked_responses(function(req) {
     log$requests <- c(log$requests, list(req))
     n <- length(log$requests)
