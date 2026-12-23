@@ -42,14 +42,28 @@
 #' the function receives a vector of whole numbers. `enum` then has the possible
 #' elements. Print the tool to see the result.
 #'
+#' `"object"` is for a named list, and `"object[]"` for a tibble, with the elements
+#' or the columns in `properties`:
+#'
+#' ```r
+#' list(type = "object[]", properties = list(
+#'   name = list(type = "chr"),
+#'   age = list(type = "int")
+#' ))
+#' ```
+#'
+#' There are no dates in JSON: describe a text, such as "A date, as 2026-12-23", and
+#' convert it in the function.
+#'
 #' The model cannot use the arguments that a list of descriptions leaves out.
 #'
 #' @section Safety:
 #' The model chooses the arguments, and what it has read can influence it, such as
 #' instructions hidden in a document. Look at `chat_tool_calls()` before running
 #' anything that writes, sends or deletes. `chat_tool_results()` only runs the tools
-#' that you give it, with the arguments that their `parameters` describe. The
-#' functions should check the values.
+#' that you give it, with the arguments that their `parameters` describe, and when
+#' their types are right. Otherwise the function does not run, and the model is told
+#' why. The functions should check the rest, such as paths or limits.
 #'
 #' The results are sent to Mistral, and so are the messages of errors.
 #'
@@ -275,6 +289,17 @@ schema_types <- c(
 # "int[]" is an array of integers. The fields that are not about the array, such as
 # `enum`, are about its elements.
 expand_type <- function(x, argument, error_call = caller_env()) {
+  if (is_bare_list(x[["properties"]]) && is_named(x[["properties"]])) {
+    x$properties <- lapply(set_names(names(x$properties)), function(name) {
+      property <- x$properties[[name]]
+      # a description, as for an argument
+      if (is_string(property)) property <- list(type = "string", description = as.character(property))
+      expand_type(property, paste0(argument, "$", name), error_call = error_call)
+    })
+  }
+  if (is_bare_list(x[["items"]])) {
+    x$items <- expand_type(x$items, paste0(argument, "$items"), error_call = error_call)
+  }
   if (is.null(x[["type"]])) {
     return(x)
   }
@@ -347,7 +372,8 @@ chat_tool_results <- function(x, tools) {
     ))
   }
 
-  results <- Map(function(name, arguments) run_tool(runnable[[name]], arguments), calls$name, calls$arguments)
+  sent <- lapply(waiting_calls(x), function(call) call[["function"]][["arguments"]])
+  results <- Map(function(name, json) run_tool(runnable[[name]], json), calls$name, sent)
   results <- tibble(
     id = calls$id,
     name = calls$name,
@@ -369,30 +395,144 @@ chat_tool_results <- function(x, tools) {
   structure(out, class = "gagnant_tool_results")
 }
 
-run_tool <- function(tool, arguments) {
-  problem <- argument_problem(tool, arguments)
+# `json` is what the model sent. It is checked before R simplifies it, which hides
+# mistakes: [1, "a"] would be two strings.
+run_tool <- function(tool, json) {
+  raw <- parse_arguments(json, simplify = FALSE)
+  schema <- tool_info(tool)$parameters
+  raw <- drop_nulls(raw, schema)
+  problem <- argument_problem(raw, schema)
   if (!is.null(problem)) {
     return(tool_error(tool, problem))
   }
+  arguments <- parse_arguments(json)[names(raw)]
   tryCatch(
-    list(content = tool_content(do.call(unclass(tool), arguments, quote = TRUE)), is_error = FALSE),
+    {
+      arguments <- convert_numbers(as_tibbles(arguments, schema), schema)
+      list(content = tool_content(do.call(unclass(tool), arguments, quote = TRUE)), is_error = FALSE)
+    },
     error = function(cnd) tool_error(tool, conditionMessage(cnd))
   )
 }
 
+# Models send null for an optional argument that they do not use: the function has
+# its default value.
+drop_nulls <- function(raw, schema) {
+  if (!is.list(raw)) {
+    return(raw)
+  }
+  unused <- vapply(names(raw), function(name) {
+    property <- schema$properties[[name]]
+    is.null(raw[[name]]) && !is.null(property[["type"]]) && !name %in% unlist(schema$required) &&
+      length(value_problems(NULL, property, name)) > 0
+  }, NA)
+  if (length(unused)) raw[!unused] else raw
+}
+
 # The model could otherwise reach arguments that were not described to it.
-argument_problem <- function(tool, arguments) {
-  if (!is.list(arguments)) {
+argument_problem <- function(raw, schema) {
+  if (!is.list(raw)) {
     return("The arguments are not a valid JSON object.")
   }
-  unknown <- setdiff(names(arguments), names(tool_info(tool)$parameters$properties))
+  unknown <- setdiff(names(raw), names(schema$properties))
   if (length(unknown)) {
     return(paste0("Unknown arguments: ", paste(unknown, collapse = ", "), "."))
   }
-  missing <- setdiff(unlist(tool_info(tool)$parameters$required), names(arguments))
+  missing <- setdiff(unlist(schema$required), names(raw))
   if (length(missing)) {
     return(paste0("Missing arguments: ", paste(missing, collapse = ", "), "."))
   }
+  problems <- unlist(lapply(names(raw), function(name) value_problems(raw[[name]], schema$properties[[name]], name)))
+  if (length(problems)) paste(utils::head(problems, 5), collapse = " ")
+}
+
+# What is wrong in a value, for the model to correct it. This looks at the types, the
+# possible values, and what is inside arrays and objects, not at the rest of a schema.
+value_problems <- function(x, schema, where) {
+  if (!is.list(schema)) {
+    return(NULL)
+  }
+  types <- unlist(schema[["type"]])
+  # one value is a vector in R
+  if (identical(types, "array") && !is.list(x) && !is.null(x)) {
+    x <- list(x)
+  }
+  ok <- is.null(types) || any(vapply(types, function(type) has_type(x, type), NA))
+  if (ok && length(schema[["enum"]])) {
+    ok <- as_json(x) %in% vapply(schema[["enum"]], as_json, "")
+  }
+  if (!ok) {
+    value <- cli::ansi_strtrim(as_json(x), 100)
+    return(paste0("`", where, "` must be ", property_type(schema), ", not ", value, "."))
+  }
+
+  if (has_type(x, "array") && is.list(schema[["items"]])) {
+    return(unlist(lapply(seq_along(x), function(i) value_problems(x[[i]], schema[["items"]], paste0(where, "[", i, "]")))))
+  }
+  if (has_type(x, "object")) {
+    missing <- setdiff(unlist(schema[["required"]]), names(x))
+    return(c(
+      if (length(missing)) paste0("`", where, "` must have ", paste(missing, collapse = ", "), "."),
+      unlist(lapply(intersect(names(x), names(schema[["properties"]])), function(name) {
+        value_problems(x[[name]], schema[["properties"]][[name]], paste0(where, ".", name))
+      }))
+    ))
+  }
+  NULL
+}
+
+has_type <- function(x, type) {
+  switch(
+    type,
+    string = is.character(x),
+    integer = is.numeric(x) && x == trunc(x),
+    number = is.numeric(x),
+    boolean = is.logical(x),
+    null = is.null(x),
+    array = is.list(x) && is.null(names(x)),
+    object = is.list(x) && !is.null(names(x)),
+    # not a type that is known here
+    TRUE
+  )
+}
+
+as_json <- function(x) {
+  as.character(jsonlite::toJSON(x, auto_unbox = TRUE, null = "null", digits = NA))
+}
+
+# JSON has one kind of number: 3 can be for a double, and 3.0 for an integer.
+convert_numbers <- function(x, schema) {
+  schema <- main_schema(schema)
+  type <- schema$type
+  if (is.null(x) || is.null(type)) {
+    return(x)
+  }
+  if (is.numeric(x)) {
+    # one value, or a vector or matrix for an array
+    while (identical(type, "array")) {
+      schema <- main_schema(schema$items)
+      type <- schema$type
+    }
+    if (identical(type, "number")) {
+      storage.mode(x) <- "double"
+    } else if (identical(type, "integer") && all(abs(x) <= .Machine$integer.max, na.rm = TRUE)) {
+      storage.mode(x) <- "integer"
+    }
+    return(x)
+  }
+  if (is.data.frame(x)) {
+    if (type == "array") schema <- main_schema(schema$items)
+    x[] <- lapply(set_names(names(x)), function(name) {
+      property <- schema$properties[[name]]
+      # a list has one value per row
+      if (is_bare_list(x[[name]])) lapply(x[[name]], convert_numbers, property) else convert_numbers(x[[name]], property)
+    })
+  } else if (is.list(x)) {
+    x[] <- lapply(seq_along(x), function(i) {
+      convert_numbers(x[[i]], if (is.null(names(x))) schema$items else schema$properties[[names(x)[[i]]]])
+    })
+  }
+  x
 }
 
 tool_error <- function(tool, message) {
@@ -459,14 +599,17 @@ waiting_calls <- function(x) {
 }
 
 # The arguments are JSON in a string, or already an object.
-parse_arguments <- function(x) {
+parse_arguments <- function(x, simplify = TRUE) {
+  if (is.null(x)) {
+    return(list())
+  }
   if (!is_string(x)) {
-    return(x %||% list())
+    x <- as_json(x)
   }
   if (!nzchar(trimws(x))) {
     return(list())
   }
-  parsed <- tryCatch(jsonlite::parse_json(x, simplifyVector = TRUE), error = function(cnd) NULL)
+  parsed <- tryCatch(jsonlite::parse_json(x, simplifyVector = simplify), error = function(cnd) NULL)
   if (is.list(parsed) && !is.data.frame(parsed) && (length(parsed) == 0 || is_named(parsed))) parsed else x
 }
 
@@ -478,7 +621,7 @@ property_type <- function(x, one = "one of") {
     return(paste0(property_type(x[["items"]]), "[]"))
   }
   if (length(x[["enum"]])) {
-    return(paste(one, paste(vapply(x[["enum"]], function(value) as.character(jsonlite::toJSON(value, auto_unbox = TRUE, null = "null")), ""), collapse = ", ")))
+    return(paste(one, paste(vapply(x[["enum"]], as_json, ""), collapse = ", ")))
   }
   type <- paste(unlist(x[["type"]]), collapse = " or ")
   if (nzchar(type)) type else "any"

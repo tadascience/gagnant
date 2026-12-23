@@ -95,6 +95,18 @@ An argument is \strong{a single value, unless its type ends with \verb{[]}}: wit
 the function receives a vector of whole numbers. \code{enum} then has the possible
 elements. Print the tool to see the result.
 
+\code{"object"} is for a named list, and \code{"object[]"} for a tibble, with the elements
+or the columns in \code{properties}:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{list(type = "object[]", properties = list(
+  name = list(type = "chr"),
+  age = list(type = "int")
+))
+}\if{html}{\out{</div>}}
+
+There are no dates in JSON: describe a text, such as "A date, as 2026-12-23", and
+convert it in the function.
+
 The model cannot use the arguments that a list of descriptions leaves out.
 }
 
@@ -103,8 +115,9 @@ The model cannot use the arguments that a list of descriptions leaves out.
 The model chooses the arguments, and what it has read can influence it, such as
 instructions hidden in a document. Look at \code{chat_tool_calls()} before running
 anything that writes, sends or deletes. \code{chat_tool_results()} only runs the tools
-that you give it, with the arguments that their \code{parameters} describe. The
-functions should check the values.
+that you give it, with the arguments that their \code{parameters} describe, and when
+their types are right. Otherwise the function does not run, and the model is told
+why. The functions should check the rest, such as paths or limits.
 
 The results are sent to Mistral, and so are the messages of errors.
 }

@@ -224,3 +224,67 @@ test_that("several values are a vector in the function", {
   chat_tool_results(resp_chat(json(asks('{"ids":[3],"status":["a","b"]}', name = "f"))), tool)
   expect_equal(received, list(3L, c("a", "b")))
 })
+
+test_that("the function only runs with the right types", {
+  ran <- 0
+  f <- function(n, status = "new", ids = NULL, people = NULL) ran <<- ran + 1
+  tool <- tool_function(f, "d", list(
+    n = list(type = "int"),
+    status = list(type = "chr", enum = c("new", "sold")),
+    ids = list(type = "int[]"),
+    people = list(type = "object[]", properties = list(name = "Name", age = list(type = "int")), required = "name")
+  ))
+  problem <- function(json) {
+    expect_warning(out <- run_tool(tool, json), class = "gagnant_warning_tool_failed")
+    expect_true(out$is_error)
+    out$content
+  }
+  expect_equal(problem('{"n":"seven"}'), 'Error: `n` must be integer, not "seven".')
+  expect_equal(problem('{"n":1.5}'), "Error: `n` must be integer, not 1.5.")
+  expect_equal(problem('{"n":[1,2]}'), "Error: `n` must be integer, not [1,2].")
+  expect_equal(problem('{"n":null}'), "Error: `n` must be integer, not null.")
+  expect_equal(problem('{"n":1,"status":"old"}'), 'Error: `status` must be one of "new", "sold", not "old".')
+  expect_equal(problem('{"n":1,"ids":[1,"a"]}'), 'Error: `ids[2]` must be integer, not "a".')
+  expect_equal(problem('{"n":1,"people":[{"name":"Ada","age":"x"},{"age":1}]}'),
+    'Error: `people[1].age` must be integer, not "x". `people[2]` must have name.')
+  expect_equal(problem('{"n":true,"status":2}'), 'Error: `n` must be integer, not true. `status` must be one of "new", "sold", not 2.')
+  expect_equal(ran, 0)
+  expect_false(run_tool(tool, '{"n":1,"status":"sold","ids":[1,2]}')$is_error)
+  expect_equal(ran, 1)
+})
+
+test_that("values have the type that was asked for", {
+  received <- NULL
+  f <- function(x, y = "default") { received <<- x; y }
+  get <- function(json, ...) {
+    tool <- tool_function(f, "d", list(x = list(...), y = "Text"))
+    out <- run_tool(tool, json)
+    expect_equal(out, list(content = "default", is_error = FALSE))
+    received
+  }
+  expect_identical(get('{"x":3.0}', type = "int"), 3L)
+  expect_identical(get('{"x":3}', type = "dbl"), 3)
+  expect_identical(get('{"x":3000000000}', type = "int"), 3e9)
+  expect_identical(get('{"x":3,"y":null}', type = "int[]"), 3L)
+  expect_identical(get('{"x":[]}', type = "int[]"), integer())
+  expect_identical(get('{"x":[]}', type = "chr[]"), character())
+  expect_identical(get('{"x":[1,2.5]}', type = "dbl[]"), c(1, 2.5))
+  expect_null(get('{"x":null}', type = c("int", "null")))
+  expect_identical(get('{"x":[[],[1,2]]}', type = "array", items = list(type = "int[]")), list(integer(), 1:2))
+
+  people <- list(name = list(type = "chr"), age = list(type = "dbl"), ids = list(type = "int[]"))
+  expect_identical(
+    get('{"x":[{"name":"Ada","age":36,"ids":[]},{"name":"Bob","age":41,"ids":[1,2]}]}', type = "object[]", properties = people)$ids,
+    list(integer(), 1:2)
+  )
+  expect_identical(get('{"x":[]}', type = "object[]", properties = people[1:2]), tibble(name = character(), age = double()))
+  expect_identical(get('{"x":{"name":"Ada","ids":[]}}', type = "object", properties = people), list(name = "Ada", ids = integer()))
+  expect_identical(get('{"x":"anything"}', description = "Any", anyOf = list(list(type = "string"))), "anything")
+})
+
+test_that("arguments can already be an object", {
+  f <- function(ids) paste(class(ids), length(ids))
+  tool <- tool_function(f, "d", list(ids = list(type = "int[]")))
+  expect_equal(run_tool(tool, list(ids = list(1L, 2L)))$content, "integer 2")
+  expect_equal(run_tool(tool, list(ids = list()))$content, "integer 0")
+})
