@@ -41,9 +41,9 @@ chat_complete(
 - tools:
 
   Tools that the model can ask for: a result of
-  [`chat_tool()`](https://tada.science/gagnant/reference/chat_tools.md),
+  [`tool_function()`](https://tada.science/gagnant/reference/chat_tools.md),
   or a list of them. They do not run by themselves: see
-  [`chat_run_tools()`](https://tada.science/gagnant/reference/chat_tools.md).
+  [`chat_tool_results()`](https://tada.science/gagnant/reference/chat_tools.md).
 
 - model:
 
@@ -107,7 +107,7 @@ Everything else is context, in any number:
   the format of the API: `list(role = "user", content = "Hello")`.
 
 - **Results of tools**, from
-  [`chat_run_tools()`](https://tada.science/gagnant/reference/chat_tools.md).
+  [`chat_tool_results()`](https://tada.science/gagnant/reference/chat_tools.md).
   There is then usually no prompt: the model continues from the results.
 
 - **A list** of any of these.

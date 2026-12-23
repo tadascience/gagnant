@@ -32,7 +32,7 @@ The functions that read a reply work here too:
 [`chat_usage()`](https://tada.science/gagnant/reference/chat_results.md),
 [`chat_tool_calls()`](https://tada.science/gagnant/reference/chat_tools.md)
 and
-[`chat_run_tools()`](https://tada.science/gagnant/reference/chat_tools.md).
+[`chat_tool_results()`](https://tada.science/gagnant/reference/chat_tools.md).
 
 ## Usage
 
@@ -104,7 +104,7 @@ conversation_delete(conversation)
 - tools:
 
   Tools that the model can use: a result of
-  [`chat_tool()`](https://tada.science/gagnant/reference/chat_tools.md),
+  [`tool_function()`](https://tada.science/gagnant/reference/chat_tools.md),
   a tool in the format of the API, or a list of them.
 
 - library:
@@ -148,7 +148,7 @@ conversation_delete(conversation)
   A conversation, from one of these functions or from the `conversation`
   column of `conversation_list()`. `conversation_append()` also takes a
   result of
-  [`chat_run_tools()`](https://tada.science/gagnant/reference/chat_tools.md).
+  [`chat_tool_results()`](https://tada.science/gagnant/reference/chat_tools.md).
   The identifier of a conversation works too.
 
 - from:
@@ -205,12 +205,12 @@ The tools and the instructions are set when the conversation starts. As
 with
 [`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md),
 functions from
-[`chat_tool()`](https://tada.science/gagnant/reference/chat_tools.md) do
-not run by themselves:
+[`tool_function()`](https://tada.science/gagnant/reference/chat_tools.md)
+do not run by themselves:
 
     conv <- conversation_start("Do I need an umbrella in Lyon?", tools = weather)
     chat_tool_calls(conv)
-    conv |> chat_run_tools(weather) |> conversation_append()
+    conv |> chat_tool_results(weather) |> conversation_append()
 
 Tools that run at Mistral are given in the format of the API, such as
 `tools = list(type = "web_search")`. Mistral runs these without asking.

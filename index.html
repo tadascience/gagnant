@@ -175,7 +175,7 @@
 <div class="section level3">
 <h3 id="let-the-model-call-r-functions">Let the model call R functions<a class="anchor" aria-label="anchor" href="#let-the-model-call-r-functions"></a>
 </h3>
-<p>With <code><a href="reference/chat_tools.html">chat_tool()</a></code>, a model can ask for an R function to be called. It only asks: you see the call, and decide whether to run it. See <code><a href="reference/chat_tools.html">?chat_tools</a></code>.</p>
+<p>With <code><a href="reference/chat_tools.html">tool_function()</a></code>, a model can ask for an R function to be called. It only asks: you see the call, and decide whether to run it. See <code><a href="reference/chat_tools.html">?chat_tools</a></code>.</p>
 <p><code><a href="reference/tool_ocr.html">tool_ocr()</a></code> is such a tool, for a model to read the documents of a folder:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reports</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/tool_ocr.html">tool_ocr</a></span><span class="op">(</span><span class="st">"reports"</span><span class="op">)</span></span>
@@ -183,7 +183,7 @@
 <span><span class="va">reply</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chat_complete.html">chat_complete</a></span><span class="op">(</span><span class="st">"Which report mentions Lyon?"</span>, tools <span class="op">=</span> <span class="va">reports</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/chat_tools.html">chat_tool_calls</a></span><span class="op">(</span><span class="va">reply</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">reply</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/chat_tools.html">chat_run_tools</a></span><span class="op">(</span><span class="va">reports</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/chat_complete.html">chat_complete</a></span><span class="op">(</span>tools <span class="op">=</span> <span class="va">reports</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">reply</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/chat_tools.html">chat_tool_results</a></span><span class="op">(</span><span class="va">reports</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/chat_complete.html">chat_complete</a></span><span class="op">(</span>tools <span class="op">=</span> <span class="va">reports</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="let-mistral-keep-the-conversation">Let Mistral keep the conversation<a class="anchor" aria-label="anchor" href="#let-mistral-keep-the-conversation"></a>

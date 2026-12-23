@@ -150,9 +150,9 @@ for the last three. A sentence that is not in the document would have
 ### Let the model call R functions
 
 With
-[`chat_tool()`](https://tada.science/gagnant/reference/chat_tools.md), a
-model can ask for an R function to be called. It only asks: you see the
-call, and decide whether to run it. See
+[`tool_function()`](https://tada.science/gagnant/reference/chat_tools.md),
+a model can ask for an R function to be called. It only asks: you see
+the call, and decide whether to run it. See
 [`?chat_tools`](https://tada.science/gagnant/reference/chat_tools.md).
 
 [`tool_ocr()`](https://tada.science/gagnant/reference/tool_ocr.md) is
@@ -165,7 +165,7 @@ reports <- tool_ocr("reports")
 reply <- chat_complete("Which report mentions Lyon?", tools = reports)
 chat_tool_calls(reply)
 
-reply |> chat_run_tools(reports) |> chat_complete(tools = reports)
+reply |> chat_tool_results(reports) |> chat_complete(tools = reports)
 ```
 
 ### Let Mistral keep the conversation

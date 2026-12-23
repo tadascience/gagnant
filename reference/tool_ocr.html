@@ -71,7 +71,7 @@ told how many there are, and can ask for others.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A tool, as from <code><a href="chat_tools.html">chat_tool()</a></code>, named <code>read_document</code>.</p>
+    <p>A tool, as from <code><a href="chat_tools.html">tool_function()</a></code>, named <code>read_document</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="what-is-sent-to-mistral">What is sent to Mistral<a class="anchor" aria-label="anchor" href="#what-is-sent-to-mistral"></a></h2>
@@ -81,7 +81,7 @@ told how many there are, and can ask for others.</p></dd>
 asks for the list. When it reads a document, <strong>the file is uploaded to
 Mistral</strong>, processed by <code><a href="ocr.html">ocr()</a></code>, then deleted from their servers. The text of
 the pages then stays in the messages of the chat.</p>
-<p>With <code><a href="chat_complete.html">chat_complete()</a></code>, nothing is sent before <code><a href="chat_tools.html">chat_run_tools()</a></code>:
+<p>With <code><a href="chat_complete.html">chat_complete()</a></code>, nothing is sent before <code><a href="chat_tools.html">chat_tool_results()</a></code>:
 <code><a href="chat_tools.html">chat_tool_calls()</a></code> shows which document the model wants to read. Only put in
 <code>dir</code> what the model may see.</p>
     </div>
@@ -130,7 +130,7 @@ the tools as soon as the model asks for them:</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># repeat this until the model has what it needs</span></span></span>
 <span class="r-in"><span><span class="va">reply</span> <span class="op">&lt;-</span> <span class="va">reply</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="chat_tools.html">chat_run_tools</a></span><span class="op">(</span><span class="va">reports</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="chat_tools.html">chat_tool_results</a></span><span class="op">(</span><span class="va">reports</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="chat_complete.html">chat_complete</a></span><span class="op">(</span>tools <span class="op">=</span> <span class="va">reports</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>

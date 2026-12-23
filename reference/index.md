@@ -9,9 +9,9 @@
   [`chat_sources()`](https://tada.science/gagnant/reference/chat_results.md)
   [`chat_usage()`](https://tada.science/gagnant/reference/chat_results.md)
   : Work with the reply of a model
-- [`chat_tool()`](https://tada.science/gagnant/reference/chat_tools.md)
+- [`tool_function()`](https://tada.science/gagnant/reference/chat_tools.md)
   [`chat_tool_calls()`](https://tada.science/gagnant/reference/chat_tools.md)
-  [`chat_run_tools()`](https://tada.science/gagnant/reference/chat_tools.md)
+  [`chat_tool_results()`](https://tada.science/gagnant/reference/chat_tools.md)
   : Let a model ask for R functions to be called
 - [`tool_ocr()`](https://tada.science/gagnant/reference/tool_ocr.md) :
   Let a model read the documents of a folder

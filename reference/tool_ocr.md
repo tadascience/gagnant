@@ -32,7 +32,7 @@ tool_ocr(dir, ..., max_pages = 20)
 ## Value
 
 A tool, as from
-[`chat_tool()`](https://tada.science/gagnant/reference/chat_tools.md),
+[`tool_function()`](https://tada.science/gagnant/reference/chat_tools.md),
 named `read_document`.
 
 ## What is sent to Mistral
@@ -47,7 +47,7 @@ the chat.
 With
 [`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md),
 nothing is sent before
-[`chat_run_tools()`](https://tada.science/gagnant/reference/chat_tools.md):
+[`chat_tool_results()`](https://tada.science/gagnant/reference/chat_tools.md):
 [`chat_tool_calls()`](https://tada.science/gagnant/reference/chat_tools.md)
 shows which document the model wants to read. Only put in `dir` what the
 model may see.
@@ -92,7 +92,7 @@ chat_tool_calls(reply)
 
 # repeat this until the model has what it needs
 reply <- reply |>
-  chat_run_tools(reports) |>
+  chat_tool_results(reports) |>
   chat_complete(tools = reports)
 }
 ```

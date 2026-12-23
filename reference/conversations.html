@@ -16,7 +16,7 @@ conversation_delete() deletes a conversation.
 
 
 The functions that read a reply work here too: chat_text(), chat_data(),
-chat_usage(), chat_tool_calls() and chat_run_tools()."><meta property="og:description" content="These functions may stop working. Mistral says that this part of its API,
+chat_usage(), chat_tool_calls() and chat_tool_results()."><meta property="og:description" content="These functions may stop working. Mistral says that this part of its API,
 which it calls the Agents API, &quot;is about to be deprecated&quot;, without a date. Its
 replacement is only for Python. For code that has to last, use
 chat_complete().
@@ -33,7 +33,7 @@ conversation_delete() deletes a conversation.
 
 
 The functions that read a reply work here too: chat_text(), chat_data(),
-chat_usage(), chat_tool_calls() and chat_run_tools()."><meta property="og:image" content="https://tada.science/gagnant/logo.svg"><script defer src="../doc-popup.js"></script></head><body>
+chat_usage(), chat_tool_calls() and chat_tool_results()."><meta property="og:image" content="https://tada.science/gagnant/logo.svg"><script defer src="../doc-popup.js"></script></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -88,7 +88,7 @@ there in a new conversation. The first one does not change.</p></li>
 retrieves one, without its replies.</p></li>
 <li><p><code>conversation_delete()</code> deletes a conversation.</p></li>
 </ul><p>The functions that read a reply work here too: <code><a href="chat_results.html">chat_text()</a></code>, <code><a href="chat_results.html">chat_data()</a></code>,
-<code><a href="chat_results.html">chat_usage()</a></code>, <code><a href="chat_tools.html">chat_tool_calls()</a></code> and <code><a href="chat_tools.html">chat_run_tools()</a></code>.</p>
+<code><a href="chat_results.html">chat_usage()</a></code>, <code><a href="chat_tools.html">chat_tool_calls()</a></code> and <code><a href="chat_tools.html">chat_tool_results()</a></code>.</p>
     </div>
 
     <div class="section level2">
@@ -158,7 +158,7 @@ below.</p></dd>
 
 
 <dt id="arg-tools">tools<a class="anchor" aria-label="anchor" href="#arg-tools"></a></dt>
-<dd><p>Tools that the model can use: a result of <code><a href="chat_tools.html">chat_tool()</a></code>, a tool
+<dd><p>Tools that the model can use: a result of <code><a href="chat_tools.html">tool_function()</a></code>, a tool
 in the format of the API, or a list of them.</p></dd>
 
 
@@ -199,7 +199,7 @@ text instead. The result is the same as without streaming.</p></dd>
 <dt id="arg-conversation">conversation<a class="anchor" aria-label="anchor" href="#arg-conversation"></a></dt>
 <dd><p>A conversation, from one of these functions or from the
 <code>conversation</code> column of <code>conversation_list()</code>. <code>conversation_append()</code> also
-takes a result of <code><a href="chat_tools.html">chat_run_tools()</a></code>. The identifier of a conversation works
+takes a result of <code><a href="chat_tools.html">chat_tool_results()</a></code>. The identifier of a conversation works
 too.</p></dd>
 
 
@@ -253,10 +253,10 @@ documents, results of tools and replies. Delete it with
 
 
 <p>The tools and the instructions are set when the conversation starts. As with
-<code><a href="chat_complete.html">chat_complete()</a></code>, functions from <code><a href="chat_tools.html">chat_tool()</a></code> do not run by themselves:</p>
+<code><a href="chat_complete.html">chat_complete()</a></code>, functions from <code><a href="chat_tools.html">tool_function()</a></code> do not run by themselves:</p>
 <p></p><div class="sourceCode r"><pre><code><span><span class="va">conv</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/conversations.html">conversation_start</a></span><span class="op">(</span><span class="st">"Do I need an umbrella in Lyon?"</span>, tools <span class="op">=</span> <span class="va">weather</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/chat_tools.html">chat_tool_calls</a></span><span class="op">(</span><span class="va">conv</span><span class="op">)</span></span>
-<span><span class="va">conv</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/chat_tools.html">chat_run_tools</a></span><span class="op">(</span><span class="va">weather</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/conversations.html">conversation_append</a></span><span class="op">(</span><span class="op">)</span></span></code></pre><p></p></div>
+<span><span class="va">conv</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/chat_tools.html">chat_tool_results</a></span><span class="op">(</span><span class="va">weather</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/conversations.html">conversation_append</a></span><span class="op">(</span><span class="op">)</span></span></code></pre><p></p></div>
 <p>Tools that run at Mistral are given in the format of the API, such as
 <code>tools = list(type = "web_search")</code>. Mistral runs these without asking.</p>
     </div>
