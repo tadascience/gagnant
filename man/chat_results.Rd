@@ -3,10 +3,13 @@
 \name{chat_results}
 \alias{chat_results}
 \alias{chat_text}
+\alias{chat_data}
 \alias{chat_usage}
 \title{Work with the reply of a model}
 \usage{
 chat_text(x)
+
+chat_data(x)
 
 chat_usage(x)
 }
@@ -17,6 +20,8 @@ chat_usage(x)
 \itemize{
 \item \code{chat_text()}: a string, or one string per reply when several were asked
 for with \code{n}. It is empty when the model only calls tools.
+\item \code{chat_data()}: a list. In it, arrays of objects are tibbles, and other arrays
+are vectors when their values have the same type.
 \item \code{chat_usage()}: a tibble with one row, and the columns \code{model},
 \code{prompt_tokens}, \code{completion_tokens} and \code{total_tokens}.
 }
@@ -25,6 +30,7 @@ for with \code{n}. It is empty when the model only calls tools.
 \itemize{
 \item \code{chat_text()} gives the text of the reply, without the reasoning that some
 models return.
+\item \code{chat_data()} gives the data of a reply to a prompt with a \code{schema}.
 \item \code{chat_usage()} gives the number of tokens used.
 }
 }

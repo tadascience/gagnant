@@ -23,6 +23,9 @@ parse, as in `file_delete()`.
 - **Arguments** have the names and the defaults of the spec, unless there is a
   reason that the documentation gives. Optional ones are `NULL`, and are not
   sent.
+- **JSON** turns R vectors of length 1 into single values. Use `as.list()` for
+  a field that must be an array, and read fields with `[[` when one name starts
+  another, because `$` matches partial names.
 - **Objects** are the parsed list, with a class such as `gagnant_file`. Do not
   drop the fields that the package does not know.
 - **Listings** are tibbles, with a list-column that holds the objects.

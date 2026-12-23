@@ -36,8 +36,19 @@
 #'
 #' @param ... <[`dynamic-dots`][rlang::dyn-dots]> The prompt, and its context.
 #'   See the section below.
+#' @section Structured data:
+#' With a `schema`, the reply is JSON that follows it, and [chat_data()] turns it
+#' into R objects. The top level of a schema must be an object. For a table, use
+#' an array of objects inside it.
+#'
+#' The schema controls the form of the reply, not whether it is true: a model can
+#' still make up values. Asking for the page and an exact quote with each value
+#' makes them possible to check.
+#'
 #' @param system Instructions for the model: a string. They replace those of a
 #'   previous reply.
+#' @param schema A [JSON schema](https://json-schema.org), as a list, for a
+#'   reply with structured data. See the section below.
 #' @param model The model to use. See [models()].
 #' @param temperature Higher values make the reply more random. The API
 #'   recommends values between 0 and 0.7.
@@ -47,7 +58,8 @@
 #'   [API reference](https://docs.mistral.ai/api/endpoint/chat).
 #'
 #' @return A `gagnant_chat` object: a list with the fields that the API
-#'   returned. Use [chat_text()] and [chat_usage()] to work with it.
+#'   returned. Use [chat_text()], [chat_data()] and [chat_usage()] to work with
+#'   it.
 #' @export
 #' @examplesIf FALSE
 #' reply <- chat_complete("What is the capital of France?")
@@ -65,8 +77,35 @@
 #' ocr("report.pdf") |>
 #'   chat_complete("What are the main findings? Cite the pages.") |>
 #'   chat_complete("Which of them are new?")
+#'
+#' # extract a table
+#' reply <- chat_complete(
+#'   "Which people are mentioned?", doc,
+#'   schema = list(
+#'     type = "object",
+#'     properties = list(
+#'       people = list(
+#'         type = "array",
+#'         items = list(
+#'           type = "object",
+#'           properties = list(
+#'             name = list(type = "string"),
+#'             page = list(type = "integer"),
+#'             quote = list(type = "string", description = "The exact sentence")
+#'           ),
+#'           required = c("name", "page", "quote"),
+#'           additionalProperties = FALSE
+#'         )
+#'       )
+#'     ),
+#'     required = "people",
+#'     additionalProperties = FALSE
+#'   )
+#' )
+#' chat_data(reply)$people
 chat_complete <- function(...,
                           system = NULL,
+                          schema = NULL,
                           model = "mistral-small-latest",
                           temperature = NULL,
                           max_tokens = NULL,
@@ -76,7 +115,14 @@ chat_complete <- function(...,
   check_options(options)
 
   messages <- chat_messages(input$prompt, chat_context(input$context), system = system)
-  options <- c(compact(list(temperature = temperature, max_tokens = max_tokens)), options)
+  options <- c(
+    compact(list(
+      temperature = temperature,
+      max_tokens = max_tokens,
+      response_format = schema_format(schema, options)
+    )),
+    options
+  )
 
   req <- req_chat(messages, model = model, options = options)
   resp_chat(perform(req), messages = messages)
@@ -103,6 +149,54 @@ check_options <- function(options, error_call = caller_env()) {
   if ("stream" %in% names(options)) {
     cli::cli_abort("{.fn chat_complete} does not support streaming yet.", call = error_call)
   }
+}
+
+# Structured data --------------------------------------------------------------
+
+# `strict` is not the default of the API, but without it the schema is only a
+# suggestion.
+schema_format <- function(schema, options = list(), error_call = caller_env()) {
+  if (is.null(schema)) {
+    return(NULL)
+  }
+  if (!is_bare_list(schema) || !is_named(schema)) {
+    cli::cli_abort("{.arg schema} must be a JSON schema, as a named list.", call = error_call)
+  }
+  if (!identical(schema[["type"]], "object")) {
+    cli::cli_abort(
+      c(
+        "The top level of {.arg schema} must have {.code type = \"object\"}.",
+        i = "To get a table, put an array of objects in one of its properties."
+      ),
+      call = error_call
+    )
+  }
+  if ("response_format" %in% names(options)) {
+    cli::cli_abort(
+      "Use either {.arg schema} or {.code options$response_format}, not both.",
+      call = error_call
+    )
+  }
+  list(
+    type = "json_schema",
+    json_schema = list(name = "reply", schema = as_schema(schema), strict = TRUE)
+  )
+}
+
+# JSON schemas have fields that are always arrays or objects, but R vectors of
+# length 1 become single values, and empty lists become arrays.
+as_schema <- function(x) {
+  if (!is.list(x)) {
+    return(x)
+  }
+  for (name in intersect(names(x), c("required", "enum", "examples"))) {
+    # a list here is already an array, or a property that has this name
+    if (!is.list(x[[name]])) x[[name]] <- as.list(x[[name]])
+  }
+  if (is.list(x[["properties"]]) && length(x[["properties"]]) == 0) {
+    x[["properties"]] <- set_names(list(), character())
+  }
+  lapply(x, as_schema)
 }
 
 # Messages ---------------------------------------------------------------------
@@ -243,6 +337,7 @@ text_chunk <- function(text) {
 #'
 #' * `chat_text()` gives the text of the reply, without the reasoning that some
 #'   models return.
+#' * `chat_data()` gives the data of a reply to a prompt with a `schema`.
 #' * `chat_usage()` gives the number of tokens used.
 #'
 #' @param x A result of [chat_complete()].
@@ -250,6 +345,8 @@ text_chunk <- function(text) {
 #' @return
 #' * `chat_text()`: a string, or one string per reply when several were asked
 #'   for with `n`. It is empty when the model only calls tools.
+#' * `chat_data()`: a list. In it, arrays of objects are tibbles, and other arrays
+#'   are vectors when their values have the same type.
 #' * `chat_usage()`: a tibble with one row, and the columns `model`,
 #'   `prompt_tokens`, `completion_tokens` and `total_tokens`.
 #' @name chat_results
@@ -268,6 +365,41 @@ chat_text <- function(x) {
     messages <- Filter(function(m) (m$role %||% "assistant") == "assistant", messages)
     paste(vapply(messages, function(m) content_text(m$content), ""), collapse = "")
   }, "")
+}
+
+#' @rdname chat_results
+#' @export
+chat_data <- function(x) {
+  check_chat(x)
+  text <- chat_text(x)
+  if (length(text) != 1) {
+    cli::cli_abort("{.fn chat_data} needs a result with one reply, not {length(text)}.")
+  }
+
+  data <- tryCatch(jsonlite::fromJSON(text), error = function(cnd) NULL)
+  if (!is.list(data)) {
+    reason <- x$choices[[1]]$finish_reason
+    cli::cli_abort(
+      c(
+        "The reply is not structured data.",
+        i = if (isTRUE(reason %in% c("length", "model_length"))) {
+          "It was cut before the end: increase {.arg max_tokens}."
+        } else {
+          "Use the {.arg schema} argument of {.fn chat_complete}."
+        }
+      ),
+      class = c("gagnant_error_no_data", "gagnant_error")
+    )
+  }
+  as_tibbles(data)
+}
+
+as_tibbles <- function(x) {
+  if (!is.list(x)) {
+    return(x)
+  }
+  x[] <- lapply(x, as_tibbles)
+  if (is.data.frame(x)) tibble::as_tibble(x) else x
 }
 
 #' @rdname chat_results

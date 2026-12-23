@@ -7,6 +7,7 @@
 chat_complete(
   ...,
   system = NULL,
+  schema = NULL,
   model = "mistral-small-latest",
   temperature = NULL,
   max_tokens = NULL,
@@ -19,6 +20,9 @@ See the section below.}
 
 \item{system}{Instructions for the model: a string. They replace those of a
 previous reply.}
+
+\item{schema}{A \href{https://json-schema.org}{JSON schema}, as a list, for a
+reply with structured data. See the section below.}
 
 \item{model}{The model to use. See \code{\link[=models]{models()}}.}
 
@@ -33,7 +37,8 @@ recommends values between 0 and 0.7.}
 }
 \value{
 A \code{gagnant_chat} object: a list with the fields that the API
-returned. Use \code{\link[=chat_text]{chat_text()}} and \code{\link[=chat_usage]{chat_usage()}} to work with it.
+returned. Use \code{\link[=chat_text]{chat_text()}}, \code{\link[=chat_data]{chat_data()}} and \code{\link[=chat_usage]{chat_usage()}} to work with
+it.
 }
 \description{
 \code{chat_complete()} sends a prompt to a model, and returns its reply. Nothing
@@ -72,6 +77,17 @@ A reply includes the documents that were sent before it: do not give them
 again to continue. They count in the tokens of each call.
 }
 
+\section{Structured data}{
+
+With a \code{schema}, the reply is JSON that follows it, and \code{\link[=chat_data]{chat_data()}} turns it
+into R objects. The top level of a schema must be an object. For a table, use
+an array of objects inside it.
+
+The schema controls the form of the reply, not whether it is true: a model can
+still make up values. Asking for the page and an exact quote with each value
+makes them possible to check.
+}
+
 \examples{
 \dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
 reply <- chat_complete("What is the capital of France?")
@@ -89,5 +105,31 @@ chat_complete("What is the capital of France?", system = "Answer in one word.")
 ocr("report.pdf") |>
   chat_complete("What are the main findings? Cite the pages.") |>
   chat_complete("Which of them are new?")
+
+# extract a table
+reply <- chat_complete(
+  "Which people are mentioned?", doc,
+  schema = list(
+    type = "object",
+    properties = list(
+      people = list(
+        type = "array",
+        items = list(
+          type = "object",
+          properties = list(
+            name = list(type = "string"),
+            page = list(type = "integer"),
+            quote = list(type = "string", description = "The exact sentence")
+          ),
+          required = c("name", "page", "quote"),
+          additionalProperties = FALSE
+        )
+      )
+    ),
+    required = "people",
+    additionalProperties = FALSE
+  )
+)
+chat_data(reply)$people
 \dontshow{\}) # examplesIf}
 }
