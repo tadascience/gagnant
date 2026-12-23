@@ -1,41 +1,40 @@
 #' Ask a model
 #'
-#' `chat_complete()` sends messages to a model, and returns its reply. Nothing
-#' is remembered between calls: to continue, give the previous reply back.
+#' `chat_complete()` sends a prompt to a model, and returns its reply. Nothing
+#' is remembered between calls: what the model should know comes after the
+#' prompt, such as a previous reply or a document.
 #'
-#' @section Messages:
-#' `messages` is one of these, or a list that combines them:
+#' @section Context:
+#' After the prompt, give any number of these:
 #'
-#' * A string: a message from the user.
-#' * A named string, where the name is the role: `"system"`, `"user"` or
-#'   `"assistant"`.
-#' * A message in the format of the API, such as
-#'   `list(role = "user", content = "Hello")`.
-#' * A previous result of `chat_complete()`, which stands for all of its
-#'   messages and the reply.
+#' * **A previous reply**, to continue from it. It stands for all of its
+#'   messages.
+#' * **A document**: a result of [ocr()], a URL, or a file from
+#'   [file_upload()]. The text of an [ocr()] result is sent with a marker
+#'   around each page, so that the model can say which page its answer comes
+#'   from. Mistral reads URLs and files itself.
+#' * **Earlier messages**, as strings named `user` or `assistant`, or in the
+#'   format of the API: `list(role = "user", content = "Hello")`.
+#' * **A list** of any of these.
 #'
-#' @section Documents:
-#' Documents are added to the last message, which must come from the user. They
-#' can be:
+#' Messages are sent in the order in which they are given, and the prompt comes
+#' last. Documents are sent with the prompt.
 #'
-#' * A result of [ocr()]. Its text is sent, with a marker around each page, so
-#'   that the model can say which page its answer comes from. This is the best
-#'   choice when you want to check what the model has read.
-#' * A URL, or a file from [file_upload()]. Mistral reads the document itself.
+#' A reply includes the documents that were sent before it: do not give them
+#' again to continue. They count in the tokens of each call.
 #'
-#' Documents stay in the messages, so they are sent again, and count in the
-#' tokens again, each time you continue from the reply.
-#'
-#' @param messages What to send. See the section below.
-#' @param ... Other fields of the request, by name, such as `top_p`, `stop`,
-#'   `random_seed` or `reasoning_effort`. See the
-#'   [API reference](https://docs.mistral.ai/api/endpoint/chat).
-#' @param documents Documents to ask about: a result of [ocr()], a URL, a file
-#'   from [file_upload()], or a list of them.
+#' @param prompt What to ask now: a string.
+#' @param ... <[`dynamic-dots`][rlang::dyn-dots]> Context for the prompt. See
+#'   the section below.
+#' @param system Instructions for the model: a string. They replace those of a
+#'   previous reply.
 #' @param model The model to use. See [models()].
 #' @param temperature Higher values make the reply more random. The API
 #'   recommends values between 0 and 0.7.
 #' @param max_tokens Maximum number of tokens in the reply.
+#' @param options A named list of other fields of the request, such as `top_p`,
+#'   `stop`, `random_seed` or `reasoning_effort`. See the
+#'   [API reference](https://docs.mistral.ai/api/endpoint/chat).
 #'
 #' @return A `gagnant_chat` object: a list with the fields that the API
 #'   returned. Use [chat_text()] and [chat_usage()] to work with it.
@@ -46,26 +45,30 @@
 #' chat_text(reply)
 #'
 #' # continue from the reply
-#' chat_complete(list(reply, "And of Italy?"))
+#' chat_complete("And of Italy?", reply)
 #'
 #' # give instructions
-#' chat_complete(list(system = "Answer in one word.", user = "Capital of France?"))
+#' chat_complete("What is the capital of France?", system = "Answer in one word.")
 #'
-#' # ask about a document
+#' # ask about a document, then continue
 #' doc <- ocr("report.pdf")
-#' chat_complete("What are the main findings? Cite the pages.", documents = doc)
-chat_complete <- function(messages,
+#' reply <- chat_complete("What are the main findings? Cite the pages.", doc)
+#' chat_complete("Which of them are new?", reply)
+chat_complete <- function(prompt,
                           ...,
-                          documents = NULL,
+                          system = NULL,
                           model = "mistral-small-latest",
                           temperature = NULL,
-                          max_tokens = NULL) {
-  messages <- as_messages(messages)
-  messages <- add_documents(messages, documents)
-  options <- list(temperature = temperature, max_tokens = max_tokens)
-  options <- c(options, chat_options(...))
+                          max_tokens = NULL,
+                          options = list()) {
+  check_string(prompt)
+  if (!is.null(system)) check_string(system)
+  check_options(options)
 
-  req <- req_chat(messages, model = model, options = compact(options))
+  messages <- chat_messages(prompt, chat_context(list2(...)), system = system)
+  options <- c(compact(list(temperature = temperature, max_tokens = max_tokens)), options)
+
+  req <- req_chat(messages, model = model, options = options)
   resp_chat(perform(req), messages = messages)
 }
 
@@ -79,56 +82,92 @@ resp_chat <- function(resp, messages = list()) {
   structure(httr2::resp_body_json(resp), messages = messages, class = "gagnant_chat")
 }
 
-chat_options <- function(..., error_call = caller_env()) {
-  options <- list2(...)
-  if (!(length(options) == 0 || is_named(options))) {
-    cli::cli_abort(
-      c(
-        "Arguments in {.arg ...} must be named.",
-        i = "To send several messages, put them in a list."
-      ),
-      call = error_call
-    )
+check_options <- function(options, error_call = caller_env()) {
+  if (!is_bare_list(options) || (length(options) > 0 && !is_named(options))) {
+    cli::cli_abort("{.arg options} must be a named list.", call = error_call)
+  }
+  own <- intersect(names(options), c("model", "messages", "temperature", "max_tokens"))
+  if (length(own)) {
+    cli::cli_abort("{.arg options} cannot set {.field {own}}: use the arguments.", call = error_call)
   }
   if ("stream" %in% names(options)) {
     cli::cli_abort("{.fn chat_complete} does not support streaming yet.", call = error_call)
   }
-  options
 }
 
 # Messages ---------------------------------------------------------------------
 
-as_messages <- function(x, error_call = caller_env()) {
-  if (inherits(x, "gagnant_chat")) {
-    return(chat_history(x, error_call = error_call))
+chat_messages <- function(prompt, context = list(), system = NULL) {
+  messages <- context$messages
+  if (!is.null(system)) {
+    messages <- Filter(function(m) !identical(m$role, "system"), messages)
+    messages <- c(list(list(role = "system", content = system)), messages)
   }
-  if (is.list(x) && is_string(x[["role"]])) {
-    return(list(x))
+  content <- prompt
+  if (length(context$documents)) {
+    content <- c(context$documents, list(text_chunk(prompt)))
   }
-  if ((!is.list(x) && !is.character(x)) || length(x) == 0) {
-    cli::cli_abort(
-      "{.arg messages} must be a string or a list of messages, not {.obj_type_friendly {x}}.",
-      call = error_call
-    )
-  }
-
-  out <- Map(as_message, as.list(x), names2(x), MoreArgs = list(error_call = error_call))
-  unlist(unname(out), recursive = FALSE)
+  c(messages, list(list(role = "user", content = content)))
 }
 
-# A list of messages: a previous result stands for several.
-as_message <- function(x, role, error_call = caller_env()) {
-  if (!is_string(x) || is.na(x)) {
-    if (nzchar(role) || is.character(x)) {
-      cli::cli_abort("Each message must be a single string.", call = error_call)
+# Sorts the context into messages, and documents to send with the prompt.
+chat_context <- function(x, error_call = caller_env()) {
+  out <- list(messages = list(), documents = list())
+  for (i in seq_along(x)) {
+    item <- context_item(x[[i]], names2(x)[[i]], error_call = error_call)
+    out$messages <- c(out$messages, item$messages)
+    out$documents <- c(out$documents, item$documents)
+  }
+  out
+}
+
+context_item <- function(x, name = "", error_call = caller_env()) {
+  if (nzchar(name)) {
+    if (!name %in% c("user", "assistant")) {
+      cli::cli_abort(
+        c(
+          "Unknown argument {.arg {name}}.",
+          i = "Earlier messages are named {.arg user} or {.arg assistant}.",
+          i = "Other fields of the request go in {.arg options}."
+        ),
+        call = error_call
+      )
     }
-    return(as_messages(x, error_call = error_call))
+    check_string(x, arg = name, error_call = error_call)
+    return(list(messages = list(list(role = name, content = x))))
   }
-  if (!nzchar(role)) {
-    role <- "user"
+
+  if (inherits(x, "gagnant_chat")) {
+    return(list(messages = chat_history(x, error_call = error_call)))
   }
-  check_choice(role, c("system", "user", "assistant"), "role", error_call)
-  list(list(role = role, content = x))
+  if (inherits(x, "gagnant_ocr")) {
+    return(list(documents = list(ocr_text_chunk(x))))
+  }
+  if (inherits(x, "gagnant_file")) {
+    return(list(documents = list(ocr_file_chunk(x))))
+  }
+  if (is_string(x) && is_url(x)) {
+    return(list(documents = list(ocr_url_chunk(x))))
+  }
+  if (is_bare_list(x)) {
+    if (is_string(x[["role"]])) {
+      return(list(messages = list(x)))
+    }
+    return(chat_context(x, error_call = error_call))
+  }
+
+  hint <- if (is_string(x) && file.exists(x)) {
+    "To use a local file, read it first with {.code ocr(\"{x}\")}."
+  } else if (is_string(x)) {
+    "Name earlier messages {.arg user} or {.arg assistant}."
+  }
+  cli::cli_abort(
+    c(
+      "After the prompt, give previous replies, documents or earlier messages, not {.obj_type_friendly {x}}.",
+      i = hint
+    ),
+    call = error_call
+  )
 }
 
 chat_history <- function(x, error_call = caller_env()) {
@@ -148,57 +187,13 @@ choice_messages <- function(choice) {
   if (is.null(message)) choice[["messages"]] %||% list() else list(message)
 }
 
-# Documents --------------------------------------------------------------------
-
-add_documents <- function(messages, documents, error_call = caller_env()) {
-  if (is.null(documents)) {
-    return(messages)
-  }
-  if (!is.list(documents) || is.object(documents)) {
-    documents <- as.list(if (is.object(documents)) list(documents) else documents)
-  }
-  chunks <- lapply(documents, document_chunk, error_call = error_call)
-
-  n <- length(messages)
-  if (!identical(messages[[n]]$role, "user")) {
-    cli::cli_abort(
-      "{.arg documents} can only be added when the last message is from the user.",
-      call = error_call
-    )
-  }
-  content <- messages[[n]]$content
-  if (is.character(content)) {
-    content <- list(text_chunk(content))
-  }
-  messages[[n]]$content <- c(unname(chunks), content)
-  messages
-}
-
-document_chunk <- function(x, error_call = caller_env()) {
-  if (inherits(x, "gagnant_ocr")) {
-    source <- gsub("\"", "'", attr(x, "source") %||% "unknown", fixed = TRUE)
-    text <- paste0(
-      "<document source=\"", source, "\">\n",
-      ocr_markdown(x, page_markers = TRUE),
-      "\n</document>"
-    )
-    return(text_chunk(text))
-  }
-  if (inherits(x, "gagnant_file")) {
-    return(ocr_file_chunk(x))
-  }
-  if (is_string(x) && is_url(x)) {
-    return(ocr_url_chunk(x))
-  }
-
-  hint <- if (is_string(x)) "To use a local file, read it first: {.code documents = ocr(\"{x}\")}."
-  cli::cli_abort(
-    c(
-      "{.arg documents} must be results of {.fn ocr}, URLs, or files from {.fn file_upload}.",
-      i = hint
-    ),
-    call = error_call
-  )
+ocr_text_chunk <- function(x) {
+  source <- gsub("\"", "'", attr(x, "source") %||% "unknown", fixed = TRUE)
+  text_chunk(paste0(
+    "<document source=\"", source, "\">\n",
+    ocr_markdown(x, page_markers = TRUE),
+    "\n</document>"
+  ))
 }
 
 text_chunk <- function(text) {

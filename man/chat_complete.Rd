@@ -5,23 +5,23 @@
 \title{Ask a model}
 \usage{
 chat_complete(
-  messages,
+  prompt,
   ...,
-  documents = NULL,
+  system = NULL,
   model = "mistral-small-latest",
   temperature = NULL,
-  max_tokens = NULL
+  max_tokens = NULL,
+  options = list()
 )
 }
 \arguments{
-\item{messages}{What to send. See the section below.}
+\item{prompt}{What to ask now: a string.}
 
-\item{...}{Other fields of the request, by name, such as \code{top_p}, \code{stop},
-\code{random_seed} or \code{reasoning_effort}. See the
-\href{https://docs.mistral.ai/api/endpoint/chat}{API reference}.}
+\item{...}{<\code{\link[rlang:dyn-dots]{dynamic-dots}}> Context for the prompt. See
+the section below.}
 
-\item{documents}{Documents to ask about: a result of \code{\link[=ocr]{ocr()}}, a URL, a file
-from \code{\link[=file_upload]{file_upload()}}, or a list of them.}
+\item{system}{Instructions for the model: a string. They replace those of a
+previous reply.}
 
 \item{model}{The model to use. See \code{\link[=models]{models()}}.}
 
@@ -29,42 +29,40 @@ from \code{\link[=file_upload]{file_upload()}}, or a list of them.}
 recommends values between 0 and 0.7.}
 
 \item{max_tokens}{Maximum number of tokens in the reply.}
+
+\item{options}{A named list of other fields of the request, such as \code{top_p},
+\code{stop}, \code{random_seed} or \code{reasoning_effort}. See the
+\href{https://docs.mistral.ai/api/endpoint/chat}{API reference}.}
 }
 \value{
 A \code{gagnant_chat} object: a list with the fields that the API
 returned. Use \code{\link[=chat_text]{chat_text()}} and \code{\link[=chat_usage]{chat_usage()}} to work with it.
 }
 \description{
-\code{chat_complete()} sends messages to a model, and returns its reply. Nothing
-is remembered between calls: to continue, give the previous reply back.
+\code{chat_complete()} sends a prompt to a model, and returns its reply. Nothing
+is remembered between calls: what the model should know comes after the
+prompt, such as a previous reply or a document.
 }
-\section{Messages}{
+\section{Context}{
 
-\code{messages} is one of these, or a list that combines them:
+After the prompt, give any number of these:
 \itemize{
-\item A string: a message from the user.
-\item A named string, where the name is the role: \code{"system"}, \code{"user"} or
-\code{"assistant"}.
-\item A message in the format of the API, such as
-\code{list(role = "user", content = "Hello")}.
-\item A previous result of \code{chat_complete()}, which stands for all of its
-messages and the reply.
-}
-}
-
-\section{Documents}{
-
-Documents are added to the last message, which must come from the user. They
-can be:
-\itemize{
-\item A result of \code{\link[=ocr]{ocr()}}. Its text is sent, with a marker around each page, so
-that the model can say which page its answer comes from. This is the best
-choice when you want to check what the model has read.
-\item A URL, or a file from \code{\link[=file_upload]{file_upload()}}. Mistral reads the document itself.
+\item \strong{A previous reply}, to continue from it. It stands for all of its
+messages.
+\item \strong{A document}: a result of \code{\link[=ocr]{ocr()}}, a URL, or a file from
+\code{\link[=file_upload]{file_upload()}}. The text of an \code{\link[=ocr]{ocr()}} result is sent with a marker
+around each page, so that the model can say which page its answer comes
+from. Mistral reads URLs and files itself.
+\item \strong{Earlier messages}, as strings named \code{user} or \code{assistant}, or in the
+format of the API: \code{list(role = "user", content = "Hello")}.
+\item \strong{A list} of any of these.
 }
 
-Documents stay in the messages, so they are sent again, and count in the
-tokens again, each time you continue from the reply.
+Messages are sent in the order in which they are given, and the prompt comes
+last. Documents are sent with the prompt.
+
+A reply includes the documents that were sent before it: do not give them
+again to continue. They count in the tokens of each call.
 }
 
 \examples{
@@ -74,13 +72,14 @@ reply
 chat_text(reply)
 
 # continue from the reply
-chat_complete(list(reply, "And of Italy?"))
+chat_complete("And of Italy?", reply)
 
 # give instructions
-chat_complete(list(system = "Answer in one word.", user = "Capital of France?"))
+chat_complete("What is the capital of France?", system = "Answer in one word.")
 
-# ask about a document
+# ask about a document, then continue
 doc <- ocr("report.pdf")
-chat_complete("What are the main findings? Cite the pages.", documents = doc)
+reply <- chat_complete("What are the main findings? Cite the pages.", doc)
+chat_complete("Which of them are new?", reply)
 \dontshow{\}) # examplesIf}
 }

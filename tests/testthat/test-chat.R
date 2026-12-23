@@ -12,7 +12,7 @@ body_of <- function(log, i = 1) log$requests[[i]]$body$data
 
 test_that("chat_complete() sends a string, and returns the reply", {
   log <- local_api(json(chat_body()))
-  reply <- chat_complete("Capital of France?", model = "m", max_tokens = 10, top_p = 0.5)
+  reply <- chat_complete("Capital of France?", model = "m", max_tokens = 10, options = list(top_p = 0.5))
 
   expect_equal(sent(log), "POST /v1/chat/completions")
   expect_equal(body_of(log), list(
@@ -27,20 +27,34 @@ test_that("chat_complete() sends a string, and returns the reply", {
   expect_equal(capture.output(print(reply)), c("<gagnant_chat> m-1, 7 tokens", "Paris"))
 })
 
-test_that("messages can be named strings, API messages, or a mix", {
-  user <- list(role = "user", content = "b")
-  expect_equal(as_messages(list(system = "a", "b")), list(list(role = "system", content = "a"), user))
-  expect_equal(as_messages(c(system = "a", user = "b")), list(list(role = "system", content = "a"), user))
-  expect_equal(as_messages(user), list(user))
-  expect_equal(as_messages(list(user, "b")), list(user, user))
+test_that("the prompt comes last, after the context in its order", {
+  log <- local_api(json(chat_body()), json(chat_body()))
+  api <- list(role = "user", content = "c")
+  chat_complete("now", user = "a", assistant = "b", api, system = "s")
+  chat_complete("now", !!!list(user = "a", assistant = "b"), list(api), system = "s")
+
+  messages <- body_of(log)$messages
+  expect_equal(vapply(messages, `[[`, "", "role"), c("system", "user", "assistant", "user", "user"))
+  expect_equal(vapply(messages, `[[`, "", "content"), c("s", "a", "b", "c", "now"))
+  expect_equal(body_of(log, 2)$messages, messages)
+})
+
+test_that("system replaces the instructions of a previous reply", {
+  log <- local_api(json(chat_body()), json(chat_body()), json(chat_body()))
+  first <- chat_complete("a", system = "old")
+  chat_complete("b", first)
+  chat_complete("b", first, system = "new")
+  systems <- function(i) Filter(function(m) m$role == "system", body_of(log, i)$messages)
+  expect_equal(systems(2), list(list(role = "system", content = "old")))
+  expect_equal(systems(3), list(list(role = "system", content = "new")))
 })
 
 test_that("a reply can be continued, and keeps what the API returned", {
   chunks <- list(list(type = "thinking", thinking = list()), list(type = "text", text = "Paris"))
   log <- local_api(json(chat_body(chunks)), json(chat_body("Rome")), json(chat_body("Madrid")))
   first <- chat_complete("France?")
-  second <- chat_complete(list(first, "Italy?"))
-  chat_complete(list(second, "Spain?"))
+  second <- chat_complete("Italy?", first)
+  chat_complete("Spain?", second)
 
   expect_equal(
     vapply(body_of(log, 3)$messages, `[[`, "", "role"),
@@ -70,13 +84,13 @@ test_that("several messages, several replies and tool calls are handled", {
   )
   reply <- resp_chat(json(body))
   expect_equal(chat_text(reply), "Done")
-  expect_length(as_messages(reply), 3)
+  expect_length(chat_history(reply), 3)
 
   two <- chat_body()
   two$choices <- c(two$choices, chat_body("Lyon")$choices)
   two <- resp_chat(json(two))
   expect_equal(chat_text(two), c("Paris", "Lyon"))
-  expect_error(as_messages(two), "2 replies")
+  expect_error(chat_complete("a", two), "2 replies")
 
   tool <- resp_chat(json(chat_body(NULL, tool_calls = list(list(id = "a")))))
   expect_output(print(tool), "1 tool call")
@@ -88,31 +102,37 @@ test_that("a reply that was cut is shown as incomplete", {
   expect_output(print(resp_chat(json(body))), "incomplete: length")
 })
 
-test_that("documents are added to the last message", {
-  log <- local_api(json(chat_body()), json(chat_body()))
-  chat_complete(list(system = "s", user = "Findings?"), documents = ocr_result())
-  content <- body_of(log)$messages[[2]]$content
+test_that("documents are sent with the prompt", {
+  log <- local_api(json(chat_body()), json(chat_body()), json(chat_body()))
+  reply <- chat_complete("Findings?", ocr_result())
+  content <- body_of(log)$messages[[1]]$content
   expect_match(content[[1]]$text, "<document source=\"a.pdf\">\n<page number=\"1\">", fixed = TRUE)
   expect_equal(content[[2]], list(type = "text", text = "Findings?"))
 
-  chat_complete("Compare", documents = list(
-    new_file(file_body("f")), "https://example.com/a.pdf", "https://example.com/a.png", ocr_result()
-  ))
-  types <- vapply(body_of(log, 2)$messages[[1]]$content, `[[`, "", "type")
+  # continuing sends the document once, where it was
+  chat_complete("More?", reply)
+  messages <- body_of(log, 2)$messages
+  expect_equal(messages[[1]]$content, content)
+  expect_equal(messages[[3]], list(role = "user", content = "More?"))
+
+  chat_complete("Compare", new_file(file_body("f")), list("https://example.com/a.pdf", "https://example.com/a.png"), ocr_result())
+  types <- vapply(body_of(log, 3)$messages[[1]]$content, `[[`, "", "type")
   expect_equal(types, c("file", "document_url", "image_url", "text", "text"))
-  expect_length(add_documents(as_messages("a"), "https://example.com/a.pdf")[[1]]$content, 2)
 })
 
 test_that("mistakes are found before anything is sent", {
   local_api()
-  expect_error(chat_complete(1), "must be a string or a list")
-  expect_error(chat_complete(list()), "must be a string or a list")
-  expect_error(chat_complete(list(robot = "a")), "role")
-  expect_error(chat_complete(list(user = c("a", "b"))), "single string")
-  expect_error(chat_complete("a", "b"), "must be named")
-  expect_error(chat_complete("a", stream = TRUE), "streaming")
-  expect_error(chat_complete("a", documents = "report.pdf"), "ocr(\"report.pdf\")", fixed = TRUE)
-  expect_error(chat_complete(c(assistant = "a"), documents = ocr_result()), "from the user")
+  path <- local_pdf()
+  expect_error(chat_complete(1), "single string")
+  expect_error(chat_complete(c("a", "b")), "single string")
+  expect_error(chat_complete("a", "b"), "Name earlier messages")
+  expect_error(chat_complete("a", path), "ocr(", fixed = TRUE)
+  expect_error(chat_complete("a", 1), "After the prompt")
+  expect_error(chat_complete("a", user = 1), "single string")
+  expect_error(chat_complete("a", temprature = 1), "Unknown argument .*temprature")
+  expect_error(chat_complete("a", options = list(1)), "named list")
+  expect_error(chat_complete("a", options = list(model = "m")), "use the arguments")
+  expect_error(chat_complete("a", options = list(stream = TRUE)), "streaming")
   expect_error(chat_text("a"), "must be a result of")
 })
 

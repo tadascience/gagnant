@@ -69,11 +69,11 @@ Then ask about it. Pages are marked, so that the model can say which
 page its answer comes from:
 
 ``` r
-reply <- chat_complete("What is the main finding? Cite the page.", documents = doc)
+reply <- chat_complete("What is the main finding? Cite the page.", doc)
 reply
 
 # continue from the reply
-chat_complete(list(reply, "Which datasets were used?"))
+chat_complete("Which datasets were used?", reply)
 ```
 
 `ocr_markdown(doc, page_markers = TRUE)` gives the same text as a
