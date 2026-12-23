@@ -222,6 +222,18 @@ batch_results(job)
 batch_delete(job)
 ```
 
+### Search in many documents
+
+A search index finds passages by meaning and by words, with their page. It does not need
+a conversation.
+
+``` r
+index <- index_create("reports")
+index_add(index, lapply(list.files("reports", full.names = TRUE), ocr))
+index_search(index, "How did revenue change?")
+index_delete(index)
+```
+
 ### Search by meaning
 
 `embeddings()` turns texts into a matrix of numbers, with one row per text. Texts with
