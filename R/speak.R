@@ -96,10 +96,9 @@ voices <- function(language = NULL, type = c("all", "preset", "custom"), max = I
   items <- list()
   token <- NULL
   repeat {
-    req <- httr2::req_url_query(
+    req <- req_query(
       req_gagnant("v2", "audio", "voices"),
-      page_size = min(100, ceiling(max)), page_token = token, type = type, language = language,
-      .multi = "explode"
+      page_size = min(100, ceiling(max)), page_token = token, type = type, language = language
     )
     body <- httr2::resp_body_json(perform(req))
     items <- c(items, body$data)

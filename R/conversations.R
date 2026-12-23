@@ -391,7 +391,7 @@ conversation_list <- function(max = Inf) {
   page <- 0
 
   repeat {
-    req <- httr2::req_url_query(req_conversation(), page = page, page_size = page_size)
+    req <- req_query(req_conversation(), page = page, page_size = page_size)
     new <- httr2::resp_body_json(perform(req))
     conversations <- c(conversations, new)
     page <- page + 1

@@ -35,6 +35,20 @@ parse, as in `file_delete()`.
   headers have the key.
 - **Preview endpoints** are marked experimental in their documentation.
 
+### Generated functions
+
+`R/generated-*.R` are written from the API spec. Never edit them. To add or change a
+function, edit `data-raw/generator/overrides.yml`, then run:
+
+```sh
+Rscript data-raw/generator/generate.R
+Rscript -e 'devtools::document()'
+```
+
+The generator fails when the spec does not describe an argument, and for what it cannot
+do, such as streaming, uploads, or a body that is one of several objects. Write these
+functions by hand. What the generated functions share is in `R/generated.R`.
+
 ### Streaming
 
 `perform_stream()` replaces `perform()`: it calls a function with the data of

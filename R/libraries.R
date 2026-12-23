@@ -136,7 +136,7 @@ library_list <- function(search = NULL, max = Inf) {
   token <- NULL
 
   repeat {
-    req <- httr2::req_url_query(
+    req <- req_query(
       req_gagnant("v1", "libraries"),
       page_size = min(100, ceiling(max)), page_token = token, search = search
     )
@@ -254,7 +254,7 @@ library_documents <- function(library, search = NULL, max = Inf) {
   page <- 0
 
   repeat {
-    req <- httr2::req_url_query(
+    req <- req_query(
       req_library(library, "documents"),
       page = page, page_size = page_size, search = search
     )

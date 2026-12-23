@@ -37,6 +37,11 @@ reference:
   contents:
   - code_complete
   - moderate
+- title: Prompts and skills
+  desc: Stored at Mistral, with versions. Experimental.
+  contents:
+  - prompts
+  - skills
 - title: Files
   contents: files
 - title: Models

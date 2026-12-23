@@ -385,7 +385,7 @@ batch_list <- function(max = Inf) {
   jobs <- list()
   page <- 0
   repeat {
-    req <- httr2::req_url_query(req_gagnant("v1", "batch", "jobs"), page = page, page_size = page_size)
+    req <- req_query(req_gagnant("v1", "batch", "jobs"), page = page, page_size = page_size)
     body <- httr2::resp_body_json(perform(req))
     jobs <- c(jobs, body$data)
     page <- page + 1

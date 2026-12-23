@@ -71,3 +71,19 @@ test_that("models() gives one row per model", {
   expect_equal(out$max_context_length, c(32768L, NA))
   expect_true(out$model[[1]]$capabilities$ocr)
 })
+
+test_that("a query does not change the escaping of an identifier", {
+  local_api()
+  req <- req_query(req_gagnant("v1", "files", "a/b?c#d"), x = c("1", "\u00e9&"), y = NULL)
+  expect_equal(req$url, "https://api.mistral.ai/v1/files/a%2Fb%3Fc%23d?x=1&x=%C3%A9%26")
+  expect_equal(req_query(req_gagnant("v1", "files", "a/b"))$url, "https://api.mistral.ai/v1/files/a%2Fb")
+  expect_error(file_get(".."), "not an identifier")
+})
+
+test_that("functions with a query keep the identifier in one piece", {
+  log <- local_api(json(list(url = "https://a.test")), json(list(data = list())), json(list(id = "p")))
+  file_url("a/b")
+  library_documents("a/b")
+  prompt_get("a/b", version = 1)
+  expect_match(sent(log), "/a%2Fb", all = TRUE)
+})

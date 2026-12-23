@@ -1,0 +1,112 @@
+# The operations that become functions, and what the spec does not say about them.
+# An operation that is not here is not generated. For each group:
+#
+# file, title, description, sections, examples: the help page
+# class: the class of the objects
+# omit: parameters that are left out
+# parameters: by name in the spec. `name`: of the argument; `text`: replaces the
+#   description; `object`: also takes an object with this class; `wrap`: a string is the
+#   given field of an object
+# functions: by name, with the `id` of the operation, its `text`, and its `class` when
+#   it is not the one of the group
+
+- file: prompts
+  title: Prompts stored at Mistral
+  class: gagnant_prompt
+  description: |
+    Store prompts once, with their versions, and use them in several projects.
+
+    **Experimental**: Mistral presents this part of its API as beta.
+  sections:
+    Versions and aliases: |
+      A change of the content makes a new version, with a number. An alias, such as
+      `production`, is a name for one version. Ask for an alias, and what your code
+      uses only changes when you move the alias.
+    Variables: |
+      The content can have places to fill, such as `{{language}}`. Mistral does not fill
+      them: do it before you send the prompt, for example with [gsub()].
+  examples: |
+    prompt <- prompt_create("support-reply", "Answer in {{language}}, in two sentences.")
+
+    # a new version, that production uses
+    prompt_version_create(prompt, "Answer in {{language}}, in one sentence.", aliases = "production")
+
+    prompt <- prompt_get("prompt:support-reply", alias = "production")
+    system <- gsub("{{language}}", "French", prompt$definition$content, fixed = TRUE)
+    chat_complete("Where is my order?", system = system)
+
+    prompt_delete(prompt)
+  omit: [sort.field, sort.direction, fields]
+  parameters: &registry
+    prompt_id:
+      name: prompt
+      object: gagnant_prompt
+      text: A prompt from one of these functions, its identifier, or its name after `prompt:`, such as `"prompt:support-reply"`.
+    skill_id:
+      name: skill
+      object: gagnant_skill
+      text: A skill from one of these functions, or its identifier.
+    definition: {wrap: content, text: "The content: a string, or a list with `content` and `variables`."}
+    name: {text: "The name, such as `\"support-reply\"`."}
+    title: {text: A title to display.}
+    description: {text: A description to display.}
+    version: {text: The number of a version. The default is the last one.}
+    alias: {text: "An alias, to use the version that it points to."}
+    aliases: {text: "Names for this version, such as `\"production\"`. An alias is on one version at a time: it moves from the version that has it."}
+    notes: {text: "Notes about this version, such as what changed."}
+    sharingScope: {text: "Who can see it: `\"private\"` or `\"workspace\"`."}
+    workspaceRelation: {text: "With `sharing_scope = \"workspace\"`, what the others can do. The default of the API is `\"writer\"`."}
+    sort_by: {text: "`\"created_at\"`, `\"last_modified_at\"`, `\"name\"` or `\"title\"`."}
+    sort_direction: {text: "`\"asc\"` or `\"desc\"`."}
+    search: {text: "Only list those with this text in their name, title, description or content."}
+  functions:
+    prompt_list: {id: prompts_list, text: lists the prompts.}
+    prompt_get: {id: prompts_get, text: "retrieves a prompt, with its content."}
+    prompt_create: {id: prompts_create, text: stores a prompt.}
+    prompt_update: {id: prompts_update, text: "changes the title, the description, or who can see it."}
+    prompt_delete: {id: prompts_delete, text: "deletes a prompt, with all its versions."}
+    prompt_versions: {id: prompts_list_versions, class: gagnant_prompt_version, text: lists the versions of a prompt.}
+    prompt_version_create: {id: prompts_create_version, class: gagnant_prompt_version, text: "adds a version. When nothing is new, the API keeps the last one."}
+    prompt_version_update:
+      id: prompts_update_version_metadata
+      text: "changes the notes or the aliases of a version."
+      parameters:
+        version: {text: The number of a version.}
+        aliases: {wrap: values}
+
+- file: skills
+  title: Skills stored at Mistral
+  class: gagnant_skill
+  description: |
+    A skill is a method for an assistant: when to use it, the instructions, and files.
+
+    **Experimental**: Mistral presents this part of its API as beta.
+  sections:
+    Versions and aliases: |
+      They work as for [prompts].
+  examples: |
+    skill <- skill_create("review-r-code", list(
+      description = "Use it to review R code.",
+      body = "Check that each exported function has an example."
+    ))
+    skill_versions(skill)
+    skill_delete(skill)
+  omit: [sort.field, sort.direction, fields]
+  parameters:
+    <<: *registry
+    name: {text: "The name, such as `\"review-r-code\"`."}
+    definition: {text: "A list with the `description`, which says when to use the skill, the `body`, which has the instructions, and the `assets`, which are other files."}
+  functions:
+    skill_list: {id: skills_list, text: lists the skills.}
+    skill_get: {id: skills_get, text: "retrieves a skill, with its content."}
+    skill_create: {id: skills_create, text: stores a skill.}
+    skill_update: {id: skills_update, text: changes who can see it.}
+    skill_delete: {id: skills_delete, text: "deletes a skill, with all its versions."}
+    skill_versions: {id: skills_list_versions, class: gagnant_skill_version, text: lists the versions of a skill.}
+    skill_version_create: {id: skills_create_version, class: gagnant_skill_version, text: "adds a version. When nothing is new, the API keeps the last one."}
+    skill_version_update:
+      id: skills_update_version_metadata
+      text: "changes the notes or the aliases of a version."
+      parameters:
+        version: {text: The number of a version.}
+        aliases: {wrap: values}
