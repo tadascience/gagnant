@@ -1,7 +1,7 @@
 test_that("as_content() gives text with page markers", {
   skip_if_not_installed("ellmer")
   content <- as_content(ocr_result())
-  expect_true(S7::S7_inherits(content, ellmer::ContentText))
+  expect_s3_class(content, "ellmer::ContentText")
   expect_match(content@text, "<document source=\"a.pdf\">", fixed = TRUE)
   expect_match(content@text, "<page number=\"2\">\nBefore", fixed = TRUE)
 })
@@ -9,7 +9,7 @@ test_that("as_content() gives text with page markers", {
 test_that("as_contents() adds the figures after their page", {
   skip_if_not_installed("ellmer")
   contents <- as_contents(ocr_result())
-  is_image <- vapply(contents, S7::S7_inherits, NA, class = ellmer::ContentImageInline)
+  is_image <- vapply(contents, inherits, NA, "ellmer::ContentImageInline")
   expect_equal(which(is_image), 5)
   expect_equal(contents[[5]]@type, "image/png")
   expect_equal(contents[[5]]@data, "iVBORw0KGgo=")

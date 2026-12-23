@@ -42,37 +42,41 @@ library(gagnant)
 
 doc <- ocr("https://arxiv.org/pdf/2201.04234", pages = 1:4)
 doc
+#> <gagnant_ocr> https://arxiv.org/pdf/2201.04234
+#> 4 pages, 1 figure, 18,439 characters [mistral-ocr-latest]
+#> arXiv:2201.04234v3 [cs.LG] 15 Oct 2022 Published as a conference paper at ICLR …
 ```
 
-The result is a tibble away, with one row per page:
+`ocr_pages()` turns the result into a tibble, with one row per page:
 
 ``` r
 pages <- ocr_pages(doc)
 pages
+#> # A tibble: 4 × 10
+#>    page markdown       header footer width height   dpi images tables hyperlinks
+#>   <int> <chr>          <chr>  <chr>  <int>  <int> <int> <list> <list> <list>
+#> 1     1 "arXiv:2201.0… <NA>   <NA>     791   1023    93 <list> <list> <chr [6]>
+#> 2     2 "Published as… <NA>   <NA>     791   1023    93 <list> <list> <chr [0]>
+#> 3     3 "Published as… <NA>   <NA>     791   1023    93 <list> <list> <chr [0]>
+#> 4     4 "Published as… <NA>   <NA>     791   1023    93 <list> <list> <chr [0]>
 
 # which pages mention a word?
 pages$page[grepl("ImageNet", pages$markdown)]
+#> [1] 1 3
 ```
 
-It can be used in an [ellmer](https://ellmer.tidyverse.org) chat, with
-any provider. Pages are marked, so that each extracted value can be
-traced to its page:
+The document can go in an [ellmer](https://ellmer.tidyverse.org) chat,
+with any provider. Pages are marked, so that the model can say which
+page its answer comes from:
 
 ``` r
-library(ellmer)
-
-chat <- chat_mistral()
+chat <- ellmer::chat_mistral()
 chat$chat("What is the main finding? Cite the page.", as_content(doc))
-
-chat$chat_structured(
-  "List the datasets used in the experiments.",
-  type = type_array(type_object(
-    name = type_string(),
-    page = type_integer("Page where the dataset is mentioned"),
-    quote = type_string("The sentence that mentions it, word for word")
-  ))
-)
 ```
+
+With `chat_mistral()`, ellmer 0.5.2 can fail with “must be made up
+strings or \<content\> objects, not a list”: it does not read every form
+of reply that Mistral sends.
 
 A local file is uploaded to Mistral, then deleted from their servers
 once it has been processed, unless you ask to keep it.
