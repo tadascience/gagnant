@@ -1,6 +1,6 @@
 city_schema <- r"({"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]})"
 get_weather <- function(city, secret = "no") paste0("Rain in ", city, ", secret: ", secret)
-weather <- function() chat_tool(get_weather, "Current weather", city_schema)
+weather <- function() tool_function(get_weather, "Current weather", city_schema)
 
 asks <- function(..., name = "get_weather") {
   calls <- lapply(list(...), function(arguments) {
@@ -28,7 +28,7 @@ test_that("a tool is asked for, run, and its result sent back", {
   expect_equal(calls$name, "get_weather")
   expect_equal(calls$arguments, list(list(city = "Lyon")))
 
-  results <- reply |> chat_run_tools(weather())
+  results <- reply |> chat_tool_results(weather())
   expect_false(results$results$is_error)
   expect_output(print(results), "1 result\nget_weather: Rain in Lyon")
   final <- results |> chat_complete(tools = weather())
@@ -42,23 +42,23 @@ test_that("a tool is asked for, run, and its result sent back", {
   ))
 })
 
-test_that("nothing runs until chat_run_tools()", {
+test_that("nothing runs until chat_tool_results()", {
   ran <- FALSE
   danger <- function() ran <<- TRUE
-  tool <- chat_tool(danger, "Danger")
+  tool <- tool_function(danger, "Danger")
   local_api(json(asks("{}", name = "danger")))
   reply <- chat_complete("x", tools = tool)
   chat_tool_calls(reply)
   capture.output(print(reply))
   expect_false(ran)
-  chat_run_tools(reply, tool)
+  chat_tool_results(reply, tool)
   expect_true(ran)
 })
 
 test_that("only described arguments are accepted", {
   run <- function(arguments) {
     expect_warning(
-      out <- chat_run_tools(resp_chat(json(asks(arguments))), weather()),
+      out <- chat_tool_results(resp_chat(json(asks(arguments))), weather()),
       class = "gagnant_warning_tool_failed"
     )
     expect_true(out$results$is_error)
@@ -73,9 +73,9 @@ test_that("only described arguments are accepted", {
 test_that("a function that fails tells the model, without the key", {
   withr::local_envvar(MISTRAL_API_KEY = "s3cret-key")
   fail <- function() stop("Bad key s3cret-key")
-  tool <- chat_tool(fail, "Fails")
+  tool <- tool_function(fail, "Fails")
   cnd <- expect_warning(
-    out <- chat_run_tools(resp_chat(json(asks("{}", name = "fail"))), tool),
+    out <- chat_tool_results(resp_chat(json(asks("{}", name = "fail"))), tool),
     class = "gagnant_warning_tool_failed"
   )
   expect_equal(out$results$content, "Error: Bad key <REDACTED>")
@@ -87,9 +87,9 @@ test_that("nothing runs when a tool is missing", {
   known <- function() ran <<- TRUE
   body <- asks("{}", "{ }", name = "known")
   body$choices[[1]]$message$tool_calls[[2]][["function"]]$name <- "other"
-  expect_error(chat_run_tools(resp_chat(json(body)), chat_tool(known, "d")), "other")
+  expect_error(chat_tool_results(resp_chat(json(body)), tool_function(known, "d")), "other")
   expect_false(ran)
-  expect_error(chat_run_tools(resp_chat(json(says("a"))), weather()), "does not ask")
+  expect_error(chat_tool_results(resp_chat(json(says("a"))), weather()), "does not ask")
 })
 
 test_that("calls must be answered, and can be answered by hand", {
@@ -109,15 +109,15 @@ test_that("results are sent as text or JSON", {
 })
 
 test_that("tools are checked", {
-  expect_error(chat_tool(function() 1, "d"), "name")
-  expect_error(chat_tool(1, "d", name = "a"), "must be a function")
-  expect_error(chat_tool(mean, "d", name = "a b"), "letters")
-  expect_error(chat_tool(get_weather, "d", r"({"type": "object", "properties": {"town": {}}})"), "town")
-  expect_error(chat_tool(get_weather, "d", "{"), "parameters.*not valid JSON")
+  expect_error(tool_function(function() 1, "d"), "name")
+  expect_error(tool_function(1, "d", name = "a"), "must be a function")
+  expect_error(tool_function(mean, "d", name = "a b"), "letters")
+  expect_error(tool_function(get_weather, "d", r"({"type": "object", "properties": {"town": {}}})"), "town")
+  expect_error(tool_function(get_weather, "d", "{"), "parameters.*not valid JSON")
   expect_error(as_tools(list(weather(), weather())), "same name")
-  expect_error(as_tools(list(1)), "chat_tool")
+  expect_error(as_tools(list(1)), "tool_function")
   expect_equal(tools_field(list(type = "web_search")), list(list(type = "web_search")))
-  add <- chat_tool(sum, "Adds", name = "add")
+  add <- tool_function(sum, "Adds", name = "add")
   expect_equal(tool_info(add)$name, "add")
   expect_equal(add(1, 2), 3)
   expect_output(print(weather()), "get_weather\\(city\\)")

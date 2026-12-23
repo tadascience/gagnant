@@ -51,7 +51,7 @@ reader <- tool_ocr("penguins")
 
 reply <- chat_complete(question, tools = reader)
 while (nrow(chat_tool_calls(reply)) > 0) {
-  results <- chat_run_tools(reply, reader)
+  results <- chat_tool_results(reply, reader)
   reply <- chat_complete(results, tools = reader)
 }
 chat_text(reply)

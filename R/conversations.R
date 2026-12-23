@@ -19,7 +19,7 @@
 #' * `conversation_delete()` deletes a conversation.
 #'
 #' The functions that read a reply work here too: [chat_text()], [chat_data()],
-#' [chat_usage()], [chat_tool_calls()] and [chat_run_tools()].
+#' [chat_usage()], [chat_tool_calls()] and [chat_tool_results()].
 #'
 #' @section What the object keeps:
 #' A conversation object has the identifier of the conversation, and the result
@@ -41,12 +41,12 @@
 #'
 #' @section Tools:
 #' The tools and the instructions are set when the conversation starts. As with
-#' [chat_complete()], functions from [chat_tool()] do not run by themselves:
+#' [chat_complete()], functions from [tool_function()] do not run by themselves:
 #'
 #' ```r
 #' conv <- conversation_start("Do I need an umbrella in Lyon?", tools = weather)
 #' chat_tool_calls(conv)
-#' conv |> chat_run_tools(weather) |> conversation_append()
+#' conv |> chat_tool_results(weather) |> conversation_append()
 #' ```
 #'
 #' Tools that run at Mistral are given in the format of the API, such as
@@ -57,13 +57,13 @@
 #'   prompt is optional in `conversation_restart()`, and after the results of tools.
 #' @param conversation A conversation, from one of these functions or from the
 #'   `conversation` column of `conversation_list()`. `conversation_append()` also
-#'   takes a result of [chat_run_tools()]. The identifier of a conversation works
+#'   takes a result of [chat_tool_results()]. The identifier of a conversation works
 #'   too.
 #' @param from The entry to restart from: its identifier, or a value of the
 #'   `entry` column of `conversation_history()`. The new conversation keeps this
 #'   entry and those before it.
 #' @param system Instructions for the model: a string.
-#' @param tools Tools that the model can use: a result of [chat_tool()], a tool
+#' @param tools Tools that the model can use: a result of [tool_function()], a tool
 #'   in the format of the API, or a list of them.
 #' @param library A library that the model can search, from [library_create()], or
 #'   a list of them. Identifiers also work.

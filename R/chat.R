@@ -23,7 +23,7 @@
 #'   from. Mistral reads URLs and files itself.
 #' * **Earlier messages**, as strings named `user` or `assistant`, or in the
 #'   format of the API: `list(role = "user", content = "Hello")`.
-#' * **Results of tools**, from [chat_run_tools()]. There is then usually no
+#' * **Results of tools**, from [chat_tool_results()]. There is then usually no
 #'   prompt: the model continues from the results.
 #' * **A list** of any of these.
 #'
@@ -56,8 +56,8 @@
 #' @param schema A [JSON schema](https://json-schema.org), for a reply with
 #'   structured data: a string of JSON, or the same as an R list. See the section
 #'   below.
-#' @param tools Tools that the model can ask for: a result of [chat_tool()], or a
-#'   list of them. They do not run by themselves: see [chat_run_tools()].
+#' @param tools Tools that the model can ask for: a result of [tool_function()], or a
+#'   list of them. They do not run by themselves: see [chat_tool_results()].
 #' @param model The model to use. See [models()].
 #' @param temperature Higher values make the reply more random. The API
 #'   recommends values between 0 and 0.7.
@@ -329,7 +329,7 @@ abort_waiting <- function(n, error_call = caller_env()) {
   cli::cli_abort(
     c(
       "The model waits for the results of {n} tool call{?s}.",
-      i = "Use {.fn chat_run_tools}, or answer without running anything: see {.help chat_run_tools}."
+      i = "Use {.fn chat_tool_results}, or answer without running anything: see {.help chat_tool_results}."
     ),
     call = error_call
   )

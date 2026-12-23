@@ -72,7 +72,7 @@ for (q in names(questions)) step(paste0("tool-", q), {
   reader <- tool_ocr(dir)
   replies <- list(do.call(chat_complete, c(list(questions[[q]]), ask, list(tools = list(reader)))))
   while (nrow(chat_tool_calls(replies[[length(replies)]])) > 0 && length(replies) < max_rounds) {
-    results <- chat_run_tools(replies[[length(replies)]], list(reader))
+    results <- chat_tool_results(replies[[length(replies)]], list(reader))
     replies <- c(replies, list(do.call(chat_complete, c(list(results), ask[-1], list(tools = list(reader))))))
   }
   keep(paste0("tool-", q), replies)

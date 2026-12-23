@@ -27,8 +27,8 @@ previous reply.}
 structured data: a string of JSON, or the same as an R list. See the section
 below.}
 
-\item{tools}{Tools that the model can ask for: a result of \code{\link[=chat_tool]{chat_tool()}}, or a
-list of them. They do not run by themselves: see \code{\link[=chat_run_tools]{chat_run_tools()}}.}
+\item{tools}{Tools that the model can ask for: a result of \code{\link[=tool_function]{tool_function()}}, or a
+list of them. They do not run by themselves: see \code{\link[=chat_tool_results]{chat_tool_results()}}.}
 
 \item{model}{The model to use. See \code{\link[=models]{models()}}.}
 
@@ -74,7 +74,7 @@ around each page, so that the model can say which page its answer comes
 from. Mistral reads URLs and files itself.
 \item \strong{Earlier messages}, as strings named \code{user} or \code{assistant}, or in the
 format of the API: \code{list(role = "user", content = "Hello")}.
-\item \strong{Results of tools}, from \code{\link[=chat_run_tools]{chat_run_tools()}}. There is then usually no
+\item \strong{Results of tools}, from \code{\link[=chat_tool_results]{chat_tool_results()}}. There is then usually no
 prompt: the model continues from the results.
 \item \strong{A list} of any of these.
 }

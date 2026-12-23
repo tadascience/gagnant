@@ -4,12 +4,12 @@
 #' A model cannot run anything by itself. It can ask for a tool to be called, and
 #' use the result that you send back:
 #'
-#' 1. `chat_tool()` describes an R function to the model. Give it in the `tools`
+#' 1. `tool_function()` describes an R function to the model. Give it in the `tools`
 #'    argument of [chat_complete()].
 #' 2. `chat_tool_calls()` shows which calls the model asks for in its reply. **None
 #'    has run at this point.**
-#' 3. `chat_run_tools()` runs them. Give the result to [chat_complete()], without
-#'    a prompt, for the model to continue.
+#' 3. `chat_tool_results()` **runs the functions**, and returns their results. Give
+#'    them to [chat_complete()], without a prompt, for the model to continue.
 #'
 #' The model may then ask for more calls: repeat the last step until
 #' `chat_tool_calls()` has no rows.
@@ -17,7 +17,7 @@
 #' @section Safety:
 #' The model chooses the arguments, and what it has read can influence it, such as
 #' instructions hidden in a document. Look at `chat_tool_calls()` before running
-#' anything that writes, sends or deletes. `chat_run_tools()` only runs the tools
+#' anything that writes, sends or deletes. `chat_tool_results()` only runs the tools
 #' that you give it, with the arguments that their `parameters` describe. The
 #' functions should check the values.
 #'
@@ -45,24 +45,24 @@
 #'   function.
 #' @param x A result of [chat_complete()], or a conversation from
 #'   [conversation_start()].
-#' @param tools A tool from `chat_tool()`, or a list of them.
+#' @param tools A tool from `tool_function()`, or a list of them.
 #'
 #' @return
-#' * `chat_tool()`: a `gagnant_tool` object, which can still be called like the
+#' * `tool_function()`: a `gagnant_tool` object, which can still be called like the
 #'   function.
 #' * `chat_tool_calls()`: a tibble with one row per call, and the columns `id`,
 #'   `name` and `arguments`, a list-column. Arguments that are not valid JSON are
 #'   left as a string.
-#' * `chat_run_tools()`: a `gagnant_tool_results` object, for [chat_complete()]
-#'   or [conversation_append()]. Its `results` are a tibble with the columns `id`, `name`, `content` and
-#'   `is_error`. When a function fails, there is a warning, and the model receives
+#' * `chat_tool_results()`: a `gagnant_tool_results` object, for [chat_complete()]
+#'   or [conversation_append()]. Its `results` are a tibble with the columns `id`,
+#'   `name`, `content` and `is_error`. When a function fails, there is a warning, and the model receives
 #'   the message of the error.
 #'
 #' @name chat_tools
 #' @examplesIf FALSE
 #' get_weather <- function(city) paste("Heavy rain in", city)
 #'
-#' weather <- chat_tool(
+#' weather <- tool_function(
 #'   get_weather,
 #'   description = "Current weather in a city",
 #'   parameters = r"({
@@ -76,13 +76,13 @@
 #' chat_tool_calls(reply)
 #'
 #' reply |>
-#'   chat_run_tools(weather) |>
+#'   chat_tool_results(weather) |>
 #'   chat_complete(tools = weather)
 NULL
 
 #' @rdname chat_tools
 #' @export
-chat_tool <- function(fn, description, parameters = NULL, name = NULL) {
+tool_function <- function(fn, description, parameters = NULL, name = NULL) {
   if (is.null(name)) {
     name <- substitute(fn)
     if (!is.symbol(name)) {
@@ -133,7 +133,7 @@ chat_tool_calls <- function(x) {
 
 #' @rdname chat_tools
 #' @export
-chat_run_tools <- function(x, tools) {
+chat_tool_results <- function(x, tools) {
   check_chat(x)
   tools <- as_tools(tools)
   calls <- chat_tool_calls(x)
@@ -148,7 +148,7 @@ chat_run_tools <- function(x, tools) {
     # before running anything
     cli::cli_abort(c(
       "The model asks for {.val {missing}}, which {?is/are} not in {.arg tools}.",
-      i = "See {.help chat_run_tools} to answer without running a tool."
+      i = "See {.help chat_tool_results} to answer without running a tool."
     ))
   }
 
@@ -227,7 +227,7 @@ as_tools <- function(tools, error_call = caller_env()) {
     inherits(tool, "gagnant_tool") || (is_bare_list(tool) && is_string(tool[["type"]]))
   }, NA))
   if (!ok) {
-    cli::cli_abort("{.arg tools} must be a tool from {.fn chat_tool}, or a list of them.", call = error_call)
+    cli::cli_abort("{.arg tools} must be a tool from {.fn tool_function}, or a list of them.", call = error_call)
   }
   names <- unlist(lapply(tools, function(tool) if (inherits(tool, "gagnant_tool")) tool_info(tool)$name))
   if (anyDuplicated(names)) {

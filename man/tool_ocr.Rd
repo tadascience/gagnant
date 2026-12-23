@@ -16,7 +16,7 @@ such as \code{model} or \code{table_format}.}
 told how many there are, and can ask for others.}
 }
 \value{
-A tool, as from \code{\link[=chat_tool]{chat_tool()}}, named \code{read_document}.
+A tool, as from \code{\link[=tool_function]{tool_function()}}, named \code{read_document}.
 }
 \description{
 \code{tool_ocr()} creates a tool for \code{\link[=chat_complete]{chat_complete()}}. With it, a model can list
@@ -29,7 +29,7 @@ asks for the list. When it reads a document, \strong{the file is uploaded to
 Mistral}, processed by \code{\link[=ocr]{ocr()}}, then deleted from their servers. The text of
 the pages then stays in the messages of the chat.
 
-With \code{\link[=chat_complete]{chat_complete()}}, nothing is sent before \code{\link[=chat_run_tools]{chat_run_tools()}}:
+With \code{\link[=chat_complete]{chat_complete()}}, nothing is sent before \code{\link[=chat_tool_results]{chat_tool_results()}}:
 \code{\link[=chat_tool_calls]{chat_tool_calls()}} shows which document the model wants to read. Only put in
 \code{dir} what the model may see.
 }
@@ -76,7 +76,7 @@ chat_tool_calls(reply)
 
 # repeat this until the model has what it needs
 reply <- reply |>
-  chat_run_tools(reports) |>
+  chat_tool_results(reports) |>
   chat_complete(tools = reports)
 \dontshow{\}) # examplesIf}
 }

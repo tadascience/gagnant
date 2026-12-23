@@ -9,7 +9,7 @@
 #' Mistral**, processed by [ocr()], then deleted from their servers. The text of
 #' the pages then stays in the messages of the chat.
 #'
-#' With [chat_complete()], nothing is sent before [chat_run_tools()]:
+#' With [chat_complete()], nothing is sent before [chat_tool_results()]:
 #' [chat_tool_calls()] shows which document the model wants to read. Only put in
 #' `dir` what the model may see.
 #'
@@ -47,7 +47,7 @@
 #' @param max_pages Maximum number of pages to give to the model at a time. It is
 #'   told how many there are, and can ask for others.
 #'
-#' @return A tool, as from [chat_tool()], named `read_document`.
+#' @return A tool, as from [tool_function()], named `read_document`.
 #' @export
 #' @examplesIf FALSE
 #' reports <- tool_ocr("reports")
@@ -57,7 +57,7 @@
 #'
 #' # repeat this until the model has what it needs
 #' reply <- reply |>
-#'   chat_run_tools(reports) |>
+#'   chat_tool_results(reports) |>
 #'   chat_complete(tools = reports)
 tool_ocr <- function(dir, ..., max_pages = 20) {
   check_string(dir)
@@ -92,7 +92,7 @@ tool_ocr <- function(dir, ..., max_pages = 20) {
     document_pages(cache[[key]], source, pages, max_pages)
   }
 
-  chat_tool(
+  tool_function(
     read_document,
     description = paste(
       "Read a document, as text with a marker around each page.",
