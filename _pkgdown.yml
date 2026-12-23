@@ -19,6 +19,8 @@ reference:
   contents:
   - ocr
   - ocr_results
+- title: Audio
+  contents: transcribe
 - title: Batch
   desc: Many requests, for half the price.
   contents: batch

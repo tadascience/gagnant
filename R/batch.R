@@ -54,7 +54,8 @@
 #'   warning if the job did not succeed.
 #' * `batch_results()`: a tibble with one row per request, and the columns `id`,
 #'   `result` and `error`. `result` is a list-column with the same objects as from
-#'   [chat_complete()], [ocr()] or [embeddings()], and lists for other endpoints.
+#'   [chat_complete()], [ocr()], [embeddings()] or [transcribe()], and lists for
+#'   other endpoints.
 #'   When a request failed, `result` is `NULL` and `error` says why.
 #' * `batch_list()`: a tibble with one row per job. The `job` column holds the
 #'   objects.
@@ -160,8 +161,7 @@ ocr_batch_chunk <- function(x, error_call = caller_env()) {
   if (is_url(x)) {
     return(ocr_url_chunk(x))
   }
-  data <- jsonlite::base64_enc(readBin(x, "raw", file.size(x)))
-  url <- paste0("data:", mime_type(x), ";base64,", gsub("\n", "", data, fixed = TRUE))
+  url <- paste0("data:", mime_type(x), ";base64,", base64_file(x))
   if (startsWith(mime_type(x), "image/")) {
     list(type = "image_url", image_url = url)
   } else {
@@ -372,6 +372,7 @@ batch_result <- function(body, request, endpoint) {
     ),
     "v1/ocr" = structure(body, source = request$custom_id, class = "gagnant_ocr"),
     "v1/embeddings" = embedding_matrix(body$data),
+    "v1/audio/transcriptions" = new_transcription(body),
     body
   )
 }

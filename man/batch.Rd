@@ -96,7 +96,8 @@ fields that the API returned. \code{batch_wait()} returns it invisibly, with a
 warning if the job did not succeed.
 \item \code{batch_results()}: a tibble with one row per request, and the columns \code{id},
 \code{result} and \code{error}. \code{result} is a list-column with the same objects as from
-\code{\link[=chat_complete]{chat_complete()}}, \code{\link[=ocr]{ocr()}} or \code{\link[=embeddings]{embeddings()}}, and lists for other endpoints.
+\code{\link[=chat_complete]{chat_complete()}}, \code{\link[=ocr]{ocr()}}, \code{\link[=embeddings]{embeddings()}} or \code{\link[=transcribe]{transcribe()}}, and lists for
+other endpoints.
 When a request failed, \code{result} is \code{NULL} and \code{error} says why.
 \item \code{batch_list()}: a tibble with one row per job. The \code{job} column holds the
 objects.

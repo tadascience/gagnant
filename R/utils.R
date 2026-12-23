@@ -68,3 +68,7 @@ check_max <- function(max, error_call = caller_env()) {
 as_iso_time <- function(x) {
   as.POSIXct(x, format = "%Y-%m-%dT%H:%M:%OS", tz = "UTC")
 }
+
+base64_file <- function(path) {
+  gsub("\n", "", jsonlite::base64_enc(readBin(path, "raw", file.size(path))), fixed = TRUE)
+}
