@@ -77,6 +77,8 @@
 <p>The Mistral API has 372 operations, and gagnant has functions for 77
 of them. An operation is a method and a path, such as
 <code>POST /v1/ocr</code>.</p>
+<p>Of the 295 others, 219 are in parts of the API that have no
+functions, and 76 are left out of the parts that have some.</p>
 <div class="section level2">
 <h2 id="covered">Covered<a class="anchor" aria-label="anchor" href="#covered"></a>
 </h2>
@@ -277,12 +279,13 @@ changes.</td>
 <tr class="odd">
 <td>Observability</td>
 <td>67</td>
-<td>Only for Enterprise organizations.</td>
+<td>Traces, datasets and evaluations. Only for Enterprise
+organizations.</td>
 </tr>
 <tr class="even">
 <td>Connectors, triggers and webhooks</td>
 <td>34</td>
-<td></td>
+<td>Links with other services.</td>
 </tr>
 <tr class="odd">
 <td>Responses</td>
@@ -292,12 +295,13 @@ changes.</td>
 <tr class="even">
 <td>Realtime voice</td>
 <td>13</td>
-<td></td>
+<td>Live conversations by voice.</td>
 </tr>
 <tr class="odd">
 <td>Administration</td>
 <td>84</td>
-<td>Users, workspaces, API keys, spending and billing.</td>
+<td>Users, workspaces, API keys, spending and billing. Rarely done from
+R.</td>
 </tr>
 <tr class="even">
 <td>Others</td>
@@ -306,6 +310,19 @@ changes.</td>
 </tr>
 </tbody>
 </table>
+</div>
+<div class="section level2">
+<h2 id="addresses-in-the-european-union-and-the-united-states">Addresses in the European Union and the United States<a class="anchor" aria-label="anchor" href="#addresses-in-the-european-union-and-the-united-states"></a>
+</h2>
+<p>gagnant sends its requests to <code>api.mistral.ai</code>. Mistral
+also has <a href="https://docs.mistral.ai/inference/regional-inference" class="external-link">addresses
+that process requests in the European Union or in the United States</a>,
+which gagnant cannot use yet. See <a href="your-data.html">where your
+data goes</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="something-is-missing">Something is missing<a class="anchor" aria-label="anchor" href="#something-is-missing"></a>
+</h2>
 <p>If you need one of these, <a href="https://github.com/tadascience/gagnant/issues" class="external-link">open an
 issue</a>.</p>
 </div>
