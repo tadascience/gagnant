@@ -40,6 +40,14 @@ nothing to parse, as in
   key.
 - **Preview endpoints** are marked experimental in their documentation.
 
+### Streaming
+
+`perform_stream()` replaces `perform()`: it calls a function with the
+data of each event, and closes the connection whatever happens. The
+exported function should return the same object with and without
+streaming, as `stream_chat()` does. In the spec, a path that ends with
+`#stream` is not a URL: the request goes to the path before the `#`.
+
 ## Tests
 
 Tests run offline and without a key: `local_api()` in

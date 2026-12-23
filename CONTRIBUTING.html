@@ -61,6 +61,10 @@
 <li>
 <strong>Preview endpoints</strong> are marked experimental in their documentation.</li>
 </ul></div>
+<div class="section level3">
+<h3 id="streaming">Streaming<a class="anchor" aria-label="anchor" href="#streaming"></a></h3>
+<p><code>perform_stream()</code> replaces <code>perform()</code>: it calls a function with the data of each event, and closes the connection whatever happens. The exported function should return the same object with and without streaming, as <code>stream_chat()</code> does. In the spec, a path that ends with <code>#stream</code> is not a URL: the request goes to the path before the <code>#</code>.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="tests">Tests<a class="anchor" aria-label="anchor" href="#tests"></a></h2>

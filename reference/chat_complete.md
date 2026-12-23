@@ -14,6 +14,7 @@ chat_complete(
   model = "mistral-small-latest",
   temperature = NULL,
   max_tokens = NULL,
+  stream = FALSE,
   options = list()
 )
 ```
@@ -49,6 +50,12 @@ chat_complete(
 - max_tokens:
 
   Maximum number of tokens in the reply.
+
+- stream:
+
+  Show the reply as it is written? `TRUE` prints the text, and returns
+  the result invisibly. A function is called with each new piece of text
+  instead. The result is the same as without streaming.
 
 - options:
 
@@ -134,6 +141,9 @@ chat_complete("What is the capital of France?", system = "Answer in one word.")
 ocr("report.pdf") |>
   chat_complete("What are the main findings? Cite the pages.") |>
   chat_complete("Which of them are new?")
+
+# show the reply as it is written
+reply <- chat_complete("Tell me a story.", stream = TRUE)
 
 # extract a table
 schema <- r"({
