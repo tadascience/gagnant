@@ -510,6 +510,10 @@ Stored at Mistral, with versions. Experimental.
 
 - [Ask questions across a set of
   documents](https://tada.science/gagnant/articles/ask-documents.md):
+- [From a pile of PDFs to a data
+  frame](https://tada.science/gagnant/articles/extract.md):
+- [Many documents for half the
+  price](https://tada.science/gagnant/articles/batches.md):
 - [Let a model call R
   functions](https://tada.science/gagnant/articles/tools.md):
 - [Where your data
