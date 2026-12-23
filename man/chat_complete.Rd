@@ -84,8 +84,8 @@ into R objects. The top level of a schema must be an object. For a table, use
 an array of objects inside it.
 
 The schema controls the form of the reply, not whether it is true: a model can
-still make up values. Asking for the page and an exact quote with each value
-makes them possible to check.
+still make up values. Ask for an exact quote with each value, then look for it
+in \code{\link[=ocr_pages]{ocr_pages()}}: this is more reliable than the page that the model gives.
 }
 
 \examples{

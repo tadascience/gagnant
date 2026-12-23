@@ -89,6 +89,63 @@ reply |> chat_complete("Which datasets were used?")
 Check the answers against the pages. For this second question, the model also
 named datasets that are not in the four pages it was given.
 
+### Extract data that can be checked
+
+With a JSON schema, the reply is data. Ask for the exact sentence with each value:
+
+``` r
+schema <- list(
+  type = "object",
+  properties = list(
+    datasets = list(
+      type = "array",
+      items = list(
+        type = "object",
+        properties = list(
+          name = list(type = "string"),
+          page = list(type = "integer"),
+          quote = list(type = "string", description = "The exact sentence")
+        ),
+        required = c("name", "page", "quote"),
+        additionalProperties = FALSE
+      )
+    )
+  ),
+  required = "datasets",
+  additionalProperties = FALSE
+)
+
+reply <- doc |> chat_complete("Which datasets were used?", schema = schema)
+datasets <- chat_data(reply)$datasets
+```
+
+Then look for each sentence in the document, to trace the value to its page:
+
+``` r
+find_page <- function(quote) {
+  pages$page[grepl(quote, pages$markdown, fixed = TRUE)][1]
+}
+datasets$found_on <- vapply(datasets$quote, find_page, 1L)
+
+datasets[c("name", "page", "found_on")]
+#> # A tibble: 8 × 3
+#>   name         page found_on
+#>   <chr>       <int>    <int>
+#> 1 WILDS           1        1
+#> 2 ImageNet        1        1
+#> 3 BREEDS          1        1
+#> 4 CIFAR           1        1
+#> 5 MNIST           1        1
+#> 6 ImageNet-C      2        3
+#> 7 ImageNet-v2     2        3
+#> 8 ImageNet-R      2        3
+```
+
+All the sentences are in the document, but the model gave the wrong page for the
+last three. A sentence that is not in the document would have `NA`.
+
+### Good to know
+
 `ocr_markdown(doc, page_markers = TRUE)` gives the same text as a string, for
 other packages such as [ellmer](https://ellmer.tidyverse.org).
 

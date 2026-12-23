@@ -42,8 +42,8 @@
 #' an array of objects inside it.
 #'
 #' The schema controls the form of the reply, not whether it is true: a model can
-#' still make up values. Asking for the page and an exact quote with each value
-#' makes them possible to check.
+#' still make up values. Ask for an exact quote with each value, then look for it
+#' in [ocr_pages()]: this is more reliable than the page that the model gives.
 #'
 #' @param system Instructions for the model: a string. They replace those of a
 #'   previous reply.
