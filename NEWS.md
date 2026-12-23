@@ -1,6 +1,6 @@
 # gagnant 0.1.0
 
-First version for CRAN. The package was called `mistral.ai` before, and has been written again: its functions have new names, and it no longer depends on ellmer.
+First version.
 
 * Read documents with `ocr()`, `ocr_markdown()`, `ocr_pages()` and `ocr_save_images()`.
 * Chat with `chat_complete()`, with documents, images, structured data, streaming and tools. `tool_ocr()` lets a model read the documents of a folder.
