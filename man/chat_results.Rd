@@ -21,7 +21,9 @@ chat_usage(x)
 \item \code{chat_text()}: a string, or one string per reply when several were asked
 for with \code{n}. It is empty when the model only calls tools.
 \item \code{chat_data()}: a list. In it, arrays of objects are tibbles, and other arrays
-are vectors when their values have the same type.
+are vectors when their values have the same type. An empty array has the
+columns, or the type, that the \code{schema} describes: a table without rows is
+still a tibble.
 \item \code{chat_usage()}: a tibble with one row, and the columns \code{model},
 \code{prompt_tokens}, \code{completion_tokens} and \code{total_tokens}.
 }

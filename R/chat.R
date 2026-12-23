@@ -131,11 +131,13 @@ chat_complete <- function(...,
   }
 
   messages <- chat_messages(input$prompt, chat_context(input$context), system = system)
+  response_format <- schema_format(schema, options)
+  schema <- response_format$json_schema$schema
   options <- c(
     compact(list(
       temperature = temperature,
       max_tokens = max_tokens,
-      response_format = schema_format(schema, options),
+      response_format = response_format,
       tools = tools_field(tools)
     )),
     options
@@ -144,14 +146,14 @@ chat_complete <- function(...,
   if (streaming) options$stream <- TRUE
   req <- req_chat(messages, model = model, options = options)
   if (!streaming) {
-    return(resp_chat(perform(req), messages = messages))
+    return(resp_chat(perform(req), messages = messages, schema = schema))
   }
   if (is.function(stream)) {
-    return(stream_chat(req, messages, on_text = stream))
+    return(stream_chat(req, messages, on_text = stream, schema = schema))
   }
   # end the line, also after an error or an interrupt
   on.exit(cat("\n"), add = TRUE)
-  invisible(stream_chat(req, messages, on_text = print_text))
+  invisible(stream_chat(req, messages, on_text = print_text, schema = schema))
 }
 
 print_text <- function(text) {
@@ -165,12 +167,13 @@ req_chat <- function(messages, model, options = list(), error_call = caller_env(
   httr2::req_body_json(req, c(list(model = model, messages = messages), options))
 }
 
-resp_chat <- function(resp, messages = list()) {
-  new_chat(httr2::resp_body_json(resp), messages)
+resp_chat <- function(resp, messages = list(), schema = NULL) {
+  new_chat(httr2::resp_body_json(resp), messages, schema = schema)
 }
 
-new_chat <- function(x, messages = list()) {
-  structure(x, messages = messages, class = "gagnant_chat")
+# The schema is kept for chat_data().
+new_chat <- function(x, messages = list(), schema = NULL) {
+  structure(x, messages = messages, schema = schema, class = "gagnant_chat")
 }
 
 check_options <- function(options, error_call = caller_env()) {
@@ -440,7 +443,9 @@ text_chunk <- function(text) {
 #' * `chat_text()`: a string, or one string per reply when several were asked
 #'   for with `n`. It is empty when the model only calls tools.
 #' * `chat_data()`: a list. In it, arrays of objects are tibbles, and other arrays
-#'   are vectors when their values have the same type.
+#'   are vectors when their values have the same type. An empty array has the
+#'   columns, or the type, that the `schema` describes: a table without rows is
+#'   still a tibble.
 #' * `chat_usage()`: a tibble with one row, and the columns `model`,
 #'   `prompt_tokens`, `completion_tokens` and `total_tokens`.
 #' @name chat_results
@@ -486,15 +491,87 @@ chat_data <- function(x) {
       class = c("gagnant_error_no_data", "gagnant_error")
     )
   }
-  as_tibbles(data)
+  as_tibbles(data, attr(x, "schema"))
 }
 
-as_tibbles <- function(x) {
+# Follows the schema along with the data, because an empty array says nothing
+# about what it would contain.
+as_tibbles <- function(x, schema = NULL) {
   if (!is.list(x)) {
     return(x)
   }
-  x[] <- lapply(x, as_tibbles)
-  if (is.data.frame(x)) tibble::as_tibble(x) else x
+  schema <- main_schema(schema)
+  is_array <- identical(schema$type, "array")
+  # an empty object has names, even if there are none
+  if (is_array && length(x) == 0 && (is.data.frame(x) || is.null(names(x)))) {
+    return(empty_array(schema$items))
+  }
+
+  if (is.data.frame(x)) {
+    if (is_array) schema <- main_schema(schema$items)
+    x[] <- lapply(set_names(names(x)), function(name) {
+      column <- x[[name]]
+      property <- schema$properties[[name]]
+      # a list has one value per row, and a data frame has one object per row
+      if (is_bare_list(column)) lapply(column, as_tibbles, property) else as_tibbles(column, property)
+    })
+    return(tibble::as_tibble(x))
+  }
+  x[] <- lapply(seq_along(x), function(i) {
+    as_tibbles(x[[i]], if (is.null(names(x))) schema$items else schema$properties[[names(x)[[i]]]])
+  })
+  x
+}
+
+# The type, items and properties of a schema, when there is only one type besides
+# null. Otherwise they are NULL.
+main_schema <- function(schema) {
+  if (!is.list(schema)) {
+    return(NULL)
+  }
+  either <- schema[["anyOf"]] %||% schema[["oneOf"]]
+  if (!is.null(either)) {
+    either <- Filter(function(s) !is.list(s) || !identical(s[["type"]], "null"), either)
+    return(if (length(either) == 1) main_schema(either[[1]]))
+  }
+
+  type <- setdiff(unlist(schema[["type"]]), "null")
+  if (length(type) == 0 && length(schema[["enum"]]) && all(vapply(schema[["enum"]], is_string, NA))) {
+    type <- "string"
+  }
+  list(
+    type = if (length(type) == 1) type,
+    items = schema[["items"]],
+    properties = schema[["properties"]]
+  )
+}
+
+empty_array <- function(items) {
+  items <- main_schema(items)
+  if (identical(items$type, "object")) {
+    columns <- lapply(items$properties, function(property) {
+      # without a known type, logical() can be combined with any other
+      if (identical(main_schema(property)$type, "object")) {
+        empty_array(property)
+      } else {
+        empty_vector(main_schema(property)$type, default = logical())
+      }
+    })
+    return(tibble::new_tibble(columns, nrow = 0))
+  }
+  empty_vector(items$type, default = list())
+}
+
+empty_vector <- function(type, default) {
+  switch(
+    type %||% "",
+    string = character(),
+    integer = integer(),
+    number = double(),
+    boolean = logical(),
+    array = list(),
+    default
+  )
 }
 
 #' @rdname chat_results

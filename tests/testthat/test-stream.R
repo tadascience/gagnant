@@ -141,3 +141,10 @@ test_that("an HTTP error is the same as without streaming", {
     "Invalid model", class = "gagnant_error_http_400"
   )
 })
+
+test_that("structured data can be streamed", {
+  local_stream(chunk(list(content = '{"x":')), chunk(list(content = "[]}"), "stop"))
+  schema <- r"({"type": "object", "properties": {"x": {"type": "array", "items": {"type": "string"}}}})"
+  reply <- chat_complete("a", schema = schema, stream = identity)
+  expect_identical(chat_data(reply), list(x = character()))
+})

@@ -98,3 +98,64 @@ test_that("mistakes in the schema are found before anything is sent", {
     "not both"
   )
 })
+
+# the data of a reply to a prompt with this schema for `x`
+data_for <- function(content, x) {
+  local_api(json(unclass(reply_with(content))))
+  schema <- list(type = "object", properties = list(x = x), required = "x")
+  chat_data(chat_complete("a", schema = schema))$x
+}
+
+test_that("an empty table has the columns of the schema", {
+  person <- list(type = "object", properties = list(
+    name = list(type = "string"),
+    page = list(type = c("integer", "null")),
+    score = list(anyOf = list(list(type = "number"), list(type = "null"))),
+    ok = list(type = "boolean"),
+    role = list(enum = c("a", "b")),
+    tags = list(type = "array", items = list(type = "string")),
+    at = list(type = "object", properties = list(city = list(type = "string"))),
+    any = list(description = "Anything")
+  ))
+  expected <- tibble(
+    name = character(), page = integer(), score = double(), ok = logical(),
+    role = character(), tags = list(), at = tibble(city = character()), any = logical()
+  )
+  expect_identical(data_for('{"x":[]}', list(type = "array", items = person)), expected)
+  expect_identical(data_for('{"x":[]}', list(type = c("array", "null"), items = person)), expected)
+  expect_null(data_for('{"x":null}', list(type = c("array", "null"), items = person)))
+})
+
+test_that("an empty array of values has their type", {
+  array_of <- function(...) list(type = "array", items = list(...))
+  expect_identical(data_for('{"x":[]}', array_of(type = "string")), character())
+  expect_identical(data_for('{"x":[]}', array_of(type = "number")), double())
+  expect_identical(data_for('{"x":[]}', array_of(type = c("string", "integer"))), list())
+  expect_identical(data_for('{"x":[]}', list(type = "array")), list())
+  expect_identical(data_for('{"x":[[],["a"]]}', array_of(type = "array", items = list(type = "string"))), list(character(), "a"))
+})
+
+test_that("empty arrays inside of a table follow the schema", {
+  people <- list(type = "array", items = list(type = "object", properties = list(
+    tags = list(type = "array", items = list(type = "string")),
+    jobs = list(type = "array", items = list(type = "object", properties = list(title = list(type = "string")))),
+    at = list(type = "object", properties = list(zip = list(type = "array", items = list(type = "integer"))))
+  )))
+  data <- data_for(
+    '{"x":[{"tags":[],"jobs":[],"at":{"zip":[]}},{"tags":["a"],"jobs":[{"title":"b"}],"at":{"zip":[1]}}]}',
+    people
+  )
+  expect_identical(data$tags, list(character(), "a"))
+  expect_identical(data$jobs, list(tibble(title = character()), tibble(title = "b")))
+  expect_identical(data$at$zip, list(integer(), 1L))
+
+  data <- data_for('{"x":[{"tags":[],"jobs":[],"at":{"zip":[]}},{"tags":[],"jobs":null,"at":{"zip":[]}}]}', people)
+  expect_identical(data$tags, list(character(), character()))
+  expect_identical(data$jobs, list(tibble(title = character()), NULL))
+  expect_identical(data$at$zip, list(integer(), integer()))
+})
+
+test_that("an empty object stays a list, and a reply without a schema is read as it is", {
+  expect_identical(data_for('{"x":{}}', list(type = "object", properties = list(a = list(type = "string")))), set_names(list(), character()))
+  expect_identical(chat_data(reply_with('{"x":[]}'))$x, list())
+})
