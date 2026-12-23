@@ -56,8 +56,8 @@ test_that("batch_ocr() sends local documents inside of the batch", {
   local_api(json(file_body("in-1")), json(job_body()), json(file_body("in-1")), json(job_body()))
   dir <- withr::local_tempdir()
   dir.create(file.path(dir, "b"))
-  writeLines("x", file.path(dir, "a.pdf"))
-  writeLines("y", file.path(dir, "b", "c.png"))
+  writeBin(charToRaw("x\n"), file.path(dir, "a.pdf"))
+  writeBin(charToRaw("y\n"), file.path(dir, "b", "c.png"))
   batch_ocr(dir, pages = 1)
   expect_setequal(vapply(upload$lines, `[[`, "", "custom_id"), c("a.pdf", "b/c.png"))
   pdf <- Find(function(x) x$custom_id == "a.pdf", upload$lines)$body
