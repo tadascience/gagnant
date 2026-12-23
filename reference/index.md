@@ -53,6 +53,21 @@ Mistral stores and searches the documents. Experimental.
   [`ocr_save_images()`](http://mistral.tada.science/reference/ocr_results.md)
   : Work with the result of OCR
 
+## Batch
+
+Many requests, for half the price.
+
+- [`batch_chat()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_ocr()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_create()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_get()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_wait()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_results()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_list()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_cancel()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_delete()`](http://mistral.tada.science/reference/batch.md) :
+  Send many requests at once, for half the price
+
 ## Embeddings
 
 - [`embeddings()`](http://mistral.tada.science/reference/embeddings.md)

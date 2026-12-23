@@ -209,6 +209,19 @@ chat_sources(conv)
 library_delete(lib)
 ```
 
+### Send many requests for half the price
+
+A batch is processed when Mistral has time, usually within minutes. R
+does not have to stay open.
+
+``` r
+
+job <- batch_ocr("reports")
+batch_wait(job)
+batch_results(job)
+batch_delete(job)
+```
+
 ### Search by meaning
 
 [`embeddings()`](http://mistral.tada.science/reference/embeddings.md)
@@ -293,6 +306,21 @@ Mistral stores and searches the documents. Experimental.
   [`ocr_pages()`](http://mistral.tada.science/reference/ocr_results.md)
   [`ocr_save_images()`](http://mistral.tada.science/reference/ocr_results.md)
   : Work with the result of OCR
+
+## Batch
+
+Many requests, for half the price.
+
+- [`batch_chat()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_ocr()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_create()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_get()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_wait()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_results()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_list()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_cancel()`](http://mistral.tada.science/reference/batch.md)
+  [`batch_delete()`](http://mistral.tada.science/reference/batch.md) :
+  Send many requests at once, for half the price
 
 ## Embeddings
 

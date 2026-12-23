@@ -209,6 +209,19 @@ chat_sources(conv)
 library_delete(lib)
 ```
 
+### Send many requests for half the price
+
+A batch is processed when Mistral has time, usually within minutes. R
+does not have to stay open.
+
+``` r
+
+job <- batch_ocr("reports")
+batch_wait(job)
+batch_results(job)
+batch_delete(job)
+```
+
 ### Search by meaning
 
 [`embeddings()`](http://mistral.tada.science/reference/embeddings.md)
