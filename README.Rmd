@@ -270,8 +270,30 @@ x <- embeddings(c("The cat sleeps", "A feline is napping", "Revenue went up"))
 
 ### Good to know
 
-`ocr_markdown(doc, page_markers = TRUE)` gives the same text as a string, for
-other packages such as [ellmer](https://ellmer.tidyverse.org).
-
 A local file is uploaded to Mistral, then deleted from their servers once it has
 been processed, unless you ask to keep it.
+
+## gagnant and ellmer
+
+[ellmer](https://ellmer.tidyverse.org) is for chatting with models from many providers,
+Mistral included. gagnant is for what Mistral offers, documents first.
+
+- **Use gagnant** to read documents, transcribe, speak, compute embeddings, moderate,
+  send batches to Mistral, or work with its files, libraries and search indexes.
+- **Use ellmer** to chat with several providers, or for a chat that runs tools by
+  itself, chats in parallel, or has a window to type in.
+
+gagnant can chat too, which is enough when you only use Mistral, or want to see each
+tool call before it runs.
+
+They work together: gagnant reads the document, and ellmer chats about it, with any
+provider.
+
+``` r
+doc <- gagnant::ocr("report.pdf")
+
+chat <- ellmer::chat_anthropic()
+chat$chat("What are the main findings?", gagnant::ocr_markdown(doc, page_markers = TRUE))
+```
+
+`tool_ocr()` can also be a tool of an ellmer chat: see `?tool_ocr`.
