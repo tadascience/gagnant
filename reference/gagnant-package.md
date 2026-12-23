@@ -25,10 +25,6 @@ Authors:
 
 - Romain François <romain@tada.science>
 
-- Felix Mil <felix.mil.dev@gmail.com>
-
-- James Wade <github@jameshwade.com>
-
 Other contributors:
 
 - tada.science \[copyright holder\]
