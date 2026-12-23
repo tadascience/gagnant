@@ -8,10 +8,13 @@ Authors@R: c(
     person("tada.science", role = "cph")
   )
 Description: An unofficial client for the 'Mistral AI' API
-    <https://docs.mistral.ai/api>. It is not affiliated with, nor endorsed
-    by, 'Mistral AI'.
+    <https://docs.mistral.ai/api>. Extracts the text of documents with optical
+    character recognition, chats with models, with tools and structured data,
+    searches in documents, transcribes audio, and sends many requests in
+    batches. Results are lists and data frames. The package is not affiliated
+    with, nor endorsed by, 'Mistral AI'.
 License: MIT + file LICENSE
-URL: https://github.com/tadascience/gagnant, http://mistral.tada.science/
+URL: https://github.com/tadascience/gagnant, https://mistral.tada.science/
 BugReports: https://github.com/tadascience/gagnant/issues
 Depends:
     R (>= 4.1.0)

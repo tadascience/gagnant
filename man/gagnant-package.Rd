@@ -8,13 +8,13 @@
 \description{
 \if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
 
-An unofficial client for the 'Mistral AI' API \url{https://docs.mistral.ai/api}. It is not affiliated with, nor endorsed by, 'Mistral AI'.
+An unofficial client for the 'Mistral AI' API \url{https://docs.mistral.ai/api}. Extracts the text of documents with optical character recognition, chats with models, with tools and structured data, searches in documents, transcribes audio, and sends many requests in batches. Results are lists and data frames. The package is not affiliated with, nor endorsed by, 'Mistral AI'.
 }
 \seealso{
 Useful links:
 \itemize{
   \item \url{https://github.com/tadascience/gagnant}
-  \item \url{http://mistral.tada.science/}
+  \item \url{https://mistral.tada.science/}
   \item Report bugs at \url{https://github.com/tadascience/gagnant/issues}
 }
 
