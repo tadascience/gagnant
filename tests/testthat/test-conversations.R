@@ -24,7 +24,7 @@ test_that("a conversation starts, and only what is new is sent after", {
   expect_s3_class(conv, "gagnant_conversation")
   expect_equal(conv$new_field, "kept")
   expect_equal(chat_text(conv), "Hello")
-  expect_equal(chat_usage(conv), tibble(model = "m-1", prompt_tokens = 5L, completion_tokens = 2L, total_tokens = 7L))
+  expect_equal(chat_usage(conv), tibble(model = "m-1", prompt_tokens = 5L, completion_tokens = 2L, connector_tokens = 0L, total_tokens = 7L))
   expect_output(print(conv), "conv-1, 7 tokens\nHello")
 
   body <- data_of(log, 1)
@@ -180,4 +180,27 @@ test_that("API errors are reported, and a request that adds is not repeated", {
   expect_error(conversation_history("conv-1"), "Not found", class = "gagnant_error_http_404")
   expect_error(conversation_append("conv-1", "a"), "Down", class = "gagnant_error_http_503")
   expect_length(log$requests, 2)
+})
+
+test_that("chat_sources() lists what the reply refers to", {
+  reference <- function(title, ...) list(type = "tool_reference", tool = "document_library", title = title, ...)
+  conv <- new_conversation(conv_body(output(list(
+    text_chunk("Up"), reference("a.pdf", url = "https://a.test", description = "A"),
+    reference("b.pdf", url = NULL), reference("b.pdf", url = NULL), text_chunk(".")
+  ))))
+  expect_equal(chat_text(conv), "Up.")
+  expect_equal(chat_sources(conv), tibble(
+    title = c("a.pdf", "b.pdf"), url = c("https://a.test", NA), description = c("A", NA), tool = "document_library"
+  ))
+  none <- chat_sources(new_conversation(conv_body(output("Up"))))
+  expect_equal(dim(none), c(0, 4))
+  expect_error(chat_sources("a"), "must be a result of")
+})
+
+test_that("chat_usage() has the tokens of the tools that run at Mistral", {
+  body <- conv_body(output("a"))
+  body$usage$connector_tokens <- 10
+  expect_equal(chat_usage(new_conversation(body))$connector_tokens, 10L)
+  body$usage <- NULL
+  expect_equal(chat_usage(new_conversation(body))$connector_tokens, NA_integer_)
 })

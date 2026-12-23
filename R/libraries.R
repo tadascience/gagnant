@@ -1,7 +1,10 @@
 #' Libraries of documents, searched by Mistral
 #'
 #' @description
-#' **Experimental**: Mistral presents this part of its API as beta.
+#' **Experimental**: Mistral presents this part of its API as beta. Libraries are
+#' searched during a [conversation][conversation_start()], a part of the API that
+#' Mistral is about to deprecate. For code that has to last, use [tool_ocr()] or
+#' give the result of [ocr()] to [chat_complete()].
 #'
 #' A library is a set of documents that Mistral stores and searches. Give it to
 #' [conversation_start()] for the model to answer from the documents.
@@ -74,6 +77,7 @@
 #'
 #' conv <- conversation_start("Compare revenue across years", library = lib)
 #' chat_text(conv)
+#' chat_sources(conv)
 #'
 #' docs <- library_documents(lib)
 #' library_text(docs$document[[1]])

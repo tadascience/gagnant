@@ -113,7 +113,10 @@ all the fields.
 }
 }
 \description{
-\strong{Experimental}: Mistral presents this part of its API as beta.
+\strong{These functions may stop working.} Mistral says that this part of its API,
+which it calls the Agents API, "is about to be deprecated", without a date. Its
+replacement is only for Python. For code that has to last, use
+\code{\link[=chat_complete]{chat_complete()}}.
 
 With \code{\link[=chat_complete]{chat_complete()}}, each call sends everything that was said before. Here
 Mistral keeps the conversation, and each call only sends what is new.

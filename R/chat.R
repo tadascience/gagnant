@@ -443,6 +443,8 @@ text_chunk <- function(text) {
 #' * `chat_text()` gives the text of the reply, without the reasoning that some
 #'   models return.
 #' * `chat_data()` gives the data of a reply to a prompt with a `schema`.
+#' * `chat_sources()` gives the documents and web pages that the reply refers to,
+#'   when a tool that runs at Mistral found them, such as the search of a library.
 #' * `chat_usage()` gives the number of tokens used.
 #'
 #' @param x A result of [chat_complete()], or a conversation from
@@ -455,8 +457,14 @@ text_chunk <- function(text) {
 #'   are vectors when their values have the same type. An empty array has the
 #'   columns, or the type, that the `schema` describes: a table without rows is
 #'   still a tibble.
+#' * `chat_sources()`: a tibble with one row per source, and the columns `title`,
+#'   `url`, `description` and `tool`. It has no rows when the reply does not refer
+#'   to any source, which does not mean that the model did not use one. For a
+#'   library, `url` is not a web address but the `id` of the document in
+#'   [library_documents()].
 #' * `chat_usage()`: a tibble with one row, and the columns `model`,
-#'   `prompt_tokens`, `completion_tokens` and `total_tokens`.
+#'   `prompt_tokens`, `completion_tokens`, `connector_tokens` and `total_tokens`.
+#'   `connector_tokens` are those of the tools that run at Mistral.
 #' @name chat_results
 #' @examplesIf FALSE
 #' reply <- chat_complete("What is the capital of France?")
@@ -584,6 +592,21 @@ empty_vector <- function(type, default) {
 
 #' @rdname chat_results
 #' @export
+chat_sources <- function(x) {
+  check_chat(x)
+  messages <- unlist(reply_messages(x), recursive = FALSE)
+  chunks <- unlist(lapply(messages, function(m) if (is.list(m$content)) m$content), recursive = FALSE)
+  sources <- Filter(function(chunk) is.list(chunk) && identical(chunk$type, "tool_reference"), chunks)
+  unique(tibble(
+    title = field(sources, "title"),
+    url = field(sources, "url"),
+    description = field(sources, "description"),
+    tool = field(sources, "tool")
+  ))
+}
+
+#' @rdname chat_results
+#' @export
 chat_usage <- function(x) {
   check_chat(x)
   usage <- list(x$usage)
@@ -592,6 +615,8 @@ chat_usage <- function(x) {
     model = c(stats::na.omit(field(models, "model")), NA_character_)[[1]],
     prompt_tokens = field(usage, "prompt_tokens", integer()),
     completion_tokens = field(usage, "completion_tokens", integer()),
+    # only returned when there are some
+    connector_tokens = if (is.null(x$usage)) NA_integer_ else as.integer(x$usage$connector_tokens %||% 0L),
     total_tokens = field(usage, "total_tokens", integer())
   )
 }
