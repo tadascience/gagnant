@@ -14,7 +14,7 @@ An unofficial client for the 'Mistral AI' API \url{https://docs.mistral.ai/api}.
 Useful links:
 \itemize{
   \item \url{https://github.com/tadascience/gagnant}
-  \item \url{https://mistral.tada.science/}
+  \item \url{https://tada.science/gagnant/}
   \item Report bugs at \url{https://github.com/tadascience/gagnant/issues}
 }
 

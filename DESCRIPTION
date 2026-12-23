@@ -14,7 +14,7 @@ Description: An unofficial client for the 'Mistral AI' API
     batches. Results are lists and data frames. The package is not affiliated
     with, nor endorsed by, 'Mistral AI'.
 License: MIT + file LICENSE
-URL: https://github.com/tadascience/gagnant, https://mistral.tada.science/
+URL: https://github.com/tadascience/gagnant, https://tada.science/gagnant/
 BugReports: https://github.com/tadascience/gagnant/issues
 Depends:
     R (>= 4.1.0)
