@@ -18,7 +18,7 @@ Depends:
 Imports:
     cli,
     curl,
-    httr2 (>= 1.1.0),
+    httr2 (>= 1.3.0),
     jsonlite,
     rlang (>= 1.1.0),
     tibble

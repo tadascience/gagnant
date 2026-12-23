@@ -89,6 +89,8 @@ reply |> chat_complete("Which datasets were used?")
 Check the answers against the pages. For this second question, the model also
 named datasets that are not in the four pages it was given.
 
+For a long reply, `stream = TRUE` prints the text as it is written.
+
 ### Extract data that can be checked
 
 With a [JSON schema](https://json-schema.org), the reply is data. Ask for the exact sentence with each value:

@@ -54,6 +54,9 @@
 #' @param temperature Higher values make the reply more random. The API
 #'   recommends values between 0 and 0.7.
 #' @param max_tokens Maximum number of tokens in the reply.
+#' @param stream Show the reply as it is written? `TRUE` prints the text, and
+#'   returns the result invisibly. A function is called with each new piece of
+#'   text instead. The result is the same as without streaming.
 #' @param options A named list of other fields of the request, such as `top_p`,
 #'   `stop`, `random_seed` or `reasoning_effort`. See the
 #'   [API reference](https://docs.mistral.ai/api/endpoint/chat).
@@ -78,6 +81,9 @@
 #' ocr("report.pdf") |>
 #'   chat_complete("What are the main findings? Cite the pages.") |>
 #'   chat_complete("Which of them are new?")
+#'
+#' # show the reply as it is written
+#' reply <- chat_complete("Tell me a story.", stream = TRUE)
 #'
 #' # extract a table
 #' schema <- r"({
@@ -108,10 +114,16 @@ chat_complete <- function(...,
                           model = "mistral-small-latest",
                           temperature = NULL,
                           max_tokens = NULL,
+                          stream = FALSE,
                           options = list()) {
   input <- split_prompt(list2(...))
   if (!is.null(system)) check_string(system)
   check_options(options)
+  if (!is.function(stream)) check_bool(stream)
+  streaming <- !is_false(stream)
+  if (streaming && !is.null(options$n) && options$n > 1) {
+    cli::cli_abort("{.arg stream} can only show one reply: do not use {.code options$n}.")
+  }
 
   messages <- chat_messages(input$prompt, chat_context(input$context), system = system)
   options <- c(
@@ -123,8 +135,22 @@ chat_complete <- function(...,
     options
   )
 
+  if (streaming) options$stream <- TRUE
   req <- req_chat(messages, model = model, options = options)
-  resp_chat(perform(req), messages = messages)
+  if (!streaming) {
+    return(resp_chat(perform(req), messages = messages))
+  }
+  if (is.function(stream)) {
+    return(stream_chat(req, messages, on_text = stream))
+  }
+  # end the line, also after an error or an interrupt
+  on.exit(cat("\n"), add = TRUE)
+  invisible(stream_chat(req, messages, on_text = print_text))
+}
+
+print_text <- function(text) {
+  cat(text)
+  utils::flush.console()
 }
 
 req_chat <- function(messages, model, options = list(), error_call = caller_env()) {
@@ -134,19 +160,20 @@ req_chat <- function(messages, model, options = list(), error_call = caller_env(
 }
 
 resp_chat <- function(resp, messages = list()) {
-  structure(httr2::resp_body_json(resp), messages = messages, class = "gagnant_chat")
+  new_chat(httr2::resp_body_json(resp), messages)
+}
+
+new_chat <- function(x, messages = list()) {
+  structure(x, messages = messages, class = "gagnant_chat")
 }
 
 check_options <- function(options, error_call = caller_env()) {
   if (!is_bare_list(options) || (length(options) > 0 && !is_named(options))) {
     cli::cli_abort("{.arg options} must be a named list.", call = error_call)
   }
-  own <- intersect(names(options), c("model", "messages", "temperature", "max_tokens"))
+  own <- intersect(names(options), c("model", "messages", "temperature", "max_tokens", "stream"))
   if (length(own)) {
     cli::cli_abort("{.arg options} cannot set {.field {own}}: use the arguments.", call = error_call)
-  }
-  if ("stream" %in% names(options)) {
-    cli::cli_abort("{.fn chat_complete} does not support streaming yet.", call = error_call)
   }
 }
 

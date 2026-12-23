@@ -158,7 +158,9 @@ test_that("mistakes are found before anything is sent", {
   expect_error(chat_complete("a", temprature = 1), "Unknown argument .*temprature")
   expect_error(chat_complete("a", options = list(1)), "named list")
   expect_error(chat_complete("a", options = list(model = "m")), "use the arguments")
-  expect_error(chat_complete("a", options = list(stream = TRUE)), "streaming")
+  expect_error(chat_complete("a", options = list(stream = TRUE)), "use the arguments")
+  expect_error(chat_complete("a", stream = "yes"), "stream")
+  expect_error(chat_complete("a", stream = TRUE, options = list(n = 2)), "one reply")
   expect_error(chat_text("a"), "must be a result of")
 })
 
