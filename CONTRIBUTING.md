@@ -49,6 +49,17 @@ The generator fails when the spec does not describe an argument, and for what it
 do, such as streaming, uploads, or a body that is one of several objects. Write these
 functions by hand. What the generated functions share is in `R/generated.R`.
 
+### When the API changes
+
+Every Monday, a job compares the pinned spec with the one that Mistral publishes. When
+operations changed, it opens an issue that lists them, or updates the open one. Then:
+
+```sh
+Rscript data-raw/update-openapi.R
+Rscript data-raw/generator/generate.R
+Rscript -e 'devtools::document()'
+```
+
 ### Streaming
 
 `perform_stream()` replaces `perform()`: it calls a function with the data of

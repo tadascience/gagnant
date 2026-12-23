@@ -9,7 +9,9 @@ read_operations <- function(path) {
   # `y`, `n`, `on` and `off` are text in the spec, not TRUE and FALSE
   spec <- yaml::read_yaml(path, handlers = list(
     "bool#yes" = function(x) if (tolower(x) == "true") TRUE else x,
-    "bool#no" = function(x) if (tolower(x) == "false") FALSE else x
+    "bool#no" = function(x) if (tolower(x) == "false") FALSE else x,
+    # some limits are larger than the integers of R
+    "int" = function(x) if (abs(as.numeric(x)) > .Machine$integer.max) as.numeric(x) else as.integer(x)
   ))
   methods <- c("get", "post", "put", "patch", "delete")
   rows <- list()
