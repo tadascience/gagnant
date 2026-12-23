@@ -17,8 +17,8 @@ conversations, agents, batch and audio, designed to work together. It
 stands on its own, and its results are plain R objects that work with
 other packages.
 
-**The package is in development.** Files and OCR come first, and the
-[milestones](https://github.com/tadascience/gagnant/milestones) show
+**The package is in development.** Files, OCR and chat come first, and
+the [milestones](https://github.com/tadascience/gagnant/milestones) show
 what is planned next.
 
 ## Installation
@@ -32,7 +32,7 @@ pak::pak("tadascience/gagnant")
 gagnant needs an API key from Mistral, in the `MISTRAL_API_KEY`
 environment variable.
 
-## From a scanned PDF to text and data
+## From a scanned PDF to a chat
 
 `ocr()` reads a document: a file, or a URL as here with a paper from
 arXiv.
@@ -65,16 +65,20 @@ pages$page[grepl("ImageNet", pages$markdown)]
 #> [1] 1 3
 ```
 
-`ocr_markdown()` gives the whole document as one string. With markers
-around the pages, it is ready to send to any model, which can then say
-which page its answer comes from:
+Then ask about it. Pages are marked, so that the model can say which
+page its answer comes from:
 
 ``` r
-text <- ocr_markdown(doc, page_markers = TRUE)
+reply <- chat_complete("What is the main finding? Cite the page.", documents = doc)
+reply
+
+# continue from the reply
+chat_complete(list(reply, "Which datasets were used?"))
 ```
 
-For example, in an [ellmer](https://ellmer.tidyverse.org) chat, this
-would be `chat$chat("What is the main finding? Cite the page.", text)`.
+`ocr_markdown(doc, page_markers = TRUE)` gives the same text as a
+string, for other packages such as
+[ellmer](https://ellmer.tidyverse.org).
 
 A local file is uploaded to Mistral, then deleted from their servers
 once it has been processed, unless you ask to keep it.
