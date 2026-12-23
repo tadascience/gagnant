@@ -23,6 +23,8 @@
 #'   from. Mistral reads URLs and files itself.
 #' * **Earlier messages**, as strings named `user` or `assistant`, or in the
 #'   format of the API: `list(role = "user", content = "Hello")`.
+#' * **Results of tools**, from [chat_run_tools()]. There is then usually no
+#'   prompt: the model continues from the results.
 #' * **A list** of any of these.
 #'
 #' Earlier messages are sent in the order in which they are given. The prompt is
@@ -50,6 +52,8 @@
 #' @param schema A [JSON schema](https://json-schema.org), for a reply with
 #'   structured data: a string of JSON, or the same as an R list. See the section
 #'   below.
+#' @param tools Tools that the model can ask for: a result of [chat_tool()], or a
+#'   list of them. They do not run by themselves: see [chat_run_tools()].
 #' @param model The model to use. See [models()].
 #' @param temperature Higher values make the reply more random. The API
 #'   recommends values between 0 and 0.7.
@@ -111,6 +115,7 @@
 chat_complete <- function(...,
                           system = NULL,
                           schema = NULL,
+                          tools = NULL,
                           model = "mistral-small-latest",
                           temperature = NULL,
                           max_tokens = NULL,
@@ -130,7 +135,8 @@ chat_complete <- function(...,
     compact(list(
       temperature = temperature,
       max_tokens = max_tokens,
-      response_format = schema_format(schema, options)
+      response_format = schema_format(schema, options),
+      tools = tools_field(tools)
     )),
     options
   )
@@ -171,7 +177,7 @@ check_options <- function(options, error_call = caller_env()) {
   if (!is_bare_list(options) || (length(options) > 0 && !is_named(options))) {
     cli::cli_abort("{.arg options} must be a named list.", call = error_call)
   }
-  own <- intersect(names(options), c("model", "messages", "temperature", "max_tokens", "stream"))
+  own <- intersect(names(options), c("model", "messages", "temperature", "max_tokens", "stream", "tools"))
   if (length(own)) {
     cli::cli_abort("{.arg options} cannot set {.field {own}}: use the arguments.", call = error_call)
   }
@@ -185,24 +191,11 @@ schema_format <- function(schema, options = list(), error_call = caller_env()) {
   if (is.null(schema)) {
     return(NULL)
   }
-  if (is_string(schema)) {
-    schema <- parse_schema(schema, error_call = error_call)
-  }
-  if (!is_bare_list(schema) || !is_named(schema)) {
-    cli::cli_abort(
-      "{.arg schema} must be a JSON schema, as a string or a named list.",
-      call = error_call
-    )
-  }
-  if (!identical(schema[["type"]], "object")) {
-    cli::cli_abort(
-      c(
-        "The top level of {.arg schema} must have {.code type = \"object\"}.",
-        i = "To get a table, put an array of objects in one of its properties."
-      ),
-      call = error_call
-    )
-  }
+  schema <- check_schema(
+    schema, "schema",
+    hint = "To get a table, put an array of objects in one of its properties.",
+    error_call = error_call
+  )
   if ("response_format" %in% names(options)) {
     cli::cli_abort(
       "Use either {.arg schema} or {.code options$response_format}, not both.",
@@ -211,18 +204,38 @@ schema_format <- function(schema, options = list(), error_call = caller_env()) {
   }
   list(
     type = "json_schema",
-    json_schema = list(name = "reply", schema = as_schema(schema), strict = TRUE)
+    json_schema = list(name = "reply", schema = schema, strict = TRUE)
   )
 }
 
+# Takes a schema as JSON or as a list, and returns the list to send.
+check_schema <- function(x, arg, hint = NULL, error_call = caller_env()) {
+  if (is_string(x)) {
+    x <- parse_schema(x, arg = arg, error_call = error_call)
+  }
+  if (!is_bare_list(x) || !is_named(x)) {
+    cli::cli_abort(
+      "{.arg {arg}} must be a JSON schema, as a string or a named list.",
+      call = error_call
+    )
+  }
+  if (!identical(x[["type"]], "object")) {
+    cli::cli_abort(
+      c("The top level of {.arg {arg}} must have {.code type = \"object\"}.", i = hint),
+      call = error_call
+    )
+  }
+  as_schema(x)
+}
+
 # parse_json() and not fromJSON(), which opens strings that are URLs or paths.
-parse_schema <- function(x, error_call = caller_env()) {
+parse_schema <- function(x, arg, error_call = caller_env()) {
   tryCatch(
     jsonlite::parse_json(x),
     error = function(cnd) {
       reason <- conditionMessage(cnd)
       cli::cli_abort(
-        c("{.arg schema} is not valid JSON.", x = "{reason}"),
+        c("{.arg {arg}} is not valid JSON.", x = "{reason}"),
         call = error_call
       )
     }
@@ -252,6 +265,9 @@ split_prompt <- function(x, error_call = caller_env()) {
   unnamed <- names2(x) == "" & vapply(x, function(item) is_string(item) && !is_url(item), NA)
   is_prompt <- names2(x) == "prompt" | unnamed
 
+  if (sum(is_prompt) == 0 && length(x) && ends_with_tool(x[[length(x)]])) {
+    return(list(prompt = NULL, context = x))
+  }
   if (sum(is_prompt) == 0) {
     cli::cli_abort(
       c("There is no prompt.", i = "Give what to ask as a string: {.code chat_complete(\"Hello\")}."),
@@ -279,11 +295,34 @@ split_prompt <- function(x, error_call = caller_env()) {
   list(prompt = prompt, context = x[!is_prompt])
 }
 
-chat_messages <- function(prompt, context = list(), system = NULL) {
+# After the results of tools, the model can continue without a prompt.
+ends_with_tool <- function(x) {
+  inherits(x, "gagnant_tool_results") ||
+    (is_bare_list(x) && identical(x[["role"]], "tool")) ||
+    (is_bare_list(x) && is.null(x[["role"]]) && length(x) > 0 && ends_with_tool(x[[length(x)]]))
+}
+
+chat_messages <- function(prompt, context = list(), system = NULL, error_call = caller_env()) {
   messages <- context$messages
+  calls <- pending_calls(messages)
+  if (length(calls)) {
+    cli::cli_abort(
+      c(
+        "The model waits for the results of {length(calls)} tool call{?s}.",
+        i = "Use {.fn chat_run_tools}, or answer without running anything: see {.help chat_run_tools}."
+      ),
+      call = error_call
+    )
+  }
   if (!is.null(system)) {
     messages <- Filter(function(m) !identical(m$role, "system"), messages)
     messages <- c(list(list(role = "system", content = system)), messages)
+  }
+  if (is.null(prompt)) {
+    if (length(context$documents)) {
+      cli::cli_abort("A document needs a prompt.", call = error_call)
+    }
+    return(messages)
   }
   content <- prompt
   if (length(context$documents)) {
@@ -321,6 +360,9 @@ context_item <- function(x, name = "", error_call = caller_env()) {
 
   if (inherits(x, "gagnant_chat")) {
     return(list(messages = chat_history(x, error_call = error_call)))
+  }
+  if (inherits(x, "gagnant_tool_results")) {
+    return(list(messages = x$messages))
   }
   if (inherits(x, "gagnant_ocr")) {
     return(list(documents = list(ocr_text_chunk(x))))
@@ -496,8 +538,11 @@ print.gagnant_chat <- function(x, ...) {
     if (nzchar(texts[[i]])) cat(texts[[i]], "\n", sep = "")
 
     choice <- x$choices[[i]]
-    calls <- sum(lengths(lapply(choice_messages(choice), `[[`, "tool_calls")))
-    if (calls > 0) cat("(", plural(calls, "tool call"), ")\n", sep = "")
+    for (call in pending_calls(choice_messages(choice))) {
+      arguments <- call[["function"]]$arguments
+      if (!is_string(arguments)) arguments <- jsonlite::toJSON(arguments, auto_unbox = TRUE)
+      cat("(asks for ", call[["function"]]$name, " ", arguments, ")\n", sep = "")
+    }
     if (isTRUE(choice$finish_reason %in% c("length", "model_length", "error"))) {
       cat("(incomplete: ", choice$finish_reason, ")\n", sep = "")
     }

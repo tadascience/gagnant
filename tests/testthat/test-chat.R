@@ -112,8 +112,9 @@ test_that("several messages, several replies and tool calls are handled", {
   expect_equal(chat_text(two), c("Paris", "Lyon"))
   expect_error(chat_complete("a", two), "2 replies")
 
-  tool <- resp_chat(json(chat_body(NULL, tool_calls = list(list(id = "a")))))
-  expect_output(print(tool), "1 tool call")
+  call <- list(id = "a", `function` = list(name = "f", arguments = "{\"x\":1}"))
+  tool <- resp_chat(json(chat_body(NULL, tool_calls = list(call))))
+  expect_output(print(tool), "asks for f {\"x\":1}", fixed = TRUE)
 })
 
 test_that("a reply that was cut is shown as incomplete", {
