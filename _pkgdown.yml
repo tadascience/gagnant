@@ -1,6 +1,7 @@
-url: https://tada.science/gagnant
+url: https://tada.science/gagnant/
+
 template:
-  bootstrap: 5
+  package: tada.pkgdown
 
 articles:
 - title: Articles

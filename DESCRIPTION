@@ -1,6 +1,6 @@
 Package: gagnant
 Title: Unofficial Client for the 'Mistral AI' API
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: c(
     person("Romain", "François", email = "romain@tada.science", role = c("aut", "cre")),
     person("Felix", "Mil", email = "felix.mil.dev@gmail.com", role = "aut"),
@@ -28,6 +28,7 @@ Imports:
 Suggests:
     testthat (>= 3.0.0),
     withr
+Config/Needs/website: tadascience/tada.pkgdown
 Config/testthat/edition: 3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
