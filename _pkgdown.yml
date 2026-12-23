@@ -3,6 +3,10 @@ template:
   bootstrap: 5
 
 reference:
+- title: Chat
+  contents:
+  - chat_complete
+  - chat_results
 - title: Documents
   contents:
   - ocr
