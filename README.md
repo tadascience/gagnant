@@ -271,7 +271,7 @@ once it has been processed, unless you ask to keep it.
 
 ### What is covered
 
-An [article](https://mistral.tada.science/articles/coverage.html) lists
+An [article](https://tada.science/gagnant/articles/coverage.html) lists
 the parts of the API that have functions, and those that do not.
 
 ## Previously mistral.ai
