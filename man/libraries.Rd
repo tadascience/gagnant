@@ -76,7 +76,10 @@ holds the objects.
 }
 }
 \description{
-\strong{Experimental}: Mistral presents this part of its API as beta.
+\strong{Experimental}: Mistral presents this part of its API as beta. Libraries are
+searched during a \link[=conversation_start]{conversation}, a part of the API that
+Mistral is about to deprecate. For code that has to last, use \code{\link[=tool_ocr]{tool_ocr()}} or
+give the result of \code{\link[=ocr]{ocr()}} to \code{\link[=chat_complete]{chat_complete()}}.
 
 A library is a set of documents that Mistral stores and searches. Give it to
 \code{\link[=conversation_start]{conversation_start()}} for the model to answer from the documents.

@@ -1,7 +1,10 @@
 #' Conversations stored by Mistral
 #'
 #' @description
-#' **Experimental**: Mistral presents this part of its API as beta.
+#' **These functions may stop working.** Mistral says that this part of its API,
+#' which it calls the Agents API, "is about to be deprecated", without a date. Its
+#' replacement is only for Python. For code that has to last, use
+#' [chat_complete()].
 #'
 #' With [chat_complete()], each call sends everything that was said before. Here
 #' Mistral keeps the conversation, and each call only sends what is new.

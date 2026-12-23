@@ -171,7 +171,8 @@ reply |> chat_run_tools(reports) |> chat_complete(tools = reports)
 ### Let Mistral keep the conversation
 
 With `conversation_start()`, the history stays at Mistral, and each call
-only sends what is new. This part of the API is in beta.
+only sends what is new. Mistral says that this part of its API is about
+to be deprecated: for code that has to last, use `chat_complete()`.
 
 ``` r
 conv <- conversation_start("Suggest a name for a sailing club in Marseille.")
@@ -184,7 +185,8 @@ conversation_delete(conv)
 ### Let Mistral search the documents
 
 A library is a set of documents that Mistral stores and searches during
-a conversation. This part of the API is also in beta.
+a conversation. As this depends on conversations, it may stop working
+too: `tool_ocr()` does not have this problem.
 
 ``` r
 lib <- library_create("Annual reports")
