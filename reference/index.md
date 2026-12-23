@@ -53,6 +53,11 @@ Mistral stores and searches the documents. Experimental.
   [`ocr_save_images()`](http://mistral.tada.science/reference/ocr_results.md)
   : Work with the result of OCR
 
+## Embeddings
+
+- [`embeddings()`](http://mistral.tada.science/reference/embeddings.md)
+  : Turn text into numbers that capture its meaning
+
 ## Files
 
 - [`file_upload()`](http://mistral.tada.science/reference/files.md)

@@ -209,6 +209,17 @@ chat_sources(conv)
 library_delete(lib)
 ```
 
+### Search by meaning
+
+[`embeddings()`](http://mistral.tada.science/reference/embeddings.md)
+turns texts into a matrix of numbers, with one row per text. Texts with
+a similar meaning have similar rows.
+
+``` r
+
+x <- embeddings(c("The cat sleeps", "A feline is napping", "Revenue went up"))
+```
+
 ### Good to know
 
 `ocr_markdown(doc, page_markers = TRUE)` gives the same text as a

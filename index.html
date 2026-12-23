@@ -201,6 +201,13 @@
 <span><span class="fu"><a href="reference/libraries.html">library_delete</a></span><span class="op">(</span><span class="va">lib</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
+<h3 id="search-by-meaning">Search by meaning<a class="anchor" aria-label="anchor" href="#search-by-meaning"></a>
+</h3>
+<p><code><a href="reference/embeddings.html">embeddings()</a></code> turns texts into a matrix of numbers, with one row per text. Texts with a similar meaning have similar rows.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/embeddings.html">embeddings</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"The cat sleeps"</span>, <span class="st">"A feline is napping"</span>, <span class="st">"Revenue went up"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
 <h3 id="good-to-know">Good to know<a class="anchor" aria-label="anchor" href="#good-to-know"></a>
 </h3>
 <p><code>ocr_markdown(doc, page_markers = TRUE)</code> gives the same text as a string, for other packages such as <a href="https://ellmer.tidyverse.org" class="external-link">ellmer</a>.</p>
@@ -211,7 +218,7 @@
 <h2 id="previously-mistralai">Previously mistral.ai<a class="anchor" aria-label="anchor" href="#previously-mistralai"></a>
 </h2>
 <p>This package was called <code>mistral.ai</code> until December 2026. Its last version is still available:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"tadascience/gagnant@mistral.ai-final"</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
