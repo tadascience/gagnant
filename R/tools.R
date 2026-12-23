@@ -43,7 +43,8 @@
 #'   the same as an R list. `NULL` for a function without arguments.
 #' @param name The name of the tool for the model. By default, the name of the
 #'   function.
-#' @param x A result of [chat_complete()].
+#' @param x A result of [chat_complete()], or a conversation from
+#'   [conversation_start()].
 #' @param tools A tool from `chat_tool()`, or a list of them.
 #'
 #' @return
@@ -52,8 +53,8 @@
 #' * `chat_tool_calls()`: a tibble with one row per call, and the columns `id`,
 #'   `name` and `arguments`, a list-column. Arguments that are not valid JSON are
 #'   left as a string.
-#' * `chat_run_tools()`: a `gagnant_tool_results` object, for [chat_complete()].
-#'   Its `results` are a tibble with the columns `id`, `name`, `content` and
+#' * `chat_run_tools()`: a `gagnant_tool_results` object, for [chat_complete()]
+#'   or [conversation_append()]. Its `results` are a tibble with the columns `id`, `name`, `content` and
 #'   `is_error`. When a function fails, there is a warning, and the model receives
 #'   the message of the error.
 #'
@@ -121,7 +122,7 @@ tool_info <- function(tool) {
 #' @export
 chat_tool_calls <- function(x) {
   check_chat(x)
-  calls <- pending_calls(chat_history(x))
+  calls <- waiting_calls(x)
   functions <- lapply(calls, `[[`, "function")
   tibble(
     id = field(calls, "id"),
@@ -164,10 +165,13 @@ chat_run_tools <- function(x, tools) {
       name = results$name[[i]], content = results$content[[i]]
     )
   })
-  structure(
-    list(results = results, messages = c(chat_history(x), messages)),
-    class = "gagnant_tool_results"
-  )
+  # Mistral already has the history of a conversation
+  if (inherits(x, "gagnant_conversation")) {
+    out <- list(results = results, messages = messages, conversation = x)
+  } else {
+    out <- list(results = results, messages = c(chat_history(x), messages))
+  }
+  structure(out, class = "gagnant_tool_results")
 }
 
 run_tool <- function(tool, arguments) {
@@ -250,6 +254,13 @@ tools_field <- function(tools, error_call = caller_env()) {
 pending_calls <- function(messages) {
   last <- if (length(messages)) messages[[length(messages)]]
   if (identical(last$role, "assistant")) last$tool_calls %||% list() else list()
+}
+
+waiting_calls <- function(x) {
+  if (inherits(x, "gagnant_conversation")) {
+    return(pending_calls(reply_messages(x)[[1]]))
+  }
+  pending_calls(chat_history(x))
 }
 
 # The arguments are JSON in a string, or already an object.

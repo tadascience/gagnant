@@ -162,6 +162,19 @@ chat_tool_calls(reply)
 reply |> chat_run_tools(reports) |> chat_complete(tools = reports)
 ```
 
+### Let Mistral keep the conversation
+
+With `conversation_start()`, the history stays at Mistral, and each call only
+sends what is new. This part of the API is in beta.
+
+``` r
+conv <- conversation_start("Suggest a name for a sailing club in Marseille.")
+conv <- conversation_append(conv, "Something shorter?")
+
+conversation_history(conv)
+conversation_delete(conv)
+```
+
 ### Good to know
 
 `ocr_markdown(doc, page_markers = TRUE)` gives the same text as a string, for

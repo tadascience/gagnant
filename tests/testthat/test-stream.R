@@ -1,31 +1,3 @@
-# httr2 cannot mock a stream: replace the functions that use the connection.
-local_stream <- function(..., done = TRUE, env = parent.frame()) {
-  events <- lapply(list(...), function(x) {
-    if (is_condition(x)) x else list(data = as.character(jsonlite::toJSON(x, auto_unbox = TRUE, null = "null")))
-  })
-  if (done) events <- c(events, list(list(data = "[DONE]")))
-  log <- new.env()
-  log$closed <- 0
-
-  withr::local_envvar(MISTRAL_API_KEY = "not-a-real-key", .local_envir = env)
-  local_mocked_bindings(
-    open_stream = function(req, ...) {
-      log$req <- req
-      structure(list(), class = "fake_stream")
-    },
-    next_event = function(resp, ...) {
-      if (length(events) == 0) return(NULL)
-      event <- events[[1]]
-      events <<- events[-1]
-      if (is_condition(event)) stop(event)
-      event
-    },
-    .env = env
-  )
-  registerS3method("close", "fake_stream", function(con, ...) log$closed <- log$closed + 1, envir = baseenv())
-  log
-}
-
 chunk <- function(delta = list(), finish_reason = NULL, ...) {
   list(
     id = "1", object = "chat.completion.chunk", model = "m-1",

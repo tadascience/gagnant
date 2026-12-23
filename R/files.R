@@ -80,9 +80,7 @@ new_file <- function(x) {
 #' @rdname files
 #' @export
 file_list <- function(purpose = NULL, search = NULL, source = NULL, sample_type = NULL, mimetypes = NULL, max = Inf) {
-  if (!is_scalar_double(max) && !is_scalar_integer(max) || is.na(max) || max < 1) {
-    cli::cli_abort("{.arg max} must be a number, at least 1.")
-  }
+  check_max(max)
   page_size <- min(100, ceiling(max))
   files <- list()
   page <- 0

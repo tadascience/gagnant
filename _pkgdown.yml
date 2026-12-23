@@ -9,6 +9,9 @@ reference:
   - chat_results
   - chat_tools
   - tool_ocr
+- title: Conversations
+  desc: Mistral keeps the history. Experimental.
+  contents: conversations
 - title: Documents
   contents:
   - ocr

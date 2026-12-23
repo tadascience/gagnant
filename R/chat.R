@@ -124,8 +124,7 @@ chat_complete <- function(...,
   input <- split_prompt(list2(...))
   if (!is.null(system)) check_string(system)
   check_options(options)
-  if (!is.function(stream)) check_bool(stream)
-  streaming <- !is_false(stream)
+  streaming <- check_stream(stream)
   if (streaming && !is.null(options$n) && options$n > 1) {
     cli::cli_abort("{.arg stream} can only show one reply: do not use {.code options$n}.")
   }
@@ -148,17 +147,10 @@ chat_complete <- function(...,
   if (!streaming) {
     return(resp_chat(perform(req), messages = messages, schema = schema))
   }
-  if (is.function(stream)) {
-    return(stream_chat(req, messages, on_text = stream, schema = schema))
-  }
-  # end the line, also after an error or an interrupt
-  on.exit(cat("\n"), add = TRUE)
-  invisible(stream_chat(req, messages, on_text = print_text, schema = schema))
-}
-
-print_text <- function(text) {
-  cat(text)
-  utils::flush.console()
+  call <- current_env()
+  with_stream(stream, function(on_text) {
+    stream_chat(req, messages, on_text = on_text, schema = schema, error_call = call)
+  })
 }
 
 req_chat <- function(messages, model, options = list(), error_call = caller_env()) {
@@ -176,13 +168,14 @@ new_chat <- function(x, messages = list(), schema = NULL) {
   structure(x, messages = messages, schema = schema, class = "gagnant_chat")
 }
 
-check_options <- function(options, error_call = caller_env()) {
+check_options <- function(options, own = c("model", "messages", "temperature", "max_tokens", "stream", "tools"),
+                          arg = "options", error_call = caller_env()) {
   if (!is_bare_list(options) || (length(options) > 0 && !is_named(options))) {
-    cli::cli_abort("{.arg options} must be a named list.", call = error_call)
+    cli::cli_abort("{.arg {arg}} must be a named list.", call = error_call)
   }
-  own <- intersect(names(options), c("model", "messages", "temperature", "max_tokens", "stream", "tools"))
+  own <- intersect(names(options), own)
   if (length(own)) {
-    cli::cli_abort("{.arg options} cannot set {.field {own}}: use the arguments.", call = error_call)
+    cli::cli_abort("{.arg {arg}} cannot set {.field {own}}: use the arguments.", call = error_call)
   }
 }
 
@@ -273,7 +266,7 @@ split_prompt <- function(x, error_call = caller_env()) {
   }
   if (sum(is_prompt) == 0) {
     cli::cli_abort(
-      c("There is no prompt.", i = "Give what to ask as a string: {.code chat_complete(\"Hello\")}."),
+      c("There is no prompt.", i = "Give what to ask as a string."),
       call = error_call
     )
   }
@@ -309,13 +302,7 @@ chat_messages <- function(prompt, context = list(), system = NULL, error_call = 
   messages <- context$messages
   calls <- pending_calls(messages)
   if (length(calls)) {
-    cli::cli_abort(
-      c(
-        "The model waits for the results of {length(calls)} tool call{?s}.",
-        i = "Use {.fn chat_run_tools}, or answer without running anything: see {.help chat_run_tools}."
-      ),
-      call = error_call
-    )
+    abort_waiting(length(calls), error_call = error_call)
   }
   if (!is.null(system)) {
     messages <- Filter(function(m) !identical(m$role, "system"), messages)
@@ -332,6 +319,16 @@ chat_messages <- function(prompt, context = list(), system = NULL, error_call = 
     content <- c(context$documents, list(text_chunk(prompt)))
   }
   c(messages, list(list(role = "user", content = content)))
+}
+
+abort_waiting <- function(n, error_call = caller_env()) {
+  cli::cli_abort(
+    c(
+      "The model waits for the results of {n} tool call{?s}.",
+      i = "Use {.fn chat_run_tools}, or answer without running anything: see {.help chat_run_tools}."
+    ),
+    call = error_call
+  )
 }
 
 # Sorts the context into messages, and documents to send with the prompt.
@@ -363,6 +360,9 @@ context_item <- function(x, name = "", error_call = caller_env()) {
 
   if (inherits(x, "gagnant_chat")) {
     return(list(messages = chat_history(x, error_call = error_call)))
+  }
+  if (inherits(x, "gagnant_conversation") || (inherits(x, "gagnant_tool_results") && !is.null(x$conversation))) {
+    cli::cli_abort("Mistral has the messages of this conversation: continue it with {.fn conversation_append}.", call = error_call)
   }
   if (inherits(x, "gagnant_tool_results")) {
     return(list(messages = x$messages))
@@ -409,6 +409,14 @@ choice_messages <- function(choice) {
   if (is.null(message)) choice[["messages"]] %||% list() else list(message)
 }
 
+# One list of messages per reply. A conversation has one reply.
+reply_messages <- function(x) {
+  if (inherits(x, "gagnant_conversation")) {
+    return(list(entries_messages(x$outputs)))
+  }
+  lapply(x$choices, choice_messages)
+}
+
 ocr_text_chunk <- function(x) {
   text_chunk(ocr_document_text(x, attr(x, "source") %||% "unknown"))
 }
@@ -437,7 +445,8 @@ text_chunk <- function(text) {
 #' * `chat_data()` gives the data of a reply to a prompt with a `schema`.
 #' * `chat_usage()` gives the number of tokens used.
 #'
-#' @param x A result of [chat_complete()].
+#' @param x A result of [chat_complete()], or a conversation from
+#'   [conversation_start()].
 #'
 #' @return
 #' * `chat_text()`: a string, or one string per reply when several were asked
@@ -459,8 +468,7 @@ NULL
 #' @export
 chat_text <- function(x) {
   check_chat(x)
-  vapply(x$choices, function(choice) {
-    messages <- choice_messages(choice)
+  vapply(reply_messages(x), function(messages) {
     messages <- Filter(function(m) (m$role %||% "assistant") == "assistant", messages)
     paste(vapply(messages, function(m) content_text(m$content), ""), collapse = "")
   }, "")
@@ -579,8 +587,9 @@ empty_vector <- function(type, default) {
 chat_usage <- function(x) {
   check_chat(x)
   usage <- list(x$usage)
+  models <- c(list(x), x$outputs)
   tibble(
-    model = x$model %||% NA_character_,
+    model = c(stats::na.omit(field(models, "model")), NA_character_)[[1]],
     prompt_tokens = field(usage, "prompt_tokens", integer()),
     completion_tokens = field(usage, "completion_tokens", integer()),
     total_tokens = field(usage, "total_tokens", integer())
@@ -602,9 +611,9 @@ content_text <- function(content) {
 }
 
 check_chat <- function(x, arg = caller_arg(x), error_call = caller_env()) {
-  if (!inherits(x, "gagnant_chat")) {
+  if (!inherits(x, c("gagnant_chat", "gagnant_conversation"))) {
     cli::cli_abort(
-      "{.arg {arg}} must be a result of {.fn chat_complete}, not {.obj_type_friendly {x}}.",
+      "{.arg {arg}} must be a result of {.fn chat_complete}, or a conversation, not {.obj_type_friendly {x}}.",
       call = error_call
     )
   }
@@ -621,14 +630,18 @@ print.gagnant_chat <- function(x, ...) {
     if (nzchar(texts[[i]])) cat(texts[[i]], "\n", sep = "")
 
     choice <- x$choices[[i]]
-    for (call in pending_calls(choice_messages(choice))) {
-      arguments <- call[["function"]]$arguments
-      if (!is_string(arguments)) arguments <- jsonlite::toJSON(arguments, auto_unbox = TRUE)
-      cat("(asks for ", call[["function"]]$name, " ", arguments, ")\n", sep = "")
-    }
+    print_calls(pending_calls(choice_messages(choice)))
     if (isTRUE(choice$finish_reason %in% c("length", "model_length", "error"))) {
       cat("(incomplete: ", choice$finish_reason, ")\n", sep = "")
     }
   }
   invisible(x)
+}
+
+print_calls <- function(calls) {
+  for (call in calls) {
+    arguments <- call[["function"]]$arguments
+    if (!is_string(arguments)) arguments <- jsonlite::toJSON(arguments, auto_unbox = TRUE)
+    cat("(asks for ", call[["function"]]$name, " ", arguments, ")\n", sep = "")
+  }
 }

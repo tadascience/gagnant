@@ -57,3 +57,14 @@ check_can_write <- function(path, overwrite, error_call = caller_env()) {
 plural <- function(n, singular) {
   paste0(format(n, big.mark = ","), " ", singular, if (n != 1) "s")
 }
+
+check_max <- function(max, error_call = caller_env()) {
+  if (!is_scalar_double(max) && !is_scalar_integer(max) || is.na(max) || max < 1) {
+    cli::cli_abort("{.arg max} must be a number, at least 1.", call = error_call)
+  }
+}
+
+# Dates such as 2025-05-27T11:34:40.142767Z, in UTC.
+as_iso_time <- function(x) {
+  as.POSIXct(x, format = "%Y-%m-%dT%H:%M:%OS", tz = "UTC")
+}

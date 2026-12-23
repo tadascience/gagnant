@@ -14,7 +14,8 @@ chat_data(x)
 chat_usage(x)
 }
 \arguments{
-\item{x}{A result of \code{\link[=chat_complete]{chat_complete()}}.}
+\item{x}{A result of \code{\link[=chat_complete]{chat_complete()}}, or a conversation from
+\code{\link[=conversation_start]{conversation_start()}}.}
 }
 \value{
 \itemize{
