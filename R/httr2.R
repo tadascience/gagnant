@@ -16,7 +16,7 @@ req_mistral_perform <- function(req, error_call = caller_env()) {
     } else if (status == 400 && resp_body_json(resp)$type == "invalid_model") {
       model <- req$body$data$model
       c(
-        "Invalid mistrai.ai model {.val {model}}.",
+        "Invalid Mistral AI model {.val {model}}.",
         i = "Available models: {.val {models()}}."
       )
     } else {
