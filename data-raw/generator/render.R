@@ -70,7 +70,7 @@ make_function <- function(name, info, group, ops) {
       if (creates) "repeatable = FALSE"
     ), 2)
     silent <- op$method == "DELETE" || is.na(op$response_type)
-    main <- if (silent) paste0(call, "\n  invisible(NULL)") else paste0("resp <- ", call, "\n  resp_object(resp, ", class, ")")
+    main <- if (silent) paste0(call, "\n  invisible(NULL)") else paste0("resp <- ", call, "\n  resp_object(resp, ", class, if (!is.null(info$inside)) paste0(", inside = ", quoted(info$inside)), ")")
   }
   code <- c(
     paste0(name, " <- function(", wrap_args(signature, name), ") {"),
@@ -89,7 +89,9 @@ argument <- function(param, override, where) {
   name <- override$name %||% snake(param$name)
   type <- param$type
   value <- if (!is.null(override$object)) {
-    paste0("object_id(", name, ", ", quoted(override$object), ")")
+    paste0("object_id(", name, ", ", quoted(override$object), if (!is.null(override$field)) paste0(", ", quoted(override$field)), ")")
+  } else if (!is.null(override$call)) {
+    paste0(override$call, "(", name, ")")
   } else if (param$where == "path") {
     paste0("path_value(", name, ")")
   } else if (!is.null(override$wrap)) {
@@ -100,9 +102,11 @@ argument <- function(param, override, where) {
   } else {
     name
   }
+  required <- param$required || isTRUE(override$required)
+  if (!required && !is.null(override$object)) value <- paste0("if (!is.null(", name, ")) ", value)
   text <- override$text %||% param$description
   if (is.na(text)) stop(where, ": `", param$name, "` has no description in the spec, and needs a text", call. = FALSE)
-  list(name = name, wire = param$name, where = param$where, required = param$required, value = value, text = trimws(text))
+  list(name = name, wire = param$name, where = param$where, required = required, value = value, text = trimws(text))
 }
 
 paging <- function(name, op, params) {

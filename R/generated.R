@@ -59,8 +59,10 @@ tibble_objects <- function(x, columns, class) {
   tibble(!!!out)
 }
 
-resp_object <- function(resp, class) {
-  new_object(httr2::resp_body_json(resp), class)
+# `inside`: the field that has the object, when it is not the whole response.
+resp_object <- function(resp, class, inside = NULL) {
+  body <- httr2::resp_body_json(resp)
+  new_object(if (is.null(inside)) body else body[[inside]], class)
 }
 
 new_object <- function(x, class) {
@@ -72,8 +74,8 @@ snake_case <- function(x) {
 }
 
 # An object, or its identifier.
-object_id <- function(x, class, arg = caller_arg(x), error_call = caller_env()) {
-  if (inherits(x, class)) x <- x[["id"]]
+object_id <- function(x, class, field = "id", arg = caller_arg(x), error_call = caller_env()) {
+  if (inherits(x, class)) x <- x[[field]]
   if (!is_string(x) || is.na(x) || !nzchar(x)) {
     cli::cli_abort("{.arg {arg}} must be a {.cls {class}} object, or its identifier, not {.obj_type_friendly {x}}.", call = error_call)
   }
@@ -90,6 +92,20 @@ path_value <- function(x, arg = caller_arg(x), error_call = caller_env()) {
 # JSON has no vectors of length 1: they would become single values.
 as_array <- function(x) {
   if (is.character(x) || is.numeric(x) || is.logical(x)) as.list(x) else x
+}
+
+# The input of a workflow: an object, also when it is empty.
+as_input <- function(x) {
+  if (is.list(x) && length(x) == 0) set_names(list(), character()) else x
+}
+
+as_schedule <- function(x, error_call = caller_env()) {
+  if (!is_bare_list(x) || !is_named(x)) {
+    cli::cli_abort("{.arg definition} must be a named list, not {.obj_type_friendly {x}}.", call = error_call)
+  }
+  x[["input"]] <- as_input(x[["input"]] %||% list())
+  if (!is.null(x[["cron_expressions"]])) x[["cron_expressions"]] <- as_array(x[["cron_expressions"]])
+  x
 }
 
 # A shortcut for an object with one field that matters.

@@ -241,6 +241,16 @@ index_search(index, "How did revenue change?")
 index_delete(index)
 ```
 
+### Run workflows
+
+Start a workflow that is already deployed at Mistral, or run it on a
+schedule.
+
+``` r
+execution <- workflow_start("monthly-report", input = list(month = "2026-12"))
+execution_get(execution)$status
+```
+
 ### Search by meaning
 
 `embeddings()` turns texts into a matrix of numbers, with one row per
