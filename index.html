@@ -59,7 +59,7 @@
 
 <p>gagnant is an <strong>unofficial</strong> R client for the <a href="https://docs.mistral.ai/api" class="external-link">Mistral AI API</a>. It is not affiliated with, nor endorsed by, Mistral AI.</p>
 <p>The goal is a complete way to use Mistral from R: documents, chat, conversations, agents, batch and audio, designed to work together. It stands on its own, and its results are plain R objects that work with other packages.</p>
-<p><strong>The package is in development.</strong> Files and OCR come first, and the <a href="https://github.com/tadascience/gagnant/milestones" class="external-link">milestones</a> show what is planned next.</p>
+<p><strong>The package is in development.</strong> Files, OCR and chat come first, and the <a href="https://github.com/tadascience/gagnant/milestones" class="external-link">milestones</a> show what is planned next.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -69,7 +69,7 @@
 <p>gagnant needs an API key from Mistral, in the <code>MISTRAL_API_KEY</code> environment variable.</p>
 </div>
 <div class="section level2">
-<h2 id="from-a-scanned-pdf-to-text-and-data">From a scanned PDF to text and data<a class="anchor" aria-label="anchor" href="#from-a-scanned-pdf-to-text-and-data"></a>
+<h2 id="from-a-scanned-pdf-to-a-chat">From a scanned PDF to a chat<a class="anchor" aria-label="anchor" href="#from-a-scanned-pdf-to-a-chat"></a>
 </h2>
 <p><code><a href="reference/ocr.html">ocr()</a></code> reads a document: a file, or a URL as here with a paper from arXiv.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -95,17 +95,30 @@
 <span><span class="co"># which pages mention a word?</span></span>
 <span><span class="va">pages</span><span class="op">$</span><span class="va">page</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"ImageNet"</span>, <span class="va">pages</span><span class="op">$</span><span class="va">markdown</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; [1] 1 3</span></span></code></pre></div>
-<p><code><a href="reference/ocr_results.html">ocr_markdown()</a></code> gives the whole document as one string. With markers around the pages, it is ready to send to any model, which can then say which page its answer comes from:</p>
+<p>Then ask about it. Pages are marked, so that the model can say which page its answer comes from:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">text</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ocr_results.html">ocr_markdown</a></span><span class="op">(</span><span class="va">doc</span>, page_markers <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p>For example, in an <a href="https://ellmer.tidyverse.org" class="external-link">ellmer</a> chat, this would be <code>chat$chat("What is the main finding? Cite the page.", text)</code>.</p>
+<code class="sourceCode R"><span><span class="va">reply</span> <span class="op">&lt;-</span> <span class="va">doc</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/chat_complete.html">chat_complete</a></span><span class="op">(</span><span class="st">"What is the main finding? Cite the page."</span><span class="op">)</span></span>
+<span><span class="va">reply</span></span>
+<span><span class="co">#&gt; &lt;gagnant_chat&gt; mistral-small-latest, 5,018 tokens</span></span>
+<span><span class="co">#&gt; The main finding of the paper is the introduction of a simple and effective</span></span>
+<span><span class="co">#&gt; method called **Average Thresholded Confidence (ATC)** for predicting a model's</span></span>
+<span><span class="co">#&gt; accuracy on an unlabeled target domain using only labeled source data and</span></span>
+<span><span class="co">#&gt; unlabeled target data. [...]</span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt; This finding is summarized on **page 1** in the abstract and **page 2** in the</span></span>
+<span><span class="co">#&gt; introduction, where the authors state: [...]</span></span></code></pre></div>
+<p>The reply is shortened here. To continue, give it back:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">reply</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/chat_complete.html">chat_complete</a></span><span class="op">(</span><span class="st">"Which datasets were used?"</span><span class="op">)</span></span></code></pre></div>
+<p>Check the answers against the pages. For this second question, the model also named datasets that are not in the four pages it was given.</p>
+<p><code>ocr_markdown(doc, page_markers = TRUE)</code> gives the same text as a string, for other packages such as <a href="https://ellmer.tidyverse.org" class="external-link">ellmer</a>.</p>
 <p>A local file is uploaded to Mistral, then deleted from their servers once it has been processed, unless you ask to keep it.</p>
 </div>
 <div class="section level2">
 <h2 id="previously-mistralai">Previously mistral.ai<a class="anchor" aria-label="anchor" href="#previously-mistralai"></a>
 </h2>
 <p>This package was called <code>mistral.ai</code> until December 2026. Its last version is still available:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"tadascience/gagnant@mistral.ai-final"</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>

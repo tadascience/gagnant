@@ -9,8 +9,8 @@ conversations, agents, batch and audio, designed to work together. It
 stands on its own, and its results are plain R objects that work with
 other packages.
 
-**The package is in development.** Files and OCR come first, and the
-[milestones](https://github.com/tadascience/gagnant/milestones) show
+**The package is in development.** Files, OCR and chat come first, and
+the [milestones](https://github.com/tadascience/gagnant/milestones) show
 what is planned next.
 
 ## Installation
@@ -25,7 +25,7 @@ pak::pak("tadascience/gagnant")
 gagnant needs an API key from Mistral, in the `MISTRAL_API_KEY`
 environment variable.
 
-## From a scanned PDF to text and data
+## From a scanned PDF to a chat
 
 [`ocr()`](http://mistral.tada.science/reference/ocr.md) reads a
 document: a file, or a URL as here with a paper from arXiv.
@@ -61,18 +61,36 @@ pages$page[grepl("ImageNet", pages$markdown)]
 #> [1] 1 3
 ```
 
-[`ocr_markdown()`](http://mistral.tada.science/reference/ocr_results.md)
-gives the whole document as one string. With markers around the pages,
-it is ready to send to any model, which can then say which page its
-answer comes from:
+Then ask about it. Pages are marked, so that the model can say which
+page its answer comes from:
 
 ``` r
 
-text <- ocr_markdown(doc, page_markers = TRUE)
+reply <- doc |> chat_complete("What is the main finding? Cite the page.")
+reply
+#> <gagnant_chat> mistral-small-latest, 5,018 tokens
+#> The main finding of the paper is the introduction of a simple and effective
+#> method called **Average Thresholded Confidence (ATC)** for predicting a model's
+#> accuracy on an unlabeled target domain using only labeled source data and
+#> unlabeled target data. [...]
+#>
+#> This finding is summarized on **page 1** in the abstract and **page 2** in the
+#> introduction, where the authors state: [...]
 ```
 
-For example, in an [ellmer](https://ellmer.tidyverse.org) chat, this
-would be `chat$chat("What is the main finding? Cite the page.", text)`.
+The reply is shortened here. To continue, give it back:
+
+``` r
+
+reply |> chat_complete("Which datasets were used?")
+```
+
+Check the answers against the pages. For this second question, the model
+also named datasets that are not in the four pages it was given.
+
+`ocr_markdown(doc, page_markers = TRUE)` gives the same text as a
+string, for other packages such as
+[ellmer](https://ellmer.tidyverse.org).
 
 A local file is uploaded to Mistral, then deleted from their servers
 once it has been processed, unless you ask to keep it.

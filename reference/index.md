@@ -1,5 +1,13 @@
 # Package index
 
+## Chat
+
+- [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md)
+  : Ask a model
+- [`chat_text()`](http://mistral.tada.science/reference/chat_results.md)
+  [`chat_usage()`](http://mistral.tada.science/reference/chat_results.md)
+  : Work with the reply of a model
+
 ## Documents
 
 - [`ocr()`](http://mistral.tada.science/reference/ocr.md) : Extract the

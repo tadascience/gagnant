@@ -1,0 +1,117 @@
+# Ask a model
+
+`chat_complete()` sends a prompt to a model, and returns its reply.
+Nothing is remembered between calls: give what the model should know
+with the prompt, such as a previous reply or a document.
+
+## Usage
+
+``` r
+chat_complete(
+  ...,
+  system = NULL,
+  model = "mistral-small-latest",
+  temperature = NULL,
+  max_tokens = NULL,
+  options = list()
+)
+```
+
+## Arguments
+
+- ...:
+
+  \<[`dynamic-dots`](https://rlang.r-lib.org/reference/dyn-dots.html)\>
+  The prompt, and its context. See the section below.
+
+- system:
+
+  Instructions for the model: a string. They replace those of a previous
+  reply.
+
+- model:
+
+  The model to use. See
+  [`models()`](http://mistral.tada.science/reference/models.md).
+
+- temperature:
+
+  Higher values make the reply more random. The API recommends values
+  between 0 and 0.7.
+
+- max_tokens:
+
+  Maximum number of tokens in the reply.
+
+- options:
+
+  A named list of other fields of the request, such as `top_p`, `stop`,
+  `random_seed` or `reasoning_effort`. See the [API
+  reference](https://docs.mistral.ai/api/endpoint/chat).
+
+## Value
+
+A `gagnant_chat` object: a list with the fields that the API returned.
+Use
+[`chat_text()`](http://mistral.tada.science/reference/chat_results.md)
+and
+[`chat_usage()`](http://mistral.tada.science/reference/chat_results.md)
+to work with it.
+
+## Prompt and context
+
+The prompt is the string without a name. It can come first, or after its
+context, which makes pipelines possible:
+
+    chat_complete("What are the main findings?", doc)
+    doc |> chat_complete("What are the main findings?")
+
+Everything else is context, in any number:
+
+- **A previous reply**, to continue from it. It stands for all of its
+  messages.
+
+- **A document**: a result of
+  [`ocr()`](http://mistral.tada.science/reference/ocr.md), a URL, or a
+  file from
+  [`file_upload()`](http://mistral.tada.science/reference/files.md). The
+  text of an [`ocr()`](http://mistral.tada.science/reference/ocr.md)
+  result is sent with a marker around each page, so that the model can
+  say which page its answer comes from. Mistral reads URLs and files
+  itself.
+
+- **Earlier messages**, as strings named `user` or `assistant`, or in
+  the format of the API: `list(role = "user", content = "Hello")`.
+
+- **A list** of any of these.
+
+Earlier messages are sent in the order in which they are given. The
+prompt is always sent last, with the documents.
+
+A string that is only a URL is a document. To use one as the prompt,
+name it: `prompt = "https://example.com"`.
+
+A reply includes the documents that were sent before it: do not give
+them again to continue. They count in the tokens of each call.
+
+## Examples
+
+``` r
+if (FALSE) {
+reply <- chat_complete("What is the capital of France?")
+reply
+chat_text(reply)
+
+# continue from the reply: these are the same
+chat_complete("And of Italy?", reply)
+reply |> chat_complete("And of Italy?")
+
+# give instructions
+chat_complete("What is the capital of France?", system = "Answer in one word.")
+
+# ask about a document, then continue
+ocr("report.pdf") |>
+  chat_complete("What are the main findings? Cite the pages.") |>
+  chat_complete("Which of them are new?")
+}
+```
