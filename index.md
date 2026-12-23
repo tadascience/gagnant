@@ -150,6 +150,14 @@ All the sentences are in the document, but the model gave the wrong page
 for the last three. A sentence that is not in the document would have
 `NA`.
 
+### Let the model call R functions
+
+With
+[`chat_tool()`](http://mistral.tada.science/reference/chat_tools.md), a
+model can ask for an R function to be called. It only asks: you see the
+call, and decide whether to run it. See
+[`?chat_tools`](http://mistral.tada.science/reference/chat_tools.md).
+
 ### Good to know
 
 `ocr_markdown(doc, page_markers = TRUE)` gives the same text as a

@@ -8,6 +8,10 @@
   [`chat_data()`](http://mistral.tada.science/reference/chat_results.md)
   [`chat_usage()`](http://mistral.tada.science/reference/chat_results.md)
   : Work with the reply of a model
+- [`chat_tool()`](http://mistral.tada.science/reference/chat_tools.md)
+  [`chat_tool_calls()`](http://mistral.tada.science/reference/chat_tools.md)
+  [`chat_run_tools()`](http://mistral.tada.science/reference/chat_tools.md)
+  : Let a model ask for R functions to be called
 
 ## Documents
 

@@ -162,6 +162,11 @@
 <p>All the sentences are in the document, but the model gave the wrong page for the last three. A sentence that is not in the document would have <code>NA</code>.</p>
 </div>
 <div class="section level3">
+<h3 id="let-the-model-call-r-functions">Let the model call R functions<a class="anchor" aria-label="anchor" href="#let-the-model-call-r-functions"></a>
+</h3>
+<p>With <code><a href="reference/chat_tools.html">chat_tool()</a></code>, a model can ask for an R function to be called. It only asks: you see the call, and decide whether to run it. See <code><a href="reference/chat_tools.html">?chat_tools</a></code>.</p>
+</div>
+<div class="section level3">
 <h3 id="good-to-know">Good to know<a class="anchor" aria-label="anchor" href="#good-to-know"></a>
 </h3>
 <p><code>ocr_markdown(doc, page_markers = TRUE)</code> gives the same text as a string, for other packages such as <a href="https://ellmer.tidyverse.org" class="external-link">ellmer</a>.</p>

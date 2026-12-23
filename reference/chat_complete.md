@@ -11,6 +11,7 @@ chat_complete(
   ...,
   system = NULL,
   schema = NULL,
+  tools = NULL,
   model = "mistral-small-latest",
   temperature = NULL,
   max_tokens = NULL,
@@ -36,6 +37,13 @@ chat_complete(
   A [JSON schema](https://json-schema.org), for a reply with structured
   data: a string of JSON, or the same as an R list. See the section
   below.
+
+- tools:
+
+  Tools that the model can ask for: a result of
+  [`chat_tool()`](http://mistral.tada.science/reference/chat_tools.md),
+  or a list of them. They do not run by themselves: see
+  [`chat_run_tools()`](http://mistral.tada.science/reference/chat_tools.md).
 
 - model:
 
@@ -97,6 +105,10 @@ Everything else is context, in any number:
 
 - **Earlier messages**, as strings named `user` or `assistant`, or in
   the format of the API: `list(role = "user", content = "Hello")`.
+
+- **Results of tools**, from
+  [`chat_run_tools()`](http://mistral.tada.science/reference/chat_tools.md).
+  There is then usually no prompt: the model continues from the results.
 
 - **A list** of any of these.
 

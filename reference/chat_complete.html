@@ -47,6 +47,7 @@ prompt, such as a previous reply or a document.</p>
 <span>  <span class="va">...</span>,</span>
 <span>  system <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  schema <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  tools <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  model <span class="op">=</span> <span class="st">"mistral-small-latest"</span>,</span>
 <span>  temperature <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  max_tokens <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -73,6 +74,11 @@ previous reply.</p></dd>
 <dd><p>A <a href="https://json-schema.org" class="external-link">JSON schema</a>, for a reply with
 structured data: a string of JSON, or the same as an R list. See the section
 below.</p></dd>
+
+
+<dt id="arg-tools">tools<a class="anchor" aria-label="anchor" href="#arg-tools"></a></dt>
+<dd><p>Tools that the model can ask for: a result of <code><a href="chat_tools.html">chat_tool()</a></code>, or a
+list of them. They do not run by themselves: see <code><a href="chat_tools.html">chat_run_tools()</a></code>.</p></dd>
 
 
 <dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
@@ -122,6 +128,8 @@ around each page, so that the model can say which page its answer comes
 from. Mistral reads URLs and files itself.</p></li>
 <li><p><strong>Earlier messages</strong>, as strings named <code>user</code> or <code>assistant</code>, or in the
 format of the API: <code>list(role = "user", content = "Hello")</code>.</p></li>
+<li><p><strong>Results of tools</strong>, from <code><a href="chat_tools.html">chat_run_tools()</a></code>. There is then usually no
+prompt: the model continues from the results.</p></li>
 <li><p><strong>A list</strong> of any of these.</p></li>
 </ul><p>Earlier messages are sent in the order in which they are given. The prompt is
 always sent last, with the documents.</p>
