@@ -23,7 +23,8 @@ Read `CONTRIBUTING.md` before adding an endpoint.
 - Never call the real API from tests, examples or CI: it costs money and
   uploads files. `data-raw/live-api.R` is the only script that does. Ask before calling it at all.
 - The key never appears in printed requests, errors, logs or test fixtures.
-- Few dependencies: httr2 for HTTP. ellmer stays in Suggests.
+- Few dependencies: httr2 for HTTP. The package does not depend on
+  ellmer: results are plain R objects that work in any chat.
 - Functions have no `mistral_` prefix: they should read well as
   `gagnant::ocr()`.
 - API objects are plain lists with a light S3 class, and listings are tibbles.

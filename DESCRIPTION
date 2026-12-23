@@ -14,7 +14,7 @@ License: MIT + file LICENSE
 URL: https://github.com/tadascience/gagnant, http://mistral.tada.science/
 BugReports: https://github.com/tadascience/gagnant/issues
 Depends:
-    R (>= 4.2.0)
+    R (>= 4.1.0)
 Imports:
     cli,
     curl,
@@ -23,7 +23,6 @@ Imports:
     rlang (>= 1.1.0),
     tibble
 Suggests:
-    ellmer (>= 0.2.0),
     testthat (>= 3.0.0),
     withr
 Config/testthat/edition: 3

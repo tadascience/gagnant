@@ -7,7 +7,7 @@
 \alias{ocr_save_images}
 \title{Work with the result of OCR}
 \usage{
-ocr_markdown(x)
+ocr_markdown(x, page_markers = FALSE)
 
 ocr_pages(x)
 
@@ -15,6 +15,8 @@ ocr_save_images(x, dir, overwrite = FALSE)
 }
 \arguments{
 \item{x}{A result of \code{\link[=ocr]{ocr()}}.}
+
+\item{page_markers}{Mark where each page starts and ends?}
 
 \item{dir}{Directory where to save the figures. It is created if needed.}
 
@@ -40,6 +42,19 @@ invisibly.
 Tables that were extracted separately, with the \code{table_format} argument of
 \code{\link[=ocr]{ocr()}}, are put back where they were in the text.
 }
+\section{Using a document in a chat}{
+
+\code{ocr_markdown(page_markers = TRUE)} gives text to send to a model, with
+gagnant or with another package such as
+\href{https://ellmer.tidyverse.org}{ellmer}. Each page is between
+\verb{<page number="3">} and \verb{</page>}, so that the model can say which page its
+answer comes from.
+
+Chats usually send their whole history with each message, so a long document
+counts in the tokens of every turn. To limit this, only process the \code{pages}
+you need, or start a new chat for unrelated questions.
+}
+
 \examples{
 \dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
 doc <- ocr("report.pdf", include_image_base64 = TRUE)
@@ -47,5 +62,8 @@ writeLines(ocr_markdown(doc), "report.md")
 ocr_pages(doc)
 # the markdown refers to figures by name, so save them next to it
 ocr_save_images(doc, ".")
+
+# text to send to a model, for example with the chat() method of an ellmer chat
+text <- ocr_markdown(doc, page_markers = TRUE)
 \dontshow{\}) # examplesIf}
 }

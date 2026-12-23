@@ -39,7 +39,7 @@ default. The API counts from 0: \code{ocr()} converts.}
 \code{document} is a path.}
 
 \item{include_image_base64}{Return the figures found in the document? Needed
-by \code{\link[=ocr_save_images]{ocr_save_images()}} and \code{\link[=as_contents]{as_contents()}}.}
+by \code{\link[=ocr_save_images]{ocr_save_images()}}.}
 
 \item{image_limit, image_min_size}{Maximum number of figures to extract, and
 their minimum width and height.}
@@ -102,5 +102,5 @@ file_delete(file)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-\code{\link[=as_content]{as_content()}} to use the result in an ellmer chat.
+\code{\link[=ocr_markdown]{ocr_markdown()}} to use the result in a chat.
 }

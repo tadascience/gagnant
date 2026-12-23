@@ -55,3 +55,13 @@ test_that("figures that were not requested are a clear error", {
 test_that("only OCR results are accepted", {
   expect_error(ocr_pages("a.pdf"), "must be a result of")
 })
+
+test_that("ocr_markdown() can mark the pages", {
+  text <- ocr_markdown(ocr_result(), page_markers = TRUE)
+  expect_match(text, "^<page number=\"1\">\n# Title")
+  expect_match(text, "</page>\n\n<page number=\"2\">\nBefore", fixed = TRUE)
+  expect_error(ocr_markdown(ocr_result(), page_markers = NA), "page_markers")
+
+  empty <- resp_ocr(json(list(pages = list(), model = "m")))
+  expect_equal(ocr_markdown(empty, page_markers = TRUE), "")
+})

@@ -26,7 +26,7 @@
 #' @param keep Keep the uploaded file on Mistral's servers? Only used when
 #'   `document` is a path.
 #' @param include_image_base64 Return the figures found in the document? Needed
-#'   by [ocr_save_images()] and [as_contents()].
+#'   by [ocr_save_images()].
 #' @param image_limit,image_min_size Maximum number of figures to extract, and
 #'   their minimum width and height.
 #' @param table_format Extract tables separately, as `"markdown"` or `"html"`.
@@ -44,7 +44,7 @@
 #' @return A `gagnant_ocr` object: a list with the fields that the API returned.
 #'   Use [ocr_markdown()] and [ocr_pages()] to work with it. In the list itself,
 #'   the `index` of a page counts from 0.
-#' @seealso [as_content()] to use the result in an ellmer chat.
+#' @seealso [ocr_markdown()] to use the result in a chat.
 #' @export
 #' @examplesIf FALSE
 #' doc <- ocr("report.pdf")

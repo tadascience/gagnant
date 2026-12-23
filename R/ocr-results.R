@@ -8,7 +8,19 @@
 #' Tables that were extracted separately, with the `table_format` argument of
 #' [ocr()], are put back where they were in the text.
 #'
+#' @section Using a document in a chat:
+#' `ocr_markdown(page_markers = TRUE)` gives text to send to a model, with
+#' gagnant or with another package such as
+#' [ellmer](https://ellmer.tidyverse.org). Each page is between
+#' `<page number="3">` and `</page>`, so that the model can say which page its
+#' answer comes from.
+#'
+#' Chats usually send their whole history with each message, so a long document
+#' counts in the tokens of every turn. To limit this, only process the `pages`
+#' you need, or start a new chat for unrelated questions.
+#'
 #' @param x A result of [ocr()].
+#' @param page_markers Mark where each page starts and ends?
 #' @param dir Directory where to save the figures. It is created if needed.
 #' @param overwrite Replace files that exist?
 #'
@@ -27,13 +39,22 @@
 #' ocr_pages(doc)
 #' # the markdown refers to figures by name, so save them next to it
 #' ocr_save_images(doc, ".")
+#'
+#' # text to send to a model, for example with the chat() method of an ellmer chat
+#' text <- ocr_markdown(doc, page_markers = TRUE)
 NULL
 
 #' @rdname ocr_results
 #' @export
-ocr_markdown <- function(x) {
+ocr_markdown <- function(x, page_markers = FALSE) {
   check_ocr(x)
-  paste(ocr_pages(x)$markdown, collapse = "\n\n")
+  check_bool(page_markers)
+  pages <- ocr_pages(x)
+  text <- pages$markdown
+  if (page_markers) {
+    text <- sprintf("<page number=\"%d\">\n%s\n</page>", pages$page, text)
+  }
+  paste(text, collapse = "\n\n")
 }
 
 #' @rdname ocr_results
