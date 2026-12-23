@@ -33,7 +33,8 @@ function.}
 }
 \value{
 \itemize{
-\item \code{chat_tool()}: a \code{gagnant_tool} object.
+\item \code{chat_tool()}: a \code{gagnant_tool} object, which can still be called like the
+function.
 \item \code{chat_tool_calls()}: a tibble with one row per call, and the columns \code{id},
 \code{name} and \code{arguments}, a list-column. Arguments that are not valid JSON are
 left as a string.

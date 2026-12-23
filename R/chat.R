@@ -407,12 +407,18 @@ choice_messages <- function(choice) {
 }
 
 ocr_text_chunk <- function(x) {
-  source <- gsub("\"", "'", attr(x, "source") %||% "unknown", fixed = TRUE)
-  text_chunk(paste0(
-    "<document source=\"", source, "\">\n",
+  text_chunk(ocr_document_text(x, attr(x, "source") %||% "unknown"))
+}
+
+ocr_document_text <- function(x, source, pages = NULL) {
+  if (!is.null(pages)) {
+    x$pages <- x$pages[match(pages, page_number(x$pages))]
+  }
+  paste0(
+    "<document source=\"", gsub("\"", "'", source, fixed = TRUE), "\">\n",
     ocr_markdown(x, page_markers = TRUE),
     "\n</document>"
-  ))
+  )
 }
 
 text_chunk <- function(text) {

@@ -47,7 +47,8 @@
 #' @param tools A tool from `chat_tool()`, or a list of them.
 #'
 #' @return
-#' * `chat_tool()`: a `gagnant_tool` object.
+#' * `chat_tool()`: a `gagnant_tool` object, which can still be called like the
+#'   function.
 #' * `chat_tool_calls()`: a tibble with one row per call, and the columns `id`,
 #'   `name` and `arguments`, a list-column. Arguments that are not valid JSON are
 #'   left as a string.
@@ -105,9 +106,15 @@ chat_tool <- function(fn, description, parameters = NULL, name = NULL) {
     cli::cli_abort("{.arg parameters} has {.field {unknown}}, which {.fn {name}} does not have as {?an argument/arguments}.")
   }
   structure(
-    list(name = name, description = description, parameters = parameters, fn = fn),
-    class = "gagnant_tool"
+    # built-in functions, such as sum(), cannot have attributes
+    as_closure(fn),
+    tool = list(name = name, description = description, parameters = parameters),
+    class = c("gagnant_tool", "function")
   )
+}
+
+tool_info <- function(tool) {
+  attr(tool, "tool")
 }
 
 #' @rdname chat_tools
@@ -134,7 +141,7 @@ chat_run_tools <- function(x, tools) {
   }
 
   runnable <- Filter(function(tool) inherits(tool, "gagnant_tool"), tools)
-  names(runnable) <- vapply(runnable, `[[`, "", "name")
+  names(runnable) <- vapply(runnable, function(tool) tool_info(tool)$name, "")
   missing <- setdiff(calls$name, names(runnable))
   if (length(missing)) {
     # before running anything
@@ -169,7 +176,7 @@ run_tool <- function(tool, arguments) {
     return(tool_error(tool, problem))
   }
   tryCatch(
-    list(content = tool_content(do.call(tool$fn, arguments, quote = TRUE)), is_error = FALSE),
+    list(content = tool_content(do.call(unclass(tool), arguments, quote = TRUE)), is_error = FALSE),
     error = function(cnd) tool_error(tool, conditionMessage(cnd))
   )
 }
@@ -179,11 +186,11 @@ argument_problem <- function(tool, arguments) {
   if (!is.list(arguments)) {
     return("The arguments are not a valid JSON object.")
   }
-  unknown <- setdiff(names(arguments), names(tool$parameters$properties))
+  unknown <- setdiff(names(arguments), names(tool_info(tool)$parameters$properties))
   if (length(unknown)) {
     return(paste0("Unknown arguments: ", paste(unknown, collapse = ", "), "."))
   }
-  missing <- setdiff(unlist(tool$parameters$required), names(arguments))
+  missing <- setdiff(unlist(tool_info(tool)$parameters$required), names(arguments))
   if (length(missing)) {
     return(paste0("Missing arguments: ", paste(missing, collapse = ", "), "."))
   }
@@ -192,7 +199,7 @@ argument_problem <- function(tool, arguments) {
 tool_error <- function(tool, message) {
   message <- redact_key(message)
   cli::cli_warn(
-    c("The tool {.val {tool$name}} failed. The model will be told why.", x = "{message}"),
+    c("The tool {.val {tool_info(tool)$name}} failed. The model will be told why.", x = "{message}"),
     class = "gagnant_warning_tool_failed"
   )
   list(content = paste("Error:", message), is_error = TRUE)
@@ -218,7 +225,7 @@ as_tools <- function(tools, error_call = caller_env()) {
   if (!ok) {
     cli::cli_abort("{.arg tools} must be a tool from {.fn chat_tool}, or a list of them.", call = error_call)
   }
-  names <- unlist(lapply(tools, function(tool) if (inherits(tool, "gagnant_tool")) tool$name))
+  names <- unlist(lapply(tools, function(tool) if (inherits(tool, "gagnant_tool")) tool_info(tool)$name))
   if (anyDuplicated(names)) {
     cli::cli_abort("Several tools have the same name: {.val {unique(names[duplicated(names)])}}.", call = error_call)
   }
@@ -235,7 +242,7 @@ tools_field <- function(tools, error_call = caller_env()) {
     if (!inherits(tool, "gagnant_tool")) {
       return(tool)
     }
-    list(type = "function", `function` = unclass(tool)[c("name", "description", "parameters")])
+    list(type = "function", `function` = tool_info(tool))
   })
 }
 
@@ -259,8 +266,9 @@ parse_arguments <- function(x) {
 
 #' @export
 print.gagnant_tool <- function(x, ...) {
-  cat("<gagnant_tool> ", x$name, "(", paste(names(x$parameters$properties), collapse = ", "), ")\n", sep = "")
-  cat(x$description, "\n", sep = "")
+  info <- tool_info(x)
+  cat("<gagnant_tool> ", info$name, "(", paste(names(info$parameters$properties), collapse = ", "), ")\n", sep = "")
+  cat(info$description, "\n", sep = "")
   invisible(x)
 }
 
