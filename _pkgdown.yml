@@ -28,6 +28,10 @@ reference:
   contents: batch
 - title: Embeddings
   contents: embeddings
+- title: Code and moderation
+  contents:
+  - code_complete
+  - moderate
 - title: Files
   contents: files
 - title: Models
