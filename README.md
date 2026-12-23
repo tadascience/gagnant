@@ -269,6 +269,11 @@ string, for other packages such as
 A local file is uploaded to Mistral, then deleted from their servers
 once it has been processed, unless you ask to keep it.
 
+### What is covered
+
+An [article](https://mistral.tada.science/articles/coverage.html) lists
+the parts of the API that have functions, and those that do not.
+
 ## Previously mistral.ai
 
 This package was called `mistral.ai` until December 2026. Its last
