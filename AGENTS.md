@@ -29,7 +29,7 @@ Read `CONTRIBUTING.md` before adding an endpoint.
 - Few dependencies: httr2 for HTTP. The package does not depend on
   ellmer: results are plain R objects that work in any chat.
 - Functions have no `mistral_` prefix: they should read well as
-  [`gagnant::ocr()`](http://mistral.tada.science/reference/ocr.md).
+  [`gagnant::ocr()`](https://mistral.tada.science/reference/ocr.md).
 - API objects are plain lists with a light S3 class, and listings are
   tibbles. Keep fields that the package does not know.
 - Functions that consume `...` collect it with `rlang::list2(...)`.

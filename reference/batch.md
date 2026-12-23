@@ -5,11 +5,11 @@ usually within minutes, and in 24 hours at most by default. According to
 Mistral, it costs half the price.
 
 - `batch_chat()` asks many prompts, as
-  [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md)
+  [`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md)
   does for one.
 
 - `batch_ocr()` reads many documents, as
-  [`ocr()`](http://mistral.tada.science/reference/ocr.md) does for one.
+  [`ocr()`](https://mistral.tada.science/reference/ocr.md) does for one.
 
 - `batch_create()` is for the other endpoints.
 
@@ -68,9 +68,9 @@ batch_delete(job)
 
   \<[`dynamic-dots`](https://rlang.r-lib.org/reference/dyn-dots.html)\>
   For `batch_chat()`, context for all the prompts, as in
-  [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md).
+  [`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md).
   For `batch_ocr()`, other arguments of
-  [`ocr()`](http://mistral.tada.science/reference/ocr.md), such as
+  [`ocr()`](https://mistral.tada.science/reference/ocr.md), such as
   `pages`.
 
 - system:
@@ -87,7 +87,7 @@ batch_delete(job)
 - model:
 
   The model to use. See
-  [`models()`](http://mistral.tada.science/reference/models.md).
+  [`models()`](https://mistral.tada.science/reference/models.md).
 
 - temperature:
 
@@ -112,7 +112,7 @@ batch_delete(job)
 
   The documents: a character vector of paths and URLs, a folder, or a
   list that can also have files from
-  [`file_upload()`](http://mistral.tada.science/reference/files.md).
+  [`file_upload()`](https://mistral.tada.science/reference/files.md).
   Local documents are sent inside of the batch. Names identify the
   results.
 
@@ -152,11 +152,11 @@ batch_delete(job)
 - `batch_results()`: a tibble with one row per request, and the columns
   `id`, `result` and `error`. `result` is a list-column with the same
   objects as from
-  [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md),
-  [`ocr()`](http://mistral.tada.science/reference/ocr.md),
-  [`embeddings()`](http://mistral.tada.science/reference/embeddings.md)
+  [`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md),
+  [`ocr()`](https://mistral.tada.science/reference/ocr.md),
+  [`embeddings()`](https://mistral.tada.science/reference/embeddings.md)
   or
-  [`transcribe()`](http://mistral.tada.science/reference/transcribe.md),
+  [`transcribe()`](https://mistral.tada.science/reference/transcribe.md),
   and lists for other endpoints. When a request failed, `result` is
   `NULL` and `error` says why.
 

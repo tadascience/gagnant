@@ -41,7 +41,7 @@ Long inputs are split into several requests, sent one after the other.
 If one of them fails, there is no result. A single text that is too long
 for the model is an error of the API: split it first, for example by
 page with
-[`ocr_pages()`](http://mistral.tada.science/reference/ocr_results.md).
+[`ocr_pages()`](https://mistral.tada.science/reference/ocr_results.md).
 
 ## Examples
 

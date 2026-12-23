@@ -28,9 +28,9 @@ chat_usage(x)
 - x:
 
   A result of
-  [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md),
+  [`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md),
   or a conversation from
-  [`conversation_start()`](http://mistral.tada.science/reference/conversations.md).
+  [`conversation_start()`](https://mistral.tada.science/reference/conversations.md).
 
 ## Value
 
@@ -47,7 +47,7 @@ chat_usage(x)
   reply does not refer to any source, which does not mean that the model
   did not use one. For a library, `url` is not a web address but the
   `id` of the document in
-  [`library_documents()`](http://mistral.tada.science/reference/libraries.md).
+  [`library_documents()`](https://mistral.tada.science/reference/libraries.md).
 
 - `chat_usage()`: a tibble with one row, and the columns `model`,
   `prompt_tokens`, `completion_tokens`, `connector_tokens` and

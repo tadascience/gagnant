@@ -4,7 +4,7 @@ There are three ways to ask Mistral about your documents with gagnant:
 
 - **OCR as context:** read all the documents, and send all their text
   with the question.
-- **[`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md):**
+- **[`tool_ocr()`](https://mistral.tada.science/reference/tool_ocr.md):**
   let the model choose which documents to read, from a folder on your
   computer.
 - **A library:** let Mistral store the documents, and search them during
@@ -93,7 +93,7 @@ Each question was asked once in each way, on 23 December 2026, with
 `mistral-small-latest`. This is an example, not a benchmark: another run
 can give other results.
 
-|  | OCR as context | [`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md) | Library |
+|  | OCR as context | [`tool_ocr()`](https://mistral.tada.science/reference/tool_ocr.md) | Library |
 |----|----|----|----|
 | **1. One document** | Right | Right | Right, but repeated |
 | **2. Several documents** | Right | Right, but repeated | Right |
@@ -103,7 +103,7 @@ All the answers were right, and nothing was made up for the third
 question. What differs is the number of tokens, and whether the answer
 could be used as data.
 
-| Tokens | OCR as context | [`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md) | Library |
+| Tokens | OCR as context | [`tool_ocr()`](https://mistral.tada.science/reference/tool_ocr.md) | Library |
 |----|----|----|----|
 | **1. One document** | 60,340 | 5,933 | 101,712 |
 | **2. Several documents** | 60,781 | 61,084 | 14,847 |
@@ -111,7 +111,7 @@ could be used as data.
 
 - **OCR as context** always sends everything. OCR took 22 seconds, once,
   and then each answer took less than 4 seconds.
-- **[`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md)**
+- **[`tool_ocr()`](https://mistral.tada.science/reference/tool_ocr.md)**
   only reads what it needs. For the first question, it listed the
   folder, then opened only the scan: 10 pages of OCR rather than 49.
 - **The library** used the most tokens when the answer was repeated, and
@@ -126,9 +126,9 @@ more.
 ### Ask for the data without the tools
 
 Four of the six answers with
-[`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md) or the
-library could not be read by
-[`chat_data()`](http://mistral.tada.science/reference/chat_results.md):
+[`tool_ocr()`](https://mistral.tada.science/reference/tool_ocr.md) or
+the library could not be read by
+[`chat_data()`](https://mistral.tada.science/reference/chat_results.md):
 the model gave the right answer, then gave it again and again. This
 happened when the request had both a schema and tools.
 
@@ -142,7 +142,7 @@ chat_data(answer)
 ```
 
 We tried this with the results of
-[`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md) for
+[`tool_ocr()`](https://mistral.tada.science/reference/tool_ocr.md) for
 questions 2 and 3. Both gave one answer that could be read.
 
 ### Look for the quotes yourself
@@ -184,14 +184,15 @@ eye.
   model.
 - **A folder with many documents, when each question needs a few of
   them:**
-  [`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md). The
-  files stay on your computer until the model asks for them.
+  [`tool_ocr()`](https://mistral.tada.science/reference/tool_ocr.md).
+  The files stay on your computer until the model asks for them.
 - **More documents than the model can read at once:** a library can
   search them, but Mistral keeps them until you delete them, and
   conversations are about to be deprecated. For something that has to
   last, use a [search
-  index](http://mistral.tada.science/reference/search_index.md) instead:
-  it does not need a conversation, but Mistral keeps the text too.
+  index](https://mistral.tada.science/reference/search_index.md)
+  instead: it does not need a conversation, but Mistral keeps the text
+  too.
 
 The
 [script](https://github.com/tadascience/gagnant/blob/main/data-raw/article/ask-documents.R)

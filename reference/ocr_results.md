@@ -7,8 +7,8 @@
 - `ocr_save_images()` saves the figures to files.
 
 Tables that were extracted separately, with the `table_format` argument
-of [`ocr()`](http://mistral.tada.science/reference/ocr.md), are put back
-where they were in the text.
+of [`ocr()`](https://mistral.tada.science/reference/ocr.md), are put
+back where they were in the text.
 
 ## Usage
 
@@ -24,7 +24,7 @@ ocr_save_images(x, dir, overwrite = FALSE)
 
 - x:
 
-  A result of [`ocr()`](http://mistral.tada.science/reference/ocr.md).
+  A result of [`ocr()`](https://mistral.tada.science/reference/ocr.md).
 
 - page_markers:
 

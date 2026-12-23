@@ -2,17 +2,17 @@
 
 **Experimental**: Mistral presents this part of its API as beta.
 Libraries are searched during a
-[conversation](http://mistral.tada.science/reference/conversations.md),
+[conversation](https://mistral.tada.science/reference/conversations.md),
 a part of the API that Mistral is about to deprecate. For code that has
 to last, use
-[`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md) or
+[`tool_ocr()`](https://mistral.tada.science/reference/tool_ocr.md) or
 give the result of
-[`ocr()`](http://mistral.tada.science/reference/ocr.md) to
-[`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md).
+[`ocr()`](https://mistral.tada.science/reference/ocr.md) to
+[`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md).
 
 A library is a set of documents that Mistral stores and searches. Give
 it to
-[`conversation_start()`](http://mistral.tada.science/reference/conversations.md)
+[`conversation_start()`](https://mistral.tada.science/reference/conversations.md)
 for the model to answer from the documents.
 
 - `library_create()` creates a library, and `library_delete()` deletes

@@ -14,7 +14,7 @@ write three functions, as in `R/files.R` and `R/ocr.R`:
 Keeping the steps apart lets tests look at a request without sending it,
 and leaves room for parallel requests. Skip `resp_thing()` when there is
 nothing to parse, as in
-[`file_delete()`](http://mistral.tada.science/reference/files.md).
+[`file_delete()`](https://mistral.tada.science/reference/files.md).
 
 ### Conventions
 

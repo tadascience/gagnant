@@ -32,9 +32,9 @@ ocr(
 
   The path of a file, a URL starting with `http://` or `https://`, or a
   file from
-  [`file_upload()`](http://mistral.tada.science/reference/files.md). A
+  [`file_upload()`](https://mistral.tada.science/reference/files.md). A
   string is never treated as the identifier of a file: use
-  [`file_get()`](http://mistral.tada.science/reference/files.md) for
+  [`file_get()`](https://mistral.tada.science/reference/files.md) for
   that.
 
 - ...:
@@ -58,7 +58,7 @@ ocr(
 - include_image_base64:
 
   Return the figures found in the document? Needed by
-  [`ocr_save_images()`](http://mistral.tada.science/reference/ocr_results.md).
+  [`ocr_save_images()`](https://mistral.tada.science/reference/ocr_results.md).
 
 - image_limit, image_min_size:
 
@@ -94,24 +94,25 @@ ocr(
 
 A `gagnant_ocr` object: a list with the fields that the API returned.
 Use
-[`ocr_markdown()`](http://mistral.tada.science/reference/ocr_results.md)
+[`ocr_markdown()`](https://mistral.tada.science/reference/ocr_results.md)
 and
-[`ocr_pages()`](http://mistral.tada.science/reference/ocr_results.md) to
-work with it. In the list itself, the `index` of a page counts from 0.
+[`ocr_pages()`](https://mistral.tada.science/reference/ocr_results.md)
+to work with it. In the list itself, the `index` of a page counts from
+0.
 
 ## Where the document goes
 
 A local file is uploaded to Mistral, processed, then deleted from their
 servers, even when processing fails. When the deletion fails, a warning
 gives the identifier of the file, for
-[`file_delete()`](http://mistral.tada.science/reference/files.md). With
+[`file_delete()`](https://mistral.tada.science/reference/files.md). With
 `keep = TRUE` the file is not deleted, and its identifier is reported.
 
 Meanwhile, only you can see the file. If R stops before the file is
 deleted, Mistral deletes it after an hour.
 
 A file that you uploaded yourself with
-[`file_upload()`](http://mistral.tada.science/reference/files.md) is
+[`file_upload()`](https://mistral.tada.science/reference/files.md) is
 never deleted.
 
 ## Documents
@@ -123,7 +124,7 @@ extension of one.
 
 ## See also
 
-[`ocr_markdown()`](http://mistral.tada.science/reference/ocr_results.md)
+[`ocr_markdown()`](https://mistral.tada.science/reference/ocr_results.md)
 to use the result in a chat.
 
 ## Examples

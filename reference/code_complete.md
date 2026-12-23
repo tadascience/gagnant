@@ -2,7 +2,7 @@
 
 `code_complete()` writes the code that comes after `prompt`, or between
 `prompt` and `suffix`. To ask for code in words, use
-[`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md).
+[`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md).
 
 ## Usage
 
@@ -37,7 +37,7 @@ code_complete(
 - model:
 
   The model to use. See
-  [`models()`](http://mistral.tada.science/reference/models.md).
+  [`models()`](https://mistral.tada.science/reference/models.md).
 
 - temperature:
 
@@ -65,9 +65,9 @@ code_complete(
 ## Value
 
 A `gagnant_chat` object, as from
-[`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md).
+[`chat_complete()`](https://mistral.tada.science/reference/chat_complete.md).
 Get the code with
-[`chat_text()`](http://mistral.tada.science/reference/chat_results.md).
+[`chat_text()`](https://mistral.tada.science/reference/chat_results.md).
 
 ## Examples
 
