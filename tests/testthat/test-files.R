@@ -6,9 +6,17 @@ test_that("file_upload() sends the file, and returns an object", {
   body <- log$requests[[1]]$body$data
   expect_equal(as.character(body$purpose), "ocr")
   expect_equal(as.character(body$visibility), "user")
+  expect_null(body$expiry)
   expect_s3_class(file, "gagnant_file")
   expect_equal(file$new_field, "kept")
   expect_output(print(file), "a.pdf.*file-1.*1,200 bytes")
+})
+
+test_that("a file can expire", {
+  log <- local_api(json(file_body()))
+  file_upload(local_pdf(), expiry = 24)
+  expect_equal(as.character(log$requests[[1]]$body$data$expiry), "24")
+  expect_error(file_upload(local_pdf(), expiry = 400), "from 1 to 336")
 })
 
 test_that("file_upload() needs a file that exists", {

@@ -7,6 +7,7 @@ articles:
   navbar: ~
   contents:
   - articles/ask-documents
+  - articles/your-data
   - articles/coverage
 
 reference:

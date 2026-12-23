@@ -3,6 +3,8 @@ test_that("ocr() uploads a path, then deletes the file", {
   doc <- ocr(local_pdf(), pages = 2)
 
   expect_equal(sent(log), c("POST /v1/files", "POST /v1/ocr", "DELETE /v1/files/file-1"))
+  upload <- log$requests[[1]]$body$data
+  expect_equal(as.character(upload[c("visibility", "expiry")]), c("user", "1"))
   body <- log$requests[[2]]$body$data
   expect_equal(body$document, list(type = "file", file_id = "file-1"))
   expect_equal(body$pages, list(1L))
@@ -27,6 +29,8 @@ test_that("ocr() warns when the file cannot be deleted, and still gives the resu
 test_that("ocr(keep = TRUE) keeps the file and reports its identifier", {
   log <- local_api(json(file_body()), json(ocr_body()))
   expect_message(ocr(local_pdf(), keep = TRUE), "file-1")
+  expect_equal(as.character(log$requests[[1]]$body$data$visibility), "workspace")
+  expect_null(log$requests[[1]]$body$data$expiry)
   expect_length(log$requests, 2)
 })
 
