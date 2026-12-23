@@ -74,6 +74,7 @@
 #'
 #' conv <- conversation_start("Compare revenue across years", library = lib)
 #' chat_text(conv)
+#' chat_sources(conv)
 #'
 #' docs <- library_documents(lib)
 #' library_text(docs$document[[1]])

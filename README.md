@@ -193,6 +193,7 @@ library_wait(lib)
 
 conv <- conversation_start("Compare revenue across years", library = lib)
 chat_text(conv)
+chat_sources(conv)
 
 library_delete(lib)
 ```

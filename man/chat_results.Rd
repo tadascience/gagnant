@@ -4,12 +4,15 @@
 \alias{chat_results}
 \alias{chat_text}
 \alias{chat_data}
+\alias{chat_sources}
 \alias{chat_usage}
 \title{Work with the reply of a model}
 \usage{
 chat_text(x)
 
 chat_data(x)
+
+chat_sources(x)
 
 chat_usage(x)
 }
@@ -25,8 +28,14 @@ for with \code{n}. It is empty when the model only calls tools.
 are vectors when their values have the same type. An empty array has the
 columns, or the type, that the \code{schema} describes: a table without rows is
 still a tibble.
+\item \code{chat_sources()}: a tibble with one row per source, and the columns \code{title},
+\code{url}, \code{description} and \code{tool}. It has no rows when the reply does not refer
+to any source, which does not mean that the model did not use one. For a
+library, \code{url} is not a web address but the \code{id} of the document in
+\code{\link[=library_documents]{library_documents()}}.
 \item \code{chat_usage()}: a tibble with one row, and the columns \code{model},
-\code{prompt_tokens}, \code{completion_tokens} and \code{total_tokens}.
+\code{prompt_tokens}, \code{completion_tokens}, \code{connector_tokens} and \code{total_tokens}.
+\code{connector_tokens} are those of the tools that run at Mistral.
 }
 }
 \description{
@@ -34,6 +43,8 @@ still a tibble.
 \item \code{chat_text()} gives the text of the reply, without the reasoning that some
 models return.
 \item \code{chat_data()} gives the data of a reply to a prompt with a \code{schema}.
+\item \code{chat_sources()} gives the documents and web pages that the reply refers to,
+when a tool that runs at Mistral found them, such as the search of a library.
 \item \code{chat_usage()} gives the number of tokens used.
 }
 }
