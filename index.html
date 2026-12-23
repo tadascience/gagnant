@@ -272,9 +272,27 @@
 <div class="section level3">
 <h3 id="good-to-know">Good to know<a class="anchor" aria-label="anchor" href="#good-to-know"></a>
 </h3>
-<p><code>ocr_markdown(doc, page_markers = TRUE)</code> gives the same text as a string, for other packages such as <a href="https://ellmer.tidyverse.org" class="external-link">ellmer</a>.</p>
 <p>A local file is uploaded to Mistral, then deleted from their servers once it has been processed, unless you ask to keep it.</p>
 </div>
+</div>
+<div class="section level2">
+<h2 id="gagnant-and-ellmer">gagnant and ellmer<a class="anchor" aria-label="anchor" href="#gagnant-and-ellmer"></a>
+</h2>
+<p><a href="https://ellmer.tidyverse.org" class="external-link">ellmer</a> is for chatting with models from many providers, Mistral included. gagnant is for what Mistral offers, documents first.</p>
+<ul>
+<li>
+<strong>Use gagnant</strong> to read documents, transcribe, speak, compute embeddings, moderate, send batches to Mistral, or work with its files, libraries and search indexes.</li>
+<li>
+<strong>Use ellmer</strong> to chat with several providers, or for a chat that runs tools by itself, chats in parallel, or has a window to type in.</li>
+</ul>
+<p>gagnant can chat too, which is enough when you only use Mistral, or want to see each tool call before it runs.</p>
+<p>They work together: gagnant reads the document, and ellmer chats about it, with any provider.</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">doc</span> <span class="op">&lt;-</span> <span class="fu">gagnant</span><span class="fu">::</span><span class="fu"><a href="reference/ocr.html">ocr</a></span><span class="op">(</span><span class="st">"report.pdf"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">chat</span> <span class="op">&lt;-</span> <span class="fu">ellmer</span><span class="fu">::</span><span class="fu">chat_anthropic</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">chat</span><span class="op">$</span><span class="fu">chat</span><span class="op">(</span><span class="st">"What are the main findings?"</span>, <span class="fu">gagnant</span><span class="fu">::</span><span class="fu"><a href="reference/ocr_results.html">ocr_markdown</a></span><span class="op">(</span><span class="va">doc</span>, page_markers <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="reference/tool_ocr.html">tool_ocr()</a></code> can also be a tool of an ellmer chat: see <code><a href="reference/tool_ocr.html">?tool_ocr</a></code>.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
