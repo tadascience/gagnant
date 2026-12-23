@@ -137,6 +137,6 @@ A quote that is not found is not always wrong. The sentence with the 78 pounds i
 
 - **A few documents, or many questions about the same ones:** OCR as context. It is the simplest, and the only one that gave an answer that could be read every time. The documents must fit in the context of the model.
 - **A folder with many documents, when each question needs a few of them:** `tool_ocr()`. The files stay on your computer until the model asks for them.
-- **More documents than the model can read at once:** a library can search them, but Mistral keeps them until you delete them, and conversations are about to be deprecated. For something that has to last, search with `embeddings()` instead.
+- **More documents than the model can read at once:** a library can search them, but Mistral keeps them until you delete them, and conversations are about to be deprecated. For something that has to last, use a [search index](../reference/search_index.html) instead: it does not need a conversation, but Mistral keeps the text too.
 
 The [script](https://github.com/tadascience/gagnant/blob/main/data-raw/article/ask-documents.R) and all the [answers](https://github.com/tadascience/gagnant/tree/main/data-raw/article) are in the repository.

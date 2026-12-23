@@ -75,6 +75,9 @@ servers, even when processing fails. When the deletion fails, a warning gives
 the identifier of the file, for \code{\link[=file_delete]{file_delete()}}. With \code{keep = TRUE} the
 file is not deleted, and its identifier is reported.
 
+Meanwhile, only you can see the file. If R stops before the file is deleted,
+Mistral deletes it after an hour.
+
 A file that you uploaded yourself with \code{\link[=file_upload]{file_upload()}} is never deleted.
 }
 

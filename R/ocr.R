@@ -9,6 +9,9 @@
 #' the identifier of the file, for [file_delete()]. With `keep = TRUE` the
 #' file is not deleted, and its identifier is reported.
 #'
+#' Meanwhile, only you can see the file. If R stops before the file is deleted,
+#' Mistral deletes it after an hour.
+#'
 #' A file that you uploaded yourself with [file_upload()] is never deleted.
 #'
 #' @section Documents:
@@ -106,7 +109,12 @@ ocr <- function(document,
     chunk <- ocr_url_chunk(document)
   } else {
     source <- basename(document)
-    file <- resp_file(perform(req_file_upload(document, purpose = "ocr")))
+    file <- resp_file(perform(if (keep) {
+      req_file_upload(document, purpose = "ocr")
+    } else {
+      # it also expires, in case R stops before it is deleted
+      req_file_upload(document, purpose = "ocr", visibility = "user", expiry = 1)
+    }))
     if (keep) {
       cli::cli_inform(c(i = "Keeping {.val {source}} on Mistral's servers, as file {.val {file$id}}."))
     } else {

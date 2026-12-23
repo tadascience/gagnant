@@ -26,7 +26,9 @@
 #'   All but `search` accept several values.
 #' @param max Maximum number of files to list.
 #' @param overwrite Replace `path` if it exists?
-#' @param expiry Number of hours before the URL stops working, from 1 to 168.
+#' @param expiry A number of hours. For `file_upload()`, when Mistral deletes the file,
+#'   from 1 to 336: by default, it is kept. For `file_url()`, when the URL stops
+#'   working, from 1 to 168.
 #'
 #' @return
 #' * `file_upload()` and `file_get()`: a `gagnant_file` object, a list with the
@@ -51,12 +53,15 @@ NULL
 
 #' @rdname files
 #' @export
-file_upload <- function(path, purpose = "ocr", visibility = c("workspace", "user")) {
+file_upload <- function(path, purpose = "ocr", visibility = c("workspace", "user"), expiry = NULL) {
   visibility <- arg_match(visibility)
-  resp_file(perform(req_file_upload(path, purpose, visibility)))
+  if (!is.null(expiry) && (!is_scalar_integerish(expiry, finite = TRUE) || expiry < 1 || expiry > 336)) {
+    cli::cli_abort("{.arg expiry} must be a whole number of hours, from 1 to 336.")
+  }
+  resp_file(perform(req_file_upload(path, purpose, visibility, expiry)))
 }
 
-req_file_upload <- function(path, purpose = "ocr", visibility = "workspace", error_call = caller_env()) {
+req_file_upload <- function(path, purpose = "ocr", visibility = "workspace", expiry = NULL, error_call = caller_env()) {
   check_file_exists(path, error_call = error_call)
   check_string(purpose, error_call = error_call)
 
@@ -65,6 +70,7 @@ req_file_upload <- function(path, purpose = "ocr", visibility = "workspace", err
     req,
     purpose = purpose,
     visibility = visibility,
+    expiry = if (!is.null(expiry)) format(expiry, scientific = FALSE),
     file = curl::form_file(path)
   )
 }

@@ -10,7 +10,12 @@
 \alias{file_delete}
 \title{Files stored by Mistral}
 \usage{
-file_upload(path, purpose = "ocr", visibility = c("workspace", "user"))
+file_upload(
+  path,
+  purpose = "ocr",
+  visibility = c("workspace", "user"),
+  expiry = NULL
+)
 
 file_list(
   purpose = NULL,
@@ -39,6 +44,10 @@ file_delete(file)
 \item{visibility}{Who can see the file: everyone in the \code{"workspace"}, or
 only the \code{"user"}.}
 
+\item{expiry}{A number of hours. For \code{file_upload()}, when Mistral deletes the file,
+from 1 to 336: by default, it is kept. For \code{file_url()}, when the URL stops
+working, from 1 to 168.}
+
 \item{search, source, sample_type, mimetypes}{Only list the files that match.
 All but \code{search} accept several values.}
 
@@ -48,8 +57,6 @@ All but \code{search} accept several values.}
 of \code{file_list()}. The identifier of a file also works.}
 
 \item{overwrite}{Replace \code{path} if it exists?}
-
-\item{expiry}{Number of hours before the URL stops working, from 1 to 168.}
 }
 \value{
 \itemize{
