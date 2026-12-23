@@ -2,26 +2,19 @@
 % Please edit documentation in R/models.R
 \name{models}
 \alias{models}
-\title{Retrieve all models available in the Mistral API}
+\title{List the available models}
 \usage{
-models(error_call = caller_env())
-}
-\arguments{
-\item{error_call}{The execution environment of a currently
-running function, e.g. \code{caller_env()}. The function will be
-mentioned in error messages as the source of the error. See the
-\code{call} argument of \code{\link[rlang:abort]{abort()}} for more information.}
+models()
 }
 \value{
-A character vector with the models available in the Mistral API
+A tibble with one row per model. The \code{model} column holds everything
+that the API returned about it, including fields without their own column.
 }
 \description{
-Retrieve all models available in the Mistral API
+List the available models
 }
 \examples{
-\dontrun{
-  models()
-}
-
-
+\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+models()
+\dontshow{\}) # examplesIf}
 }
