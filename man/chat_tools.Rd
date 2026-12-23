@@ -79,30 +79,20 @@ running any code. An argument without a default is required.\tabular{ll}{
 }
 
 
-When this is not right, give a list with the type instead of the description:
-\code{list(type = "dbl", description = "Price in euros")}. This is needed for a number
-without a default, and for other defaults, such as \code{Sys.Date()} or \code{c(1, 2)}. The
-list can have other fields of a JSON schema, such as \code{enum} or \code{minimum}. The types
-are:
-\itemize{
-\item \code{"character"}, \code{"string"}, \code{"str"} or \code{"chr"}
-\item \code{"integer"} or \code{"int"}
-\item \code{"numeric"}, \code{"number"}, \code{"double"} or \code{"dbl"}
-\item \code{"logical"}, \code{"boolean"}, \code{"bool"} or \code{"lgl"}
-}
+When this is not right, give a list with the fields of a
+\href{https://json-schema.org/understanding-json-schema/reference/type}{JSON schema}
+instead of the description. This is needed for a number without a default, for
+several values, and for other defaults, such as \code{Sys.Date()} or \code{c(1, 2)}:
 
-An argument is \strong{a single value, unless its type ends with \verb{[]}}: with \code{"int[]"},
-the function receives a vector of whole numbers. \code{enum} then has the possible
-elements. Print the tool to see the result.
-
-\code{"object"} is for a named list, and \code{"object[]"} for a tibble, with the elements
-or the columns in \code{properties}:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{list(type = "object[]", properties = list(
-  name = list(type = "chr"),
-  age = list(type = "int")
-))
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{parameters = list(
+  city = "Name of the city",
+  price = list(type = "number", description = "In euros"),
+  ids = list(type = "array", items = list(type = "integer"), description = "Rows")
+)
 }\if{html}{\out{</div>}}
+
+The function receives a vector for an array, a named list for an object, and a
+tibble for an array of objects. Print the tool to see the result.
 
 There are no dates in JSON: describe a text, such as "A date, as 2026-12-23", and
 convert it in the function.

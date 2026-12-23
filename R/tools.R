@@ -27,30 +27,21 @@
 #' | `x = TRUE` | true or false |
 #' | `x = c("a", "b")` | one of these, as with [match.arg()] |
 #'
-#' When this is not right, give a list with the type instead of the description:
-#' `list(type = "dbl", description = "Price in euros")`. This is needed for a number
-#' without a default, and for other defaults, such as `Sys.Date()` or `c(1, 2)`. The
-#' list can have other fields of a JSON schema, such as `enum` or `minimum`. The types
-#' are:
-#'
-#' * `"character"`, `"string"`, `"str"` or `"chr"`
-#' * `"integer"` or `"int"`
-#' * `"numeric"`, `"number"`, `"double"` or `"dbl"`
-#' * `"logical"`, `"boolean"`, `"bool"` or `"lgl"`
-#'
-#' An argument is **a single value, unless its type ends with `[]`**: with `"int[]"`,
-#' the function receives a vector of whole numbers. `enum` then has the possible
-#' elements. Print the tool to see the result.
-#'
-#' `"object"` is for a named list, and `"object[]"` for a tibble, with the elements
-#' or the columns in `properties`:
+#' When this is not right, give a list with the fields of a
+#' [JSON schema](https://json-schema.org/understanding-json-schema/reference/type)
+#' instead of the description. This is needed for a number without a default, for
+#' several values, and for other defaults, such as `Sys.Date()` or `c(1, 2)`:
 #'
 #' ```r
-#' list(type = "object[]", properties = list(
-#'   name = list(type = "chr"),
-#'   age = list(type = "int")
-#' ))
+#' parameters = list(
+#'   city = "Name of the city",
+#'   price = list(type = "number", description = "In euros"),
+#'   ids = list(type = "array", items = list(type = "integer"), description = "Rows")
+#' )
 #' ```
+#'
+#' The function receives a vector for an array, a named list for an object, and a
+#' tibble for an array of objects. Print the tool to see the result.
 #'
 #' There are no dates in JSON: describe a text, such as "A date, as 2026-12-23", and
 #' convert it in the function.
@@ -227,7 +218,12 @@ signature_schema <- function(fn, described = NULL, name, error_call = caller_env
         call = error_call
       )
     }
-    given <- expand_type(given, argument, error_call = error_call)
+    if (!all(unlist(given[["type"]]) %in% json_types)) {
+      cli::cli_abort(
+        "The type of {.field {argument}} in {.arg parameters} must be one of {.val {json_types}}, not {.val {unlist(given$type)}}.",
+        call = error_call
+      )
+    }
     if (any(c("type", "enum", "const", "anyOf", "oneOf", "allOf", "$ref") %in% names(given))) {
       return(given)
     }
@@ -236,7 +232,7 @@ signature_schema <- function(fn, described = NULL, name, error_call = caller_env
       cli::cli_abort(
         c(
           "The default value of {.field {argument}} does not tell its type.",
-          i = "Give it in {.arg parameters}, such as {.code {argument} = list(type = \"string\")}, or {.code \"string[]\"} for several values."
+          i = "Give it in {.arg parameters}, such as {.code {argument} = list(type = \"string\")}."
         ),
         call = error_call
       )
@@ -277,54 +273,7 @@ default_type <- function(x) {
   }
 }
 
-# The types of JSON schemas, and the names that R users give them.
-schema_types <- c(
-  string = "string", str = "string", chr = "string", character = "string",
-  integer = "integer", int = "integer",
-  number = "number", numeric = "number", double = "number", dbl = "number",
-  boolean = "boolean", bool = "boolean", logical = "boolean", lgl = "boolean",
-  array = "array", object = "object", null = "null"
-)
-
-# "int[]" is an array of integers. The fields that are not about the array, such as
-# `enum`, are about its elements.
-expand_type <- function(x, argument, error_call = caller_env()) {
-  if (is_bare_list(x[["properties"]]) && is_named(x[["properties"]])) {
-    x$properties <- lapply(set_names(names(x$properties)), function(name) {
-      property <- x$properties[[name]]
-      # a description, as for an argument
-      if (is_string(property)) property <- list(type = "string", description = as.character(property))
-      expand_type(property, paste0(argument, "$", name), error_call = error_call)
-    })
-  }
-  if (is_bare_list(x[["items"]])) {
-    x$items <- expand_type(x$items, paste0(argument, "$items"), error_call = error_call)
-  }
-  if (is.null(x[["type"]])) {
-    return(x)
-  }
-  given <- unlist(x[["type"]])
-  several <- is_string(given) && endsWith(given, "[]")
-  type <- if (several) sub("[]", "", given, fixed = TRUE) else given
-  if (!is.character(type) || !all(type %in% names(schema_types))) {
-    cli::cli_abort(
-      c(
-        "{.field {argument}} in {.arg parameters} has an unknown type: {.val {given}}.",
-        i = "See {.help gagnant::tool_function} for the types."
-      ),
-      call = error_call
-    )
-  }
-  x$type <- unname(schema_types[type])
-  if (!several) {
-    return(x)
-  }
-  if ("items" %in% names(x)) {
-    cli::cli_abort("{.field {argument}} in {.arg parameters} has both {.val {given}} and {.field items}.", call = error_call)
-  }
-  about_array <- names(x) %in% c("description", "title", "default", "examples", "minItems", "maxItems", "uniqueItems")
-  c(list(type = "array", items = x[!about_array]), x[about_array])
-}
+json_types <- c("string", "integer", "number", "boolean", "array", "object", "null")
 
 # A constant, which can be a negative number.
 default_constant <- function(x) {
@@ -618,7 +567,7 @@ property_type <- function(x, one = "one of") {
     if (length(x[["items"]][["enum"]])) {
       return(property_type(x[["items"]], "several of"))
     }
-    return(paste0(property_type(x[["items"]]), "[]"))
+    return(paste("array of", property_type(x[["items"]])))
   }
   if (length(x[["enum"]])) {
     return(paste(one, paste(vapply(x[["enum"]], as_json, ""), collapse = ", ")))
