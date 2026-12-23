@@ -90,7 +90,8 @@ takes a result of \code{\link[=chat_run_tools]{chat_run_tools()}}. The identifie
 too.}
 
 \item{from}{The entry to restart from: its identifier, or a value of the
-\code{entry} column of \code{conversation_history()}.}
+\code{entry} column of \code{conversation_history()}. The new conversation keeps this
+entry and those before it.}
 
 \item{max}{Maximum number of conversations to list.}
 }
@@ -126,6 +127,20 @@ retrieves one, without its replies.
 The functions that read a reply work here too: \code{\link[=chat_text]{chat_text()}}, \code{\link[=chat_data]{chat_data()}},
 \code{\link[=chat_usage]{chat_usage()}}, \code{\link[=chat_tool_calls]{chat_tool_calls()}} and \code{\link[=chat_run_tools]{chat_run_tools()}}.
 }
+\section{What the object keeps}{
+
+A conversation object has the identifier of the conversation, and the result
+of the last call. The prompts, the documents and the earlier replies are at
+Mistral: \code{conversation_history()} retrieves them.
+
+\strong{Assign the result} of \code{conversation_append()}, as in
+\code{conv <- conversation_append(conv, "...")}. Otherwise the conversation
+continues at Mistral, but \code{conv} still has the previous reply.
+
+The identifier is enough to continue in another session:
+\code{conversation_append("conv_123", "...")}.
+}
+
 \section{What Mistral keeps}{
 
 \strong{The whole history stays on Mistral's servers}: prompts, the text of
@@ -154,9 +169,9 @@ conv <- conversation_start("Suggest a name for a sailing club in Marseille.")
 conv <- conversation_append(conv, "Something shorter?")
 chat_text(conv)
 
-# what was said, and another answer to the first question
+# what was said, and another way to continue after the first reply
 history <- conversation_history(conv)
-other <- conversation_restart(conv, from = history$id[[1]], "In Occitan, please.")
+other <- conversation_restart(conv, from = history$id[[2]], "In Occitan, please.")
 
 conversation_delete(conv)
 conversation_delete(other)

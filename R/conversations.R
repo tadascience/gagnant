@@ -18,6 +18,18 @@
 #' The functions that read a reply work here too: [chat_text()], [chat_data()],
 #' [chat_usage()], [chat_tool_calls()] and [chat_run_tools()].
 #'
+#' @section What the object keeps:
+#' A conversation object has the identifier of the conversation, and the result
+#' of the last call. The prompts, the documents and the earlier replies are at
+#' Mistral: `conversation_history()` retrieves them.
+#'
+#' **Assign the result** of `conversation_append()`, as in
+#' `conv <- conversation_append(conv, "...")`. Otherwise the conversation
+#' continues at Mistral, but `conv` still has the previous reply.
+#'
+#' The identifier is enough to continue in another session:
+#' `conversation_append("conv_123", "...")`.
+#'
 #' @section What Mistral keeps:
 #' **The whole history stays on Mistral's servers**: prompts, the text of
 #' documents, results of tools and replies. Delete it with
@@ -45,7 +57,8 @@
 #'   takes a result of [chat_run_tools()]. The identifier of a conversation works
 #'   too.
 #' @param from The entry to restart from: its identifier, or a value of the
-#'   `entry` column of `conversation_history()`.
+#'   `entry` column of `conversation_history()`. The new conversation keeps this
+#'   entry and those before it.
 #' @param system Instructions for the model: a string.
 #' @param tools Tools that the model can use: a result of [chat_tool()], a tool
 #'   in the format of the API, or a list of them.
@@ -73,9 +86,9 @@
 #' conv <- conversation_append(conv, "Something shorter?")
 #' chat_text(conv)
 #'
-#' # what was said, and another answer to the first question
+#' # what was said, and another way to continue after the first reply
 #' history <- conversation_history(conv)
-#' other <- conversation_restart(conv, from = history$id[[1]], "In Occitan, please.")
+#' other <- conversation_restart(conv, from = history$id[[2]], "In Occitan, please.")
 #'
 #' conversation_delete(conv)
 #' conversation_delete(other)
