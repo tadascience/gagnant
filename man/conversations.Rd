@@ -65,7 +65,7 @@ prompt is optional in \code{conversation_restart()}, and after the results of to
 structured data: a string of JSON, or the same as an R list. See the section
 below.}
 
-\item{tools}{Tools that the model can use: a result of \code{\link[=chat_tool]{chat_tool()}}, a tool
+\item{tools}{Tools that the model can use: a result of \code{\link[=tool_function]{tool_function()}}, a tool
 in the format of the API, or a list of them.}
 
 \item{library}{A library that the model can search, from \code{\link[=library_create]{library_create()}}, or
@@ -90,7 +90,7 @@ text instead. The result is the same as without streaming.}
 
 \item{conversation}{A conversation, from one of these functions or from the
 \code{conversation} column of \code{conversation_list()}. \code{conversation_append()} also
-takes a result of \code{\link[=chat_run_tools]{chat_run_tools()}}. The identifier of a conversation works
+takes a result of \code{\link[=chat_tool_results]{chat_tool_results()}}. The identifier of a conversation works
 too.}
 
 \item{from}{The entry to restart from: its identifier, or a value of the
@@ -132,7 +132,7 @@ retrieves one, without its replies.
 }
 
 The functions that read a reply work here too: \code{\link[=chat_text]{chat_text()}}, \code{\link[=chat_data]{chat_data()}},
-\code{\link[=chat_usage]{chat_usage()}}, \code{\link[=chat_tool_calls]{chat_tool_calls()}} and \code{\link[=chat_run_tools]{chat_run_tools()}}.
+\code{\link[=chat_usage]{chat_usage()}}, \code{\link[=chat_tool_calls]{chat_tool_calls()}} and \code{\link[=chat_tool_results]{chat_tool_results()}}.
 }
 \section{What the object keeps}{
 
@@ -159,11 +159,11 @@ documents, results of tools and replies. Delete it with
 \section{Tools}{
 
 The tools and the instructions are set when the conversation starts. As with
-\code{\link[=chat_complete]{chat_complete()}}, functions from \code{\link[=chat_tool]{chat_tool()}} do not run by themselves:
+\code{\link[=chat_complete]{chat_complete()}}, functions from \code{\link[=tool_function]{tool_function()}} do not run by themselves:
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{conv <- conversation_start("Do I need an umbrella in Lyon?", tools = weather)
 chat_tool_calls(conv)
-conv |> chat_run_tools(weather) |> conversation_append()
+conv |> chat_tool_results(weather) |> conversation_append()
 }\if{html}{\out{</div>}}
 
 Tools that run at Mistral are given in the format of the API, such as

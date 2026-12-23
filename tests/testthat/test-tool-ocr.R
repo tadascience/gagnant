@@ -99,7 +99,7 @@ test_that("it works in chat_complete()", {
   tool <- tool_ocr(local_reports())
   asked <- chat_complete("Title of a.pdf?", tools = tool)
   expect_length(log$requests, 1)
-  final <- asked |> chat_run_tools(tool) |> chat_complete(tools = tool)
+  final <- asked |> chat_tool_results(tool) |> chat_complete(tools = tool)
   expect_equal(chat_text(final), "Title")
   expect_match(log$requests[[5]]$body$data$messages[[3]]$content, "First page")
 })

@@ -11,7 +11,7 @@ call_entry <- function(arguments = '{"city":"Lyon"}', id = "call-1") {
   list(type = "function.call", id = "fc-1", tool_call_id = id, name = "get_weather", arguments = arguments)
 }
 get_weather <- function(city) paste("Rain in", city)
-weather <- chat_tool(get_weather, "Weather", list(
+weather <- tool_function(get_weather, "Weather", list(
   type = "object", properties = list(city = list(type = "string")), required = "city"
 ))
 data_of <- function(log, i) log$requests[[i]]$body$data
@@ -62,7 +62,7 @@ test_that("a tool is asked for, run, and its result appended", {
   expect_output(print(conv), "asks for get_weather")
   expect_error(conversation_append(conv, "Well?"), "waits for the results of 1 tool call")
 
-  results <- chat_run_tools(conv, weather)
+  results <- chat_tool_results(conv, weather)
   expect_error(chat_complete(results), "conversation_append")
   final <- conversation_append(results)
   expect_equal(chat_text(final), "Yes")

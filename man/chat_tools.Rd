@@ -2,16 +2,16 @@
 % Please edit documentation in R/tools.R
 \name{chat_tools}
 \alias{chat_tools}
-\alias{chat_tool}
+\alias{tool_function}
 \alias{chat_tool_calls}
-\alias{chat_run_tools}
+\alias{chat_tool_results}
 \title{Let a model ask for R functions to be called}
 \usage{
-chat_tool(fn, description, parameters = NULL, name = NULL)
+tool_function(fn, description, parameters = NULL, name = NULL)
 
 chat_tool_calls(x)
 
-chat_run_tools(x, tools)
+chat_tool_results(x, tools)
 }
 \arguments{
 \item{fn}{A function. Its result is sent as it is when it is a string, as text
@@ -30,18 +30,18 @@ function.}
 \item{x}{A result of \code{\link[=chat_complete]{chat_complete()}}, or a conversation from
 \code{\link[=conversation_start]{conversation_start()}}.}
 
-\item{tools}{A tool from \code{chat_tool()}, or a list of them.}
+\item{tools}{A tool from \code{tool_function()}, or a list of them.}
 }
 \value{
 \itemize{
-\item \code{chat_tool()}: a \code{gagnant_tool} object, which can still be called like the
+\item \code{tool_function()}: a \code{gagnant_tool} object, which can still be called like the
 function.
 \item \code{chat_tool_calls()}: a tibble with one row per call, and the columns \code{id},
 \code{name} and \code{arguments}, a list-column. Arguments that are not valid JSON are
 left as a string.
-\item \code{chat_run_tools()}: a \code{gagnant_tool_results} object, for \code{\link[=chat_complete]{chat_complete()}}
-or \code{\link[=conversation_append]{conversation_append()}}. Its \code{results} are a tibble with the columns \code{id}, \code{name}, \code{content} and
-\code{is_error}. When a function fails, there is a warning, and the model receives
+\item \code{chat_tool_results()}: a \code{gagnant_tool_results} object, for \code{\link[=chat_complete]{chat_complete()}}
+or \code{\link[=conversation_append]{conversation_append()}}. Its \code{results} are a tibble with the columns \code{id},
+\code{name}, \code{content} and \code{is_error}. When a function fails, there is a warning, and the model receives
 the message of the error.
 }
 }
@@ -49,12 +49,12 @@ the message of the error.
 A model cannot run anything by itself. It can ask for a tool to be called, and
 use the result that you send back:
 \enumerate{
-\item \code{chat_tool()} describes an R function to the model. Give it in the \code{tools}
+\item \code{tool_function()} describes an R function to the model. Give it in the \code{tools}
 argument of \code{\link[=chat_complete]{chat_complete()}}.
 \item \code{chat_tool_calls()} shows which calls the model asks for in its reply. \strong{None
 has run at this point.}
-\item \code{chat_run_tools()} runs them. Give the result to \code{\link[=chat_complete]{chat_complete()}}, without
-a prompt, for the model to continue.
+\item \code{chat_tool_results()} \strong{runs the functions}, and returns their results. Give
+them to \code{\link[=chat_complete]{chat_complete()}}, without a prompt, for the model to continue.
 }
 
 The model may then ask for more calls: repeat the last step until
@@ -64,7 +64,7 @@ The model may then ask for more calls: repeat the last step until
 
 The model chooses the arguments, and what it has read can influence it, such as
 instructions hidden in a document. Look at \code{chat_tool_calls()} before running
-anything that writes, sends or deletes. \code{chat_run_tools()} only runs the tools
+anything that writes, sends or deletes. \code{chat_tool_results()} only runs the tools
 that you give it, with the arguments that their \code{parameters} describe. The
 functions should check the values.
 
@@ -87,7 +87,7 @@ for each call, with the \code{id} from \code{chat_tool_calls()}:
 \dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
 get_weather <- function(city) paste("Heavy rain in", city)
 
-weather <- chat_tool(
+weather <- tool_function(
   get_weather,
   description = "Current weather in a city",
   parameters = r"({
@@ -101,7 +101,7 @@ reply <- chat_complete("Do I need an umbrella in Lyon?", tools = weather)
 chat_tool_calls(reply)
 
 reply |>
-  chat_run_tools(weather) |>
+  chat_tool_results(weather) |>
   chat_complete(tools = weather)
 \dontshow{\}) # examplesIf}
 }

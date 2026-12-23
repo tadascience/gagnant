@@ -111,7 +111,7 @@ test_that("a conversation can search libraries", {
   ))
   log <- local_api(json(answer), json(answer))
   get_year <- function() 2025
-  conv <- conversation_start("Revenue?", library = new_library(library_body()), tools = chat_tool(get_year, "Year"))
+  conv <- conversation_start("Revenue?", library = new_library(library_body()), tools = tool_function(get_year, "Year"))
   expect_equal(chat_text(conv), "Up")
   expect_equal(nrow(chat_tool_calls(conv)), 0)
   tools <- log$requests[[1]]$body$data$tools
