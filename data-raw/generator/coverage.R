@@ -43,12 +43,17 @@ rows <- lapply(seq_along(parts), function(i) {
   )
 })
 covered <- vapply(rows, `[[`, NA, "covered")
+elsewhere <- sum(part_of %in% which(!covered))
 new <- c(
   "---", "title: \"What is covered\"", "---", "",
   "<!-- Written by data-raw/generator/coverage.R: do not edit by hand. -->", "",
   sprintf(
     "The Mistral API has %d operations, and gagnant has functions for %d of them. An operation is a method and a path, such as `POST /v1/ocr`.",
     nrow(ops), sum(ops$key %in% used)
+  ), "",
+  sprintf(
+    "Of the %d others, %d are in parts of the API that have no functions, and %d are left out of the parts that have some.",
+    sum(!ops$key %in% used), elsewhere, sum(!ops$key %in% used) - elsewhere
   ), "",
   "## Covered", "",
   "| Part of the API | Functions | Operations | Left out |", "|---|---|---|---|",
@@ -57,6 +62,9 @@ new <- c(
   "## Not covered", "",
   "| Part of the API | Operations | Note |", "|---|---|---|",
   vapply(rows[!covered], `[[`, "", "missing"), "",
+  "## Addresses in the European Union and the United States", "",
+  "gagnant sends its requests to `api.mistral.ai`. Mistral also has [addresses that process requests in the European Union or in the United States](https://docs.mistral.ai/inference/regional-inference), which gagnant cannot use yet. See [where your data goes](your-data.html).", "",
+  "## Something is missing", "",
   "If you need one of these, [open an issue](https://github.com/tadascience/gagnant/issues)."
 )
 if (check) {

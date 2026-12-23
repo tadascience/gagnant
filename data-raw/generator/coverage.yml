@@ -109,17 +109,19 @@
   note: Mistral has deprecated classifiers.
 - part: Observability
   path: ^/v1/observability
-  note: Only for Enterprise organizations.
+  note: Traces, datasets and evaluations. Only for Enterprise organizations.
 - part: Connectors, triggers and webhooks
   path: ^/v1/(connectors|triggers|webhooks)
+  note: Links with other services.
 - part: Responses
   path: ^/v1/responses
   note: Another way to get an answer from a model.
 - part: Realtime voice
   path: ^/v1/(audio/(agents|sessions)|client/sessions)
+  note: Live conversations by voice.
 - part: Administration
   path: ^/v1/(admin|billing|service-accounts|users|whoami)
-  note: Users, workspaces, API keys, spending and billing.
+  note: Users, workspaces, API keys, spending and billing. Rarely done from R.
 - part: Others
   path: ^/v1/(rag|watermarking)
   note: Ingestion pipelines and watermarks.
