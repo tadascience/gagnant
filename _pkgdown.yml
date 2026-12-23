@@ -8,6 +8,7 @@ articles:
   navbar: ~
   contents:
   - articles/ask-documents
+  - articles/tools
   - articles/your-data
   - articles/coverage
 
