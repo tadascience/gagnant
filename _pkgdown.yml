@@ -2,3 +2,12 @@ url: http://mistral.tada.science
 template:
   bootstrap: 5
 
+reference:
+- title: Documents
+  contents:
+  - ocr
+  - ocr_results
+- title: Files
+  contents: files
+- title: Models
+  contents: models
