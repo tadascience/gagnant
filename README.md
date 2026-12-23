@@ -265,12 +265,3 @@ string, for other packages such as
 
 A local file is uploaded to Mistral, then deleted from their servers
 once it has been processed, unless you ask to keep it.
-
-## Previously mistral.ai
-
-This package was called `mistral.ai` until December 2026. Its last
-version is still available:
-
-``` r
-pak::pak("tadascience/gagnant@mistral.ai-final")
-```
