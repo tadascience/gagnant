@@ -12,14 +12,11 @@ gagnant is an **unofficial** R client for the [Mistral AI
 API](https://docs.mistral.ai/api). It is not affiliated with, nor
 endorsed by, Mistral AI.
 
-The goal is a complete way to use Mistral from R: documents, chat,
-conversations, agents, batch and audio, designed to work together. It
-stands on its own, and its results are plain R objects that work with
-other packages.
-
-**The package is in development.** Files, OCR and chat come first, and
-the [milestones](https://github.com/tadascience/gagnant/milestones) show
-what is planned next.
+Use Mistral from R: read documents, chat, search, transcribe, and send
+many requests in batches. The package stands on its own, and its results
+are plain R objects that work with other packages. An
+[article](https://tada.science/gagnant/articles/coverage.html) lists the
+parts of the API that have functions, and those that do not.
 
 ## Installation
 
@@ -268,11 +265,6 @@ string, for other packages such as
 
 A local file is uploaded to Mistral, then deleted from their servers
 once it has been processed, unless you ask to keep it.
-
-### What is covered
-
-An [article](https://tada.science/gagnant/articles/coverage.html) lists
-the parts of the API that have functions, and those that do not.
 
 ## Previously mistral.ai
 
