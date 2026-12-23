@@ -1,6 +1,10 @@
 # Conversations stored by Mistral
 
-**Experimental**: Mistral presents this part of its API as beta.
+**These functions may stop working.** Mistral says that this part of its
+API, which it calls the Agents API, "is about to be deprecated", without
+a date. Its replacement is only for Python. For code that has to last,
+use
+[`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md).
 
 With
 [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md),

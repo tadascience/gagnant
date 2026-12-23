@@ -1,6 +1,14 @@
 # Libraries of documents, searched by Mistral
 
 **Experimental**: Mistral presents this part of its API as beta.
+Libraries are searched during a
+[conversation](http://mistral.tada.science/reference/conversations.md),
+a part of the API that Mistral is about to deprecate. For code that has
+to last, use
+[`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md) or
+give the result of
+[`ocr()`](http://mistral.tada.science/reference/ocr.md) to
+[`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md).
 
 A library is a set of documents that Mistral stores and searches. Give
 it to
@@ -149,6 +157,7 @@ library_wait(lib)
 
 conv <- conversation_start("Compare revenue across years", library = lib)
 chat_text(conv)
+chat_sources(conv)
 
 docs <- library_documents(lib)
 library_text(docs$document[[1]])

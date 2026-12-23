@@ -175,8 +175,10 @@ reply |> chat_run_tools(reports) |> chat_complete(tools = reports)
 
 With
 [`conversation_start()`](http://mistral.tada.science/reference/conversations.md),
-the history stays at Mistral, and each call only sends what is new. This
-part of the API is in beta.
+the history stays at Mistral, and each call only sends what is new.
+Mistral says that this part of its API is about to be deprecated: for
+code that has to last, use
+[`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md).
 
 ``` r
 
@@ -190,7 +192,9 @@ conversation_delete(conv)
 ### Let Mistral search the documents
 
 A library is a set of documents that Mistral stores and searches during
-a conversation. This part of the API is also in beta.
+a conversation. As this depends on conversations, it may stop working
+too: [`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md)
+does not have this problem.
 
 ``` r
 
@@ -200,6 +204,7 @@ library_wait(lib)
 
 conv <- conversation_start("Compare revenue across years", library = lib)
 chat_text(conv)
+chat_sources(conv)
 
 library_delete(lib)
 ```

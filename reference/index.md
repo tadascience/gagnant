@@ -6,6 +6,7 @@
   : Ask a model
 - [`chat_text()`](http://mistral.tada.science/reference/chat_results.md)
   [`chat_data()`](http://mistral.tada.science/reference/chat_results.md)
+  [`chat_sources()`](http://mistral.tada.science/reference/chat_results.md)
   [`chat_usage()`](http://mistral.tada.science/reference/chat_results.md)
   : Work with the reply of a model
 - [`chat_tool()`](http://mistral.tada.science/reference/chat_tools.md)
@@ -17,7 +18,7 @@
 
 ## Conversations
 
-Mistral keeps the history. Experimental.
+Mistral keeps the history. About to be deprecated by Mistral.
 
 - [`conversation_start()`](http://mistral.tada.science/reference/conversations.md)
   [`conversation_append()`](http://mistral.tada.science/reference/conversations.md)

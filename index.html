@@ -177,7 +177,7 @@
 <div class="section level3">
 <h3 id="let-mistral-keep-the-conversation">Let Mistral keep the conversation<a class="anchor" aria-label="anchor" href="#let-mistral-keep-the-conversation"></a>
 </h3>
-<p>With <code><a href="reference/conversations.html">conversation_start()</a></code>, the history stays at Mistral, and each call only sends what is new. This part of the API is in beta.</p>
+<p>With <code><a href="reference/conversations.html">conversation_start()</a></code>, the history stays at Mistral, and each call only sends what is new. Mistral says that this part of its API is about to be deprecated: for code that has to last, use <code><a href="reference/chat_complete.html">chat_complete()</a></code>.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">conv</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/conversations.html">conversation_start</a></span><span class="op">(</span><span class="st">"Suggest a name for a sailing club in Marseille."</span><span class="op">)</span></span>
 <span><span class="va">conv</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/conversations.html">conversation_append</a></span><span class="op">(</span><span class="va">conv</span>, <span class="st">"Something shorter?"</span><span class="op">)</span></span>
@@ -188,7 +188,7 @@
 <div class="section level3">
 <h3 id="let-mistral-search-the-documents">Let Mistral search the documents<a class="anchor" aria-label="anchor" href="#let-mistral-search-the-documents"></a>
 </h3>
-<p>A library is a set of documents that Mistral stores and searches during a conversation. This part of the API is also in beta.</p>
+<p>A library is a set of documents that Mistral stores and searches during a conversation. As this depends on conversations, it may stop working too: <code><a href="reference/tool_ocr.html">tool_ocr()</a></code> does not have this problem.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lib</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/libraries.html">library_create</a></span><span class="op">(</span><span class="st">"Annual reports"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/libraries.html">library_upload</a></span><span class="op">(</span><span class="va">lib</span>, <span class="st">"reports"</span><span class="op">)</span></span>
@@ -196,6 +196,7 @@
 <span></span>
 <span><span class="va">conv</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/conversations.html">conversation_start</a></span><span class="op">(</span><span class="st">"Compare revenue across years"</span>, library <span class="op">=</span> <span class="va">lib</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/chat_results.html">chat_text</a></span><span class="op">(</span><span class="va">conv</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/chat_results.html">chat_sources</a></span><span class="op">(</span><span class="va">conv</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/libraries.html">library_delete</a></span><span class="op">(</span><span class="va">lib</span><span class="op">)</span></span></code></pre></div>
 </div>

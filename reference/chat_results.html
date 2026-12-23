@@ -4,6 +4,8 @@
 chat_text() gives the text of the reply, without the reasoning that some
 models return.
 chat_data() gives the data of a reply to a prompt with a schema.
+chat_sources() gives the documents and web pages that the reply refers to,
+when a tool that runs at Mistral found them, such as the search of a library.
 chat_usage() gives the number of tokens used.
 
 "><meta property="og:description" content="
@@ -11,6 +13,8 @@ chat_usage() gives the number of tokens used.
 chat_text() gives the text of the reply, without the reasoning that some
 models return.
 chat_data() gives the data of a reply to a prompt with a schema.
+chat_sources() gives the documents and web pages that the reply refers to,
+when a tool that runs at Mistral found them, such as the search of a library.
 chat_usage() gives the number of tokens used.
 
 "><meta property="og:image" content="http://mistral.tada.science/logo.svg"></head><body>
@@ -50,6 +54,8 @@ chat_usage() gives the number of tokens used.
 <ul><li><p><code>chat_text()</code> gives the text of the reply, without the reasoning that some
 models return.</p></li>
 <li><p><code>chat_data()</code> gives the data of a reply to a prompt with a <code>schema</code>.</p></li>
+<li><p><code>chat_sources()</code> gives the documents and web pages that the reply refers to,
+when a tool that runs at Mistral found them, such as the search of a library.</p></li>
 <li><p><code>chat_usage()</code> gives the number of tokens used.</p></li>
 </ul></div>
 
@@ -58,6 +64,8 @@ models return.</p></li>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">chat_text</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">chat_data</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">chat_sources</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">chat_usage</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -80,8 +88,14 @@ for with <code>n</code>. It is empty when the model only calls tools.</p></li>
 are vectors when their values have the same type. An empty array has the
 columns, or the type, that the <code>schema</code> describes: a table without rows is
 still a tibble.</p></li>
+<li><p><code>chat_sources()</code>: a tibble with one row per source, and the columns <code>title</code>,
+<code>url</code>, <code>description</code> and <code>tool</code>. It has no rows when the reply does not refer
+to any source, which does not mean that the model did not use one. For a
+library, <code>url</code> is not a web address but the <code>id</code> of the document in
+<code><a href="libraries.html">library_documents()</a></code>.</p></li>
 <li><p><code>chat_usage()</code>: a tibble with one row, and the columns <code>model</code>,
-<code>prompt_tokens</code>, <code>completion_tokens</code> and <code>total_tokens</code>.</p></li>
+<code>prompt_tokens</code>, <code>completion_tokens</code>, <code>connector_tokens</code> and <code>total_tokens</code>.
+<code>connector_tokens</code> are those of the tools that run at Mistral.</p></li>
 </ul></div>
 
     <div class="section level2">
