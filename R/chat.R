@@ -47,8 +47,9 @@
 #'
 #' @param system Instructions for the model: a string. They replace those of a
 #'   previous reply.
-#' @param schema A [JSON schema](https://json-schema.org), as a list, for a
-#'   reply with structured data. See the section below.
+#' @param schema A [JSON schema](https://json-schema.org), for a reply with
+#'   structured data: a string of JSON, or the same as an R list. See the section
+#'   below.
 #' @param model The model to use. See [models()].
 #' @param temperature Higher values make the reply more random. The API
 #'   recommends values between 0 and 0.7.
@@ -79,29 +80,27 @@
 #'   chat_complete("Which of them are new?")
 #'
 #' # extract a table
-#' reply <- chat_complete(
-#'   "Which people are mentioned?", doc,
-#'   schema = list(
-#'     type = "object",
-#'     properties = list(
-#'       people = list(
-#'         type = "array",
-#'         items = list(
-#'           type = "object",
-#'           properties = list(
-#'             name = list(type = "string"),
-#'             page = list(type = "integer"),
-#'             quote = list(type = "string", description = "The exact sentence")
-#'           ),
-#'           required = c("name", "page", "quote"),
-#'           additionalProperties = FALSE
-#'         )
-#'       )
-#'     ),
-#'     required = "people",
-#'     additionalProperties = FALSE
-#'   )
-#' )
+#' schema <- r"({
+#'   "type": "object",
+#'   "properties": {
+#'     "people": {
+#'       "type": "array",
+#'       "items": {
+#'         "type": "object",
+#'         "properties": {
+#'           "name": {"type": "string"},
+#'           "page": {"type": "integer"},
+#'           "quote": {"type": "string", "description": "The exact sentence"}
+#'         },
+#'         "required": ["name", "page", "quote"],
+#'         "additionalProperties": false
+#'       }
+#'     }
+#'   },
+#'   "required": ["people"],
+#'   "additionalProperties": false
+#' })"
+#' reply <- doc |> chat_complete("Which people are mentioned?", schema = schema)
 #' chat_data(reply)$people
 chat_complete <- function(...,
                           system = NULL,
@@ -159,8 +158,14 @@ schema_format <- function(schema, options = list(), error_call = caller_env()) {
   if (is.null(schema)) {
     return(NULL)
   }
+  if (is_string(schema)) {
+    schema <- parse_schema(schema, error_call = error_call)
+  }
   if (!is_bare_list(schema) || !is_named(schema)) {
-    cli::cli_abort("{.arg schema} must be a JSON schema, as a named list.", call = error_call)
+    cli::cli_abort(
+      "{.arg schema} must be a JSON schema, as a string or a named list.",
+      call = error_call
+    )
   }
   if (!identical(schema[["type"]], "object")) {
     cli::cli_abort(
@@ -180,6 +185,20 @@ schema_format <- function(schema, options = list(), error_call = caller_env()) {
   list(
     type = "json_schema",
     json_schema = list(name = "reply", schema = as_schema(schema), strict = TRUE)
+  )
+}
+
+# parse_json() and not fromJSON(), which opens strings that are URLs or paths.
+parse_schema <- function(x, error_call = caller_env()) {
+  tryCatch(
+    jsonlite::parse_json(x),
+    error = function(cnd) {
+      reason <- conditionMessage(cnd)
+      cli::cli_abort(
+        c("{.arg schema} is not valid JSON.", x = "{reason}"),
+        call = error_call
+      )
+    }
   )
 }
 
@@ -376,7 +395,8 @@ chat_data <- function(x) {
     cli::cli_abort("{.fn chat_data} needs a result with one reply, not {length(text)}.")
   }
 
-  data <- tryCatch(jsonlite::fromJSON(text), error = function(cnd) NULL)
+  # not fromJSON(), which would open a reply that is a URL or a path
+  data <- tryCatch(jsonlite::parse_json(text, simplifyVector = TRUE), error = function(cnd) NULL)
   if (!is.list(data)) {
     reason <- x$choices[[1]]$finish_reason
     cli::cli_abort(

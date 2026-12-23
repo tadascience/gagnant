@@ -34,6 +34,25 @@ test_that("a schema is sent in the format of the API", {
   expect_match(sent, '"required":{"type":"boolean"}', fixed = TRUE)
 })
 
+test_that("a schema can be JSON, for the same request as a list", {
+  schema <- r"({
+    "type": "object",
+    "properties": {
+      "people": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {"name": {"type": "string"}, "required": {"type": "boolean"}},
+          "required": ["name"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["people"]
+  })"
+  expect_equal(schema_format(schema), schema_format(people_schema()))
+})
+
 test_that("arrays and empty objects of a schema are kept", {
   to_json <- function(x) as.character(jsonlite::toJSON(as_schema(x), auto_unbox = TRUE))
   expect_equal(to_json(list(type = "string", enum = "a")), '{"type":"string","enum":["a"]}')
@@ -53,6 +72,12 @@ test_that("chat_data() gives tibbles, vectors and lists", {
   expect_equal(chat_data(reply_with(list(list(type = "text", text = '{"a":1}'))))$a, 1L)
 })
 
+test_that("chat_data() never opens a reply that is a path or a URL", {
+  path <- withr::local_tempfile(lines = '{"secret": 1}', fileext = ".json")
+  expect_error(chat_data(reply_with(path)), class = "gagnant_error_no_data")
+  expect_error(chat_data(reply_with(paste0("file://", path))), class = "gagnant_error_no_data")
+})
+
 test_that("a reply without data is a clear error", {
   expect_error(chat_data(reply_with("Paris")), "schema", class = "gagnant_error_no_data")
   expect_error(chat_data(reply_with("12")), class = "gagnant_error_no_data")
@@ -62,7 +87,10 @@ test_that("a reply without data is a clear error", {
 
 test_that("mistakes in the schema are found before anything is sent", {
   local_api()
-  expect_error(chat_complete("a", schema = "{}"), "named list")
+  expect_error(chat_complete("a", schema = "{}"), "top level")
+  expect_error(chat_complete("a", schema = r"({"type": )"), "not valid JSON")
+  expect_error(chat_complete("a", schema = "schema.json"), "not valid JSON")
+  expect_error(chat_complete("a", schema = "[1]"), "named list")
   expect_error(chat_complete("a", schema = list(1)), "named list")
   expect_error(chat_complete("a", schema = list(type = "array")), "top level")
   expect_error(

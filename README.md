@@ -92,30 +92,30 @@ also named datasets that are not in the four pages it was given.
 
 ### Extract data that can be checked
 
-With a JSON schema, the reply is data. Ask for the exact sentence with
-each value:
+With a [JSON schema](https://json-schema.org), the reply is data. Ask
+for the exact sentence with each value:
 
 ``` r
-schema <- list(
-  type = "object",
-  properties = list(
-    datasets = list(
-      type = "array",
-      items = list(
-        type = "object",
-        properties = list(
-          name = list(type = "string"),
-          page = list(type = "integer"),
-          quote = list(type = "string", description = "The exact sentence")
-        ),
-        required = c("name", "page", "quote"),
-        additionalProperties = FALSE
-      )
-    )
-  ),
-  required = "datasets",
-  additionalProperties = FALSE
-)
+schema <- r"({
+  "type": "object",
+  "properties": {
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "page": {"type": "integer"},
+          "quote": {"type": "string", "description": "The exact sentence"}
+        },
+        "required": ["name", "page", "quote"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["datasets"],
+  "additionalProperties": false
+})"
 
 reply <- doc |> chat_complete("Which datasets were used?", schema = schema)
 datasets <- chat_data(reply)$datasets

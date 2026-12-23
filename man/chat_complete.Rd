@@ -21,8 +21,9 @@ See the section below.}
 \item{system}{Instructions for the model: a string. They replace those of a
 previous reply.}
 
-\item{schema}{A \href{https://json-schema.org}{JSON schema}, as a list, for a
-reply with structured data. See the section below.}
+\item{schema}{A \href{https://json-schema.org}{JSON schema}, for a reply with
+structured data: a string of JSON, or the same as an R list. See the section
+below.}
 
 \item{model}{The model to use. See \code{\link[=models]{models()}}.}
 
@@ -107,29 +108,27 @@ ocr("report.pdf") |>
   chat_complete("Which of them are new?")
 
 # extract a table
-reply <- chat_complete(
-  "Which people are mentioned?", doc,
-  schema = list(
-    type = "object",
-    properties = list(
-      people = list(
-        type = "array",
-        items = list(
-          type = "object",
-          properties = list(
-            name = list(type = "string"),
-            page = list(type = "integer"),
-            quote = list(type = "string", description = "The exact sentence")
-          ),
-          required = c("name", "page", "quote"),
-          additionalProperties = FALSE
-        )
-      )
-    ),
-    required = "people",
-    additionalProperties = FALSE
-  )
-)
+schema <- r"({
+  "type": "object",
+  "properties": {
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "page": {"type": "integer"},
+          "quote": {"type": "string", "description": "The exact sentence"}
+        },
+        "required": ["name", "page", "quote"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["people"],
+  "additionalProperties": false
+})"
+reply <- doc |> chat_complete("Which people are mentioned?", schema = schema)
 chat_data(reply)$people
 \dontshow{\}) # examplesIf}
 }
