@@ -171,9 +171,10 @@ forecast <- tool_function(
 )
 ```
 
-When the function does not tell the type, give it:
-`list(type = "int[]", description = "Row numbers")` is for several whole
-numbers. A JSON schema works too, as a string or a list. See
+When the function does not tell the type of an argument, use the fields
+of a JSON schema for it, such as
+`list(type = "number", description = "In euros")`. A complete JSON
+schema works too. See
 [`?chat_tools`](https://tada.science/gagnant/reference/chat_tools.md).
 
 [`tool_ocr()`](https://tada.science/gagnant/reference/tool_ocr.md) is

@@ -137,23 +137,17 @@ the message of the error.</p></li>
 
 
 <p><code>tool_function()</code> finds the type of each argument in its default value, without
-running any code. An argument without a default is required.</p><table class="table table"><tr><td>In the function</td><td>For the model</td></tr><tr><td><code>x</code></td><td>text, required</td></tr><tr><td><code>x = "a"</code>, <code>x = NULL</code></td><td>text</td></tr><tr><td><code>x = 1L</code></td><td>whole number</td></tr><tr><td><code>x = 0.5</code></td><td>number</td></tr><tr><td><code>x = TRUE</code></td><td>true or false</td></tr><tr><td><code>x = c("a", "b")</code></td><td>one of these, as with <code><a href="https://rdrr.io/r/base/match.arg.html" class="external-link">match.arg()</a></code></td></tr></table><p>When this is not right, give a list with the type instead of the description:
-<code>list(type = "dbl", description = "Price in euros")</code>. This is needed for a number
-without a default, and for other defaults, such as <code><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.Date()</a></code> or <code>c(1, 2)</code>. The
-list can have other fields of a JSON schema, such as <code>enum</code> or <code>minimum</code>. The types
-are:</p><ul><li><p><code>"character"</code>, <code>"string"</code>, <code>"str"</code> or <code>"chr"</code></p></li>
-<li><p><code>"integer"</code> or <code>"int"</code></p></li>
-<li><p><code>"numeric"</code>, <code>"number"</code>, <code>"double"</code> or <code>"dbl"</code></p></li>
-<li><p><code>"logical"</code>, <code>"boolean"</code>, <code>"bool"</code> or <code>"lgl"</code></p></li>
-</ul><p>An argument is <strong>a single value, unless its type ends with <code>[]</code></strong>: with <code>"int[]"</code>,
-the function receives a vector of whole numbers. <code>enum</code> then has the possible
-elements. Print the tool to see the result.</p>
-<p><code>"object"</code> is for a named list, and <code>"object[]"</code> for a tibble, with the elements
-or the columns in <code>properties</code>:</p>
-<p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"object[]"</span>, properties <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>  name <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"chr"</span><span class="op">)</span>,</span>
-<span>  age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"int"</span><span class="op">)</span></span>
-<span><span class="op">)</span><span class="op">)</span></span></code></pre><p></p></div>
+running any code. An argument without a default is required.</p><table class="table table"><tr><td>In the function</td><td>For the model</td></tr><tr><td><code>x</code></td><td>text, required</td></tr><tr><td><code>x = "a"</code>, <code>x = NULL</code></td><td>text</td></tr><tr><td><code>x = 1L</code></td><td>whole number</td></tr><tr><td><code>x = 0.5</code></td><td>number</td></tr><tr><td><code>x = TRUE</code></td><td>true or false</td></tr><tr><td><code>x = c("a", "b")</code></td><td>one of these, as with <code><a href="https://rdrr.io/r/base/match.arg.html" class="external-link">match.arg()</a></code></td></tr></table><p>When this is not right, give a list with the fields of a
+<a href="https://json-schema.org/understanding-json-schema/reference/type" class="external-link">JSON schema</a>
+instead of the description. This is needed for a number without a default, for
+several values, and for other defaults, such as <code><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.Date()</a></code> or <code>c(1, 2)</code>:</p>
+<p></p><div class="sourceCode r"><pre><code><span><span class="va">parameters</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  city <span class="op">=</span> <span class="st">"Name of the city"</span>,</span>
+<span>  price <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"number"</span>, description <span class="op">=</span> <span class="st">"In euros"</span><span class="op">)</span>,</span>
+<span>  ids <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"array"</span>, items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"integer"</span><span class="op">)</span>, description <span class="op">=</span> <span class="st">"Rows"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre><p></p></div>
+<p>The function receives a vector for an array, a named list for an object, and a
+tibble for an array of objects. Print the tool to see the result.</p>
 <p>There are no dates in JSON: describe a text, such as "A date, as 2026-12-23", and
 convert it in the function.</p>
 <p>The model cannot use the arguments that a list of descriptions leaves out.</p>

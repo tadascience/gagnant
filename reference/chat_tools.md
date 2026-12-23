@@ -102,32 +102,20 @@ without running any code. An argument without a default is required.
 | `x = TRUE` | true or false |
 | `x = c("a", "b")` | one of these, as with [`match.arg()`](https://rdrr.io/r/base/match.arg.html) |
 
-When this is not right, give a list with the type instead of the
-description: `list(type = "dbl", description = "Price in euros")`. This
-is needed for a number without a default, and for other defaults, such
-as [`Sys.Date()`](https://rdrr.io/r/base/Sys.time.html) or `c(1, 2)`.
-The list can have other fields of a JSON schema, such as `enum` or
-`minimum`. The types are:
+When this is not right, give a list with the fields of a [JSON
+schema](https://json-schema.org/understanding-json-schema/reference/type)
+instead of the description. This is needed for a number without a
+default, for several values, and for other defaults, such as
+[`Sys.Date()`](https://rdrr.io/r/base/Sys.time.html) or `c(1, 2)`:
 
-- `"character"`, `"string"`, `"str"` or `"chr"`
+    parameters = list(
+      city = "Name of the city",
+      price = list(type = "number", description = "In euros"),
+      ids = list(type = "array", items = list(type = "integer"), description = "Rows")
+    )
 
-- `"integer"` or `"int"`
-
-- `"numeric"`, `"number"`, `"double"` or `"dbl"`
-
-- `"logical"`, `"boolean"`, `"bool"` or `"lgl"`
-
-An argument is **a single value, unless its type ends with `[]`**: with
-`"int[]"`, the function receives a vector of whole numbers. `enum` then
-has the possible elements. Print the tool to see the result.
-
-`"object"` is for a named list, and `"object[]"` for a tibble, with the
-elements or the columns in `properties`:
-
-    list(type = "object[]", properties = list(
-      name = list(type = "chr"),
-      age = list(type = "int")
-    ))
+The function receives a vector for an array, a named list for an object,
+and a tibble for an array of objects. Print the tool to see the result.
 
 There are no dates in JSON: describe a text, such as "A date, as
 2026-12-23", and convert it in the function.
