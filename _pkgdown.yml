@@ -8,6 +8,7 @@ reference:
   - chat_complete
   - chat_results
   - chat_tools
+  - tool_ocr
 - title: Documents
   contents:
   - ocr
