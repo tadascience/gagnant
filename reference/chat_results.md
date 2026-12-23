@@ -22,7 +22,9 @@ chat_usage(x)
 - x:
 
   A result of
-  [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md).
+  [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md),
+  or a conversation from
+  [`conversation_start()`](http://mistral.tada.science/reference/conversations.md).
 
 ## Value
 

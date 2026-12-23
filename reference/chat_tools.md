@@ -55,7 +55,9 @@ chat_run_tools(x, tools)
 - x:
 
   A result of
-  [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md).
+  [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md),
+  or a conversation from
+  [`conversation_start()`](http://mistral.tada.science/reference/conversations.md).
 
 - tools:
 
@@ -71,7 +73,9 @@ chat_run_tools(x, tools)
   valid JSON are left as a string.
 
 - `chat_run_tools()`: a `gagnant_tool_results` object, for
-  [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md).
+  [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md)
+  or
+  [`conversation_append()`](http://mistral.tada.science/reference/conversations.md).
   Its `results` are a tibble with the columns `id`, `name`, `content`
   and `is_error`. When a function fails, there is a warning, and the
   model receives the message of the error.

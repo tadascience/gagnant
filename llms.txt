@@ -171,6 +171,22 @@ chat_tool_calls(reply)
 reply |> chat_run_tools(reports) |> chat_complete(tools = reports)
 ```
 
+### Let Mistral keep the conversation
+
+With
+[`conversation_start()`](http://mistral.tada.science/reference/conversations.md),
+the history stays at Mistral, and each call only sends what is new. This
+part of the API is in beta.
+
+``` r
+
+conv <- conversation_start("Suggest a name for a sailing club in Marseille.")
+conv <- conversation_append(conv, "Something shorter?")
+
+conversation_history(conv)
+conversation_delete(conv)
+```
+
 ### Good to know
 
 `ocr_markdown(doc, page_markers = TRUE)` gives the same text as a
@@ -206,6 +222,19 @@ pak::pak("tadascience/gagnant@mistral.ai-final")
   : Let a model ask for R functions to be called
 - [`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md) :
   Let a model read the documents of a folder
+
+## Conversations
+
+Mistral keeps the history. Experimental.
+
+- [`conversation_start()`](http://mistral.tada.science/reference/conversations.md)
+  [`conversation_append()`](http://mistral.tada.science/reference/conversations.md)
+  [`conversation_restart()`](http://mistral.tada.science/reference/conversations.md)
+  [`conversation_history()`](http://mistral.tada.science/reference/conversations.md)
+  [`conversation_list()`](http://mistral.tada.science/reference/conversations.md)
+  [`conversation_get()`](http://mistral.tada.science/reference/conversations.md)
+  [`conversation_delete()`](http://mistral.tada.science/reference/conversations.md)
+  : Conversations stored by Mistral
 
 ## Documents
 

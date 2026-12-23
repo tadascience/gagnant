@@ -15,6 +15,19 @@
 - [`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md) :
   Let a model read the documents of a folder
 
+## Conversations
+
+Mistral keeps the history. Experimental.
+
+- [`conversation_start()`](http://mistral.tada.science/reference/conversations.md)
+  [`conversation_append()`](http://mistral.tada.science/reference/conversations.md)
+  [`conversation_restart()`](http://mistral.tada.science/reference/conversations.md)
+  [`conversation_history()`](http://mistral.tada.science/reference/conversations.md)
+  [`conversation_list()`](http://mistral.tada.science/reference/conversations.md)
+  [`conversation_get()`](http://mistral.tada.science/reference/conversations.md)
+  [`conversation_delete()`](http://mistral.tada.science/reference/conversations.md)
+  : Conversations stored by Mistral
+
 ## Documents
 
 - [`ocr()`](http://mistral.tada.science/reference/ocr.md) : Extract the
