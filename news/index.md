@@ -2,9 +2,7 @@
 
 ## gagnant 0.1.0
 
-First version for CRAN. The package was called `mistral.ai` before, and
-has been written again: its functions have new names, and it no longer
-depends on ellmer.
+First version.
 
 - Read documents with
   [`ocr()`](https://tada.science/gagnant/reference/ocr.md),
