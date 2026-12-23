@@ -63,7 +63,8 @@ chat_run_tools(x, tools)
 
 ## Value
 
-- `chat_tool()`: a `gagnant_tool` object.
+- `chat_tool()`: a `gagnant_tool` object, which can still be called like
+  the function.
 
 - `chat_tool_calls()`: a tibble with one row per call, and the columns
   `id`, `name` and `arguments`, a list-column. Arguments that are not

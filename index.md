@@ -158,6 +158,19 @@ model can ask for an R function to be called. It only asks: you see the
 call, and decide whether to run it. See
 [`?chat_tools`](http://mistral.tada.science/reference/chat_tools.md).
 
+[`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md) is
+such a tool, for a model to read the documents of a folder:
+
+``` r
+
+reports <- tool_ocr("reports")
+
+reply <- chat_complete("Which report mentions Lyon?", tools = reports)
+chat_tool_calls(reply)
+
+reply |> chat_run_tools(reports) |> chat_complete(tools = reports)
+```
+
 ### Good to know
 
 `ocr_markdown(doc, page_markers = TRUE)` gives the same text as a

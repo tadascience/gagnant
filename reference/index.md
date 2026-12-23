@@ -12,6 +12,8 @@
   [`chat_tool_calls()`](http://mistral.tada.science/reference/chat_tools.md)
   [`chat_run_tools()`](http://mistral.tada.science/reference/chat_tools.md)
   : Let a model ask for R functions to be called
+- [`tool_ocr()`](http://mistral.tada.science/reference/tool_ocr.md) :
+  Let a model read the documents of a folder
 
 ## Documents
 
