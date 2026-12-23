@@ -97,9 +97,12 @@ chooses from this.</p></dd>
 
 
 <dt id="arg-parameters">parameters<a class="anchor" aria-label="anchor" href="#arg-parameters"></a></dt>
-<dd><p>The arguments of the function, as a
-<a href="https://json-schema.org" class="external-link">JSON schema</a> of type object: a string of JSON, or
-the same as an R list. <code>NULL</code> for a function without arguments.</p></dd>
+<dd><p>What the arguments are, for the model. One of:</p><ul><li><p>a named list with a description for each argument that the model can use. The
+rest comes from the function: see below.</p></li>
+<li><p><code>NULL</code>, for all the arguments of the function, without descriptions.</p></li>
+<li><p>a <a href="https://json-schema.org" class="external-link">JSON schema</a> of type object: a string of JSON, or
+the same as an R list. It is sent as it is.</p></li>
+</ul></dd>
 
 
 <dt id="arg-name">name<a class="anchor" aria-label="anchor" href="#arg-name"></a></dt>
@@ -130,6 +133,24 @@ or <code><a href="conversations.html">conversation_append()</a></code>. Its <cod
 the message of the error.</p></li>
 </ul></div>
     <div class="section level2">
+    <h2 id="arguments-of-a-tool">Arguments of a tool<a class="anchor" aria-label="anchor" href="#arguments-of-a-tool"></a></h2>
+
+
+<p><code>tool_function()</code> finds the type of each argument in its default value, without
+running any code. An argument without a default is required.</p><table class="table table"><tr><td>In the function</td><td>For the model</td></tr><tr><td><code>x</code></td><td>text, required</td></tr><tr><td><code>x = "a"</code>, <code>x = NULL</code></td><td>text</td></tr><tr><td><code>x = 1L</code></td><td>whole number</td></tr><tr><td><code>x = 0.5</code></td><td>number</td></tr><tr><td><code>x = TRUE</code></td><td>true or false</td></tr><tr><td><code>x = c("a", "b")</code></td><td>one of these, as with <code><a href="https://rdrr.io/r/base/match.arg.html" class="external-link">match.arg()</a></code></td></tr></table><p>When this is not right, give a list with the type instead of the description:
+<code>list(type = "dbl", description = "Price in euros")</code>. This is needed for a number
+without a default, and for other defaults, such as <code><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.Date()</a></code> or <code>c(1, 2)</code>. The
+list can have other fields of a JSON schema, such as <code>enum</code> or <code>minimum</code>. The types
+are:</p><ul><li><p><code>"character"</code>, <code>"string"</code>, <code>"str"</code> or <code>"chr"</code></p></li>
+<li><p><code>"integer"</code> or <code>"int"</code></p></li>
+<li><p><code>"numeric"</code>, <code>"number"</code>, <code>"double"</code> or <code>"dbl"</code></p></li>
+<li><p><code>"logical"</code>, <code>"boolean"</code>, <code>"bool"</code> or <code>"lgl"</code></p></li>
+</ul><p>An argument is <strong>a single value, unless its type ends with <code>[]</code></strong>: with <code>"int[]"</code>,
+the function receives a vector of whole numbers. <code>enum</code> then has the possible
+elements. Print the tool to see the result.</p>
+<p>The model cannot use the arguments that a list of descriptions leaves out.</p>
+    </div>
+    <div class="section level2">
     <h2 id="safety">Safety<a class="anchor" aria-label="anchor" href="#safety"></a></h2>
 
 
@@ -155,14 +176,28 @@ for each call, with the <code>id</code> from <code>chat_tool_calls()</code>:</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span></span></span>
-<span class="r-in"><span><span class="va">get_weather</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">city</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Heavy rain in"</span>, <span class="va">city</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">get_weather</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">city</span>, <span class="va">unit</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"celsius"</span>, <span class="st">"fahrenheit"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
+<span class="r-in"><span>  <span class="va">unit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.arg.html" class="external-link">match.arg</a></span><span class="op">(</span><span class="va">unit</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Heavy rain in"</span>, <span class="va">city</span>, <span class="st">"and 12 degrees"</span>, <span class="va">unit</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">weather</span> <span class="op">&lt;-</span> <span class="fu">tool_function</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="va">get_weather</span>,</span></span>
+<span class="r-in"><span>  description <span class="op">=</span> <span class="st">"Current weather in a city"</span>,</span></span>
+<span class="r-in"><span>  parameters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>city <span class="op">=</span> <span class="st">"Name of the city"</span>, unit <span class="op">=</span> <span class="st">"Unit of the temperature"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">weather</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># the same, with a JSON schema</span></span></span>
 <span class="r-in"><span><span class="va">weather</span> <span class="op">&lt;-</span> <span class="fu">tool_function</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">get_weather</span>,</span></span>
 <span class="r-in"><span>  description <span class="op">=</span> <span class="st">"Current weather in a city"</span>,</span></span>
 <span class="r-in"><span>  parameters <span class="op">=</span> <span class="st">r"({</span></span></span>
 <span class="r-in"><span><span class="st">    "type": "object",</span></span></span>
-<span class="r-in"><span><span class="st">    "properties": {"city": {"type": "string"}},</span></span></span>
+<span class="r-in"><span><span class="st">    "properties": {</span></span></span>
+<span class="r-in"><span><span class="st">      "city": {"type": "string", "description": "Name of the city"},</span></span></span>
+<span class="r-in"><span><span class="st">      "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}</span></span></span>
+<span class="r-in"><span><span class="st">    },</span></span></span>
 <span class="r-in"><span><span class="st">    "required": ["city"]</span></span></span>
 <span class="r-in"><span><span class="st">  })"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>

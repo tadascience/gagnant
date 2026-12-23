@@ -156,7 +156,24 @@ for the last three. A sentence that is not in the document would have
 With
 [`tool_function()`](https://tada.science/gagnant/reference/chat_tools.md),
 a model can ask for an R function to be called. It only asks: you see
-the call, and decide whether to run it. See
+the call, and decide whether to run it. The types of the arguments come
+from the function, so you only describe what they mean:
+
+``` r
+
+get_forecast <- function(city, days = 3L, unit = c("celsius", "fahrenheit")) {
+  # ...
+}
+
+forecast <- tool_function(
+  get_forecast, "Weather forecast for a city",
+  parameters = list(city = "A city, such as Lyon", days = "From 1 to 7", unit = "Unit")
+)
+```
+
+When the function does not tell the type, give it:
+`list(type = "int[]", description = "Row numbers")` is for several whole
+numbers. A JSON schema works too, as a string or a list. See
 [`?chat_tools`](https://tada.science/gagnant/reference/chat_tools.md).
 
 [`tool_ocr()`](https://tada.science/gagnant/reference/tool_ocr.md) is

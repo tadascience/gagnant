@@ -44,9 +44,15 @@ chat_tool_results(x, tools)
 
 - parameters:
 
-  The arguments of the function, as a [JSON
-  schema](https://json-schema.org) of type object: a string of JSON, or
-  the same as an R list. `NULL` for a function without arguments.
+  What the arguments are, for the model. One of:
+
+  - a named list with a description for each argument that the model can
+    use. The rest comes from the function: see below.
+
+  - `NULL`, for all the arguments of the function, without descriptions.
+
+  - a [JSON schema](https://json-schema.org) of type object: a string of
+    JSON, or the same as an R list. It is sent as it is.
 
 - name:
 
@@ -81,6 +87,43 @@ chat_tool_results(x, tools)
   and `is_error`. When a function fails, there is a warning, and the
   model receives the message of the error.
 
+## Arguments of a tool
+
+`tool_function()` finds the type of each argument in its default value,
+without running any code. An argument without a default is required.
+
+|  |  |
+|----|----|
+| In the function | For the model |
+| `x` | text, required |
+| `x = "a"`, `x = NULL` | text |
+| `x = 1L` | whole number |
+| `x = 0.5` | number |
+| `x = TRUE` | true or false |
+| `x = c("a", "b")` | one of these, as with [`match.arg()`](https://rdrr.io/r/base/match.arg.html) |
+
+When this is not right, give a list with the type instead of the
+description: `list(type = "dbl", description = "Price in euros")`. This
+is needed for a number without a default, and for other defaults, such
+as [`Sys.Date()`](https://rdrr.io/r/base/Sys.time.html) or `c(1, 2)`.
+The list can have other fields of a JSON schema, such as `enum` or
+`minimum`. The types are:
+
+- `"character"`, `"string"`, `"str"` or `"chr"`
+
+- `"integer"` or `"int"`
+
+- `"numeric"`, `"number"`, `"double"` or `"dbl"`
+
+- `"logical"`, `"boolean"`, `"bool"` or `"lgl"`
+
+An argument is **a single value, unless its type ends with `[]`**: with
+`"int[]"`, the function receives a vector of whole numbers. `enum` then
+has the possible elements. Print the tool to see the result.
+
+The model cannot use the arguments that a list of descriptions leaves
+out.
+
 ## Safety
 
 The model chooses the arguments, and what it has read can influence it,
@@ -106,14 +149,28 @@ message for each call, with the `id` from `chat_tool_calls()`:
 
 ``` r
 if (FALSE) {
-get_weather <- function(city) paste("Heavy rain in", city)
+get_weather <- function(city, unit = c("celsius", "fahrenheit")) {
+  unit <- match.arg(unit)
+  paste("Heavy rain in", city, "and 12 degrees", unit)
+}
 
+weather <- tool_function(
+  get_weather,
+  description = "Current weather in a city",
+  parameters = list(city = "Name of the city", unit = "Unit of the temperature")
+)
+weather
+
+# the same, with a JSON schema
 weather <- tool_function(
   get_weather,
   description = "Current weather in a city",
   parameters = r"({
     "type": "object",
-    "properties": {"city": {"type": "string"}},
+    "properties": {
+      "city": {"type": "string", "description": "Name of the city"},
+      "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+    },
     "required": ["city"]
   })"
 )

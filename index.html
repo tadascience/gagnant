@@ -176,9 +176,19 @@
 <div class="section level3">
 <h3 id="let-the-model-call-r-functions">Let the model call R functions<a class="anchor" aria-label="anchor" href="#let-the-model-call-r-functions"></a>
 </h3>
-<p>With <code><a href="reference/chat_tools.html">tool_function()</a></code>, a model can ask for an R function to be called. It only asks: you see the call, and decide whether to run it. See <code><a href="reference/chat_tools.html">?chat_tools</a></code>.</p>
-<p><code><a href="reference/tool_ocr.html">tool_ocr()</a></code> is such a tool, for a model to read the documents of a folder:</p>
+<p>With <code><a href="reference/chat_tools.html">tool_function()</a></code>, a model can ask for an R function to be called. It only asks: you see the call, and decide whether to run it. The types of the arguments come from the function, so you only describe what they mean:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">get_forecast</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">city</span>, <span class="va">days</span> <span class="op">=</span> <span class="fl">3L</span>, <span class="va">unit</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"celsius"</span>, <span class="st">"fahrenheit"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="co"># ...</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">forecast</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chat_tools.html">tool_function</a></span><span class="op">(</span></span>
+<span>  <span class="va">get_forecast</span>, <span class="st">"Weather forecast for a city"</span>,</span>
+<span>  parameters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>city <span class="op">=</span> <span class="st">"A city, such as Lyon"</span>, days <span class="op">=</span> <span class="st">"From 1 to 7"</span>, unit <span class="op">=</span> <span class="st">"Unit"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>When the function does not tell the type, give it: <code>list(type = "int[]", description = "Row numbers")</code> is for several whole numbers. A JSON schema works too, as a string or a list. See <code><a href="reference/chat_tools.html">?chat_tools</a></code>.</p>
+<p><code><a href="reference/tool_ocr.html">tool_ocr()</a></code> is such a tool, for a model to read the documents of a folder:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reports</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/tool_ocr.html">tool_ocr</a></span><span class="op">(</span><span class="st">"reports"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">reply</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chat_complete.html">chat_complete</a></span><span class="op">(</span><span class="st">"Which report mentions Lyon?"</span>, tools <span class="op">=</span> <span class="va">reports</span><span class="op">)</span></span>
@@ -190,7 +200,7 @@
 <h3 id="let-mistral-keep-the-conversation">Let Mistral keep the conversation<a class="anchor" aria-label="anchor" href="#let-mistral-keep-the-conversation"></a>
 </h3>
 <p>With <code><a href="reference/conversations.html">conversation_start()</a></code>, the history stays at Mistral, and each call only sends what is new. Mistral says that this part of its API is about to be deprecated: for code that has to last, use <code><a href="reference/chat_complete.html">chat_complete()</a></code>.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">conv</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/conversations.html">conversation_start</a></span><span class="op">(</span><span class="st">"Suggest a name for a sailing club in Marseille."</span><span class="op">)</span></span>
 <span><span class="va">conv</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/conversations.html">conversation_append</a></span><span class="op">(</span><span class="va">conv</span>, <span class="st">"Something shorter?"</span><span class="op">)</span></span>
 <span></span>
@@ -201,7 +211,7 @@
 <h3 id="let-mistral-search-the-documents">Let Mistral search the documents<a class="anchor" aria-label="anchor" href="#let-mistral-search-the-documents"></a>
 </h3>
 <p>A library is a set of documents that Mistral stores and searches during a conversation. As this depends on conversations, it may stop working too: <code><a href="reference/tool_ocr.html">tool_ocr()</a></code> does not have this problem.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lib</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/libraries.html">library_create</a></span><span class="op">(</span><span class="st">"Annual reports"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/libraries.html">library_upload</a></span><span class="op">(</span><span class="va">lib</span>, <span class="st">"reports"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/libraries.html">library_wait</a></span><span class="op">(</span><span class="va">lib</span><span class="op">)</span></span>
@@ -215,20 +225,20 @@
 <div class="section level3">
 <h3 id="transcribe-a-recording">Transcribe a recording<a class="anchor" aria-label="anchor" href="#transcribe-a-recording"></a>
 </h3>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">interview</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/transcribe.html">transcribe</a></span><span class="op">(</span><span class="st">"interview.mp3"</span>, diarize <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/transcribe.html">transcription_text</a></span><span class="op">(</span><span class="va">interview</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/transcribe.html">transcription_segments</a></span><span class="op">(</span><span class="va">interview</span><span class="op">)</span></span></code></pre></div>
 <p>The segments are a tibble that says who spoke, and when.</p>
 <p>The other way round, <code><a href="reference/speak.html">speak()</a></code> reads a text aloud. <code><a href="reference/speak.html">voices()</a></code> lists the voices.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/speak.html">speak</a></span><span class="op">(</span><span class="st">"Your order shipped this morning."</span>, <span class="st">"order.mp3"</span>, voice <span class="op">=</span> <span class="st">"gb_jane_neutral"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="send-many-requests-for-half-the-price">Send many requests for half the price<a class="anchor" aria-label="anchor" href="#send-many-requests-for-half-the-price"></a>
 </h3>
 <p>A batch is processed when Mistral has time, usually within minutes. R does not have to stay open.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">job</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/batch.html">batch_ocr</a></span><span class="op">(</span><span class="st">"reports"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/batch.html">batch_wait</a></span><span class="op">(</span><span class="va">job</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/batch.html">batch_results</a></span><span class="op">(</span><span class="va">job</span><span class="op">)</span></span>
@@ -238,7 +248,7 @@
 <h3 id="search-in-many-documents">Search in many documents<a class="anchor" aria-label="anchor" href="#search-in-many-documents"></a>
 </h3>
 <p>A search index finds passages by meaning and by words, with their page. It does not need a conversation.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">index</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/search_index.html">index_create</a></span><span class="op">(</span><span class="st">"reports"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/search_index.html">index_add</a></span><span class="op">(</span><span class="va">index</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="st">"reports"</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="va">ocr</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/search_index.html">index_search</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"How did revenue change?"</span><span class="op">)</span></span>
@@ -248,7 +258,7 @@
 <h3 id="run-workflows">Run workflows<a class="anchor" aria-label="anchor" href="#run-workflows"></a>
 </h3>
 <p>Start a workflow that is already deployed at Mistral, or run it on a schedule.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">execution</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/workflows.html">workflow_start</a></span><span class="op">(</span><span class="st">"monthly-report"</span>, input <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>month <span class="op">=</span> <span class="st">"2026-12"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/workflows.html">execution_get</a></span><span class="op">(</span><span class="va">execution</span><span class="op">)</span><span class="op">$</span><span class="va">status</span></span></code></pre></div>
 </div>
@@ -256,7 +266,7 @@
 <h3 id="search-by-meaning">Search by meaning<a class="anchor" aria-label="anchor" href="#search-by-meaning"></a>
 </h3>
 <p><code><a href="reference/embeddings.html">embeddings()</a></code> turns texts into a matrix of numbers, with one row per text. Texts with a similar meaning have similar rows.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/embeddings.html">embeddings</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"The cat sleeps"</span>, <span class="st">"A feline is napping"</span>, <span class="st">"Revenue went up"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
