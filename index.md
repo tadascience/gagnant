@@ -220,6 +220,16 @@ transcription_segments(interview)
 
 The segments are a tibble that says who spoke, and when.
 
+The other way round,
+[`speak()`](http://mistral.tada.science/reference/speak.md) reads a text
+aloud. [`voices()`](http://mistral.tada.science/reference/speak.md)
+lists the voices.
+
+``` r
+
+speak("Your order shipped this morning.", "order.mp3", voice = "gb_jane_neutral")
+```
+
 ### Send many requests for half the price
 
 A batch is processed when Mistral has time, usually within minutes. R
@@ -231,6 +241,30 @@ job <- batch_ocr("reports")
 batch_wait(job)
 batch_results(job)
 batch_delete(job)
+```
+
+### Search in many documents
+
+A search index finds passages by meaning and by words, with their page.
+It does not need a conversation.
+
+``` r
+
+index <- index_create("reports")
+index_add(index, lapply(list.files("reports", full.names = TRUE), ocr))
+index_search(index, "How did revenue change?")
+index_delete(index)
+```
+
+### Run workflows
+
+Start a workflow that is already deployed at Mistral, or run it on a
+schedule.
+
+``` r
+
+execution <- workflow_start("monthly-report", input = list(month = "2026-12"))
+execution_get(execution)$status
 ```
 
 ### Search by meaning
@@ -252,6 +286,11 @@ string, for other packages such as
 
 A local file is uploaded to Mistral, then deleted from their servers
 once it has been processed, unless you ask to keep it.
+
+### What is covered
+
+An [article](https://mistral.tada.science/articles/coverage.html) lists
+the parts of the API that have functions, and those that do not.
 
 ## Previously mistral.ai
 

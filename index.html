@@ -37,6 +37,13 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
+<li><a class="dropdown-item" href="articles/ask-documents.html">Ask questions across a set of documents</a></li>
+    <li><a class="dropdown-item" href="articles/coverage.html">What is covered</a></li>
+  </ul>
+</li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -208,22 +215,43 @@
 <span><span class="fu"><a href="reference/transcribe.html">transcription_text</a></span><span class="op">(</span><span class="va">interview</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/transcribe.html">transcription_segments</a></span><span class="op">(</span><span class="va">interview</span><span class="op">)</span></span></code></pre></div>
 <p>The segments are a tibble that says who spoke, and when.</p>
+<p>The other way round, <code><a href="reference/speak.html">speak()</a></code> reads a text aloud. <code><a href="reference/speak.html">voices()</a></code> lists the voices.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/speak.html">speak</a></span><span class="op">(</span><span class="st">"Your order shipped this morning."</span>, <span class="st">"order.mp3"</span>, voice <span class="op">=</span> <span class="st">"gb_jane_neutral"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="send-many-requests-for-half-the-price">Send many requests for half the price<a class="anchor" aria-label="anchor" href="#send-many-requests-for-half-the-price"></a>
 </h3>
 <p>A batch is processed when Mistral has time, usually within minutes. R does not have to stay open.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">job</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/batch.html">batch_ocr</a></span><span class="op">(</span><span class="st">"reports"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/batch.html">batch_wait</a></span><span class="op">(</span><span class="va">job</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/batch.html">batch_results</a></span><span class="op">(</span><span class="va">job</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/batch.html">batch_delete</a></span><span class="op">(</span><span class="va">job</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
+<h3 id="search-in-many-documents">Search in many documents<a class="anchor" aria-label="anchor" href="#search-in-many-documents"></a>
+</h3>
+<p>A search index finds passages by meaning and by words, with their page. It does not need a conversation.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">index</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/search_index.html">index_create</a></span><span class="op">(</span><span class="st">"reports"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/search_index.html">index_add</a></span><span class="op">(</span><span class="va">index</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="st">"reports"</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="va">ocr</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/search_index.html">index_search</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"How did revenue change?"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/search_index.html">index_delete</a></span><span class="op">(</span><span class="va">index</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="run-workflows">Run workflows<a class="anchor" aria-label="anchor" href="#run-workflows"></a>
+</h3>
+<p>Start a workflow that is already deployed at Mistral, or run it on a schedule.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">execution</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/workflows.html">workflow_start</a></span><span class="op">(</span><span class="st">"monthly-report"</span>, input <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>month <span class="op">=</span> <span class="st">"2026-12"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/workflows.html">execution_get</a></span><span class="op">(</span><span class="va">execution</span><span class="op">)</span><span class="op">$</span><span class="va">status</span></span></code></pre></div>
+</div>
+<div class="section level3">
 <h3 id="search-by-meaning">Search by meaning<a class="anchor" aria-label="anchor" href="#search-by-meaning"></a>
 </h3>
 <p><code><a href="reference/embeddings.html">embeddings()</a></code> turns texts into a matrix of numbers, with one row per text. Texts with a similar meaning have similar rows.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/embeddings.html">embeddings</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"The cat sleeps"</span>, <span class="st">"A feline is napping"</span>, <span class="st">"Revenue went up"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -232,12 +260,17 @@
 <p><code>ocr_markdown(doc, page_markers = TRUE)</code> gives the same text as a string, for other packages such as <a href="https://ellmer.tidyverse.org" class="external-link">ellmer</a>.</p>
 <p>A local file is uploaded to Mistral, then deleted from their servers once it has been processed, unless you ask to keep it.</p>
 </div>
+<div class="section level3">
+<h3 id="what-is-covered">What is covered<a class="anchor" aria-label="anchor" href="#what-is-covered"></a>
+</h3>
+<p>An <a href="https://mistral.tada.science/articles/coverage.html" class="external-link">article</a> lists the parts of the API that have functions, and those that do not.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="previously-mistralai">Previously mistral.ai<a class="anchor" aria-label="anchor" href="#previously-mistralai"></a>
 </h2>
 <p>This package was called <code>mistral.ai</code> until December 2026. Its last version is still available:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"tadascience/gagnant@mistral.ai-final"</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>

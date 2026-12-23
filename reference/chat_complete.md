@@ -134,6 +134,10 @@ then look for it in
 [`ocr_pages()`](http://mistral.tada.science/reference/ocr_results.md):
 this is more reliable than the page that the model gives.
 
+With both a `schema` and `tools`, the model may repeat its answer, which
+then cannot be read. Let the tools run first, and give their results to
+`chat_complete()` with the `schema`, but without `tools`.
+
 ## Examples
 
 ``` r

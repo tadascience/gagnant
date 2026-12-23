@@ -5,12 +5,16 @@
 <url><loc>http://mistral.tada.science/CONTRIBUTING.html</loc></url>
 <url><loc>http://mistral.tada.science/LICENSE-text.html</loc></url>
 <url><loc>http://mistral.tada.science/LICENSE.html</loc></url>
+<url><loc>http://mistral.tada.science/articles/ask-documents.html</loc></url>
+<url><loc>http://mistral.tada.science/articles/coverage.html</loc></url>
+<url><loc>http://mistral.tada.science/articles/index.html</loc></url>
 <url><loc>http://mistral.tada.science/authors.html</loc></url>
 <url><loc>http://mistral.tada.science/index.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/batch.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/chat_complete.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/chat_results.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/chat_tools.html</loc></url>
+<url><loc>http://mistral.tada.science/reference/code_complete.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/conversations.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/embeddings.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/files.html</loc></url>
@@ -18,9 +22,15 @@
 <url><loc>http://mistral.tada.science/reference/index.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/libraries.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/models.html</loc></url>
+<url><loc>http://mistral.tada.science/reference/moderate.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/ocr.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/ocr_results.html</loc></url>
+<url><loc>http://mistral.tada.science/reference/prompts.html</loc></url>
+<url><loc>http://mistral.tada.science/reference/search_index.html</loc></url>
+<url><loc>http://mistral.tada.science/reference/skills.html</loc></url>
+<url><loc>http://mistral.tada.science/reference/speak.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/tool_ocr.html</loc></url>
 <url><loc>http://mistral.tada.science/reference/transcribe.html</loc></url>
+<url><loc>http://mistral.tada.science/reference/workflows.html</loc></url>
 </urlset>
 

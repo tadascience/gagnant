@@ -16,6 +16,11 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/ask-documents.html">Ask questions across a set of documents</a></li>
+    <li><a class="dropdown-item" href="../articles/coverage.html">What is covered</a></li>
+  </ul></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/tadascience/gagnant/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -99,6 +104,22 @@
         </dt>
         <dd>Libraries of documents, searched by Mistral</dd>
       </dl></div><div class="section level2">
+      <h2 id="search-in-documents">Search in documents<a class="anchor" aria-label="anchor" href="#search-in-documents"></a></h2>
+
+      <div class="section-desc"><p>Without a conversation. Experimental.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="search_index.html">index_create()</a></code> <code><a href="search_index.html">index_get()</a></code> <code><a href="search_index.html">index_list()</a></code> <code><a href="search_index.html">index_add()</a></code> <code><a href="search_index.html">index_search()</a></code> <code><a href="search_index.html">index_remove()</a></code> <code><a href="search_index.html">index_delete()</a></code>
+
+        </dt>
+        <dd>Search in many documents</dd>
+      </dl></div><div class="section level2">
       <h2 id="documents">Documents<a class="anchor" aria-label="anchor" href="#documents"></a></h2>
 
 
@@ -137,6 +158,13 @@
 
         </dt>
         <dd>Transcribe audio</dd>
+
+        <dt>
+
+          <code><a href="speak.html">speak()</a></code> <code><a href="speak.html">voices()</a></code>
+
+        </dt>
+        <dd>Turn text into speech</dd>
       </dl></div><div class="section level2">
       <h2 id="batch">Batch<a class="anchor" aria-label="anchor" href="#batch"></a></h2>
 
@@ -169,6 +197,68 @@
 
         </dt>
         <dd>Turn text into numbers that capture its meaning</dd>
+      </dl></div><div class="section level2">
+      <h2 id="code-and-moderation">Code and moderation<a class="anchor" aria-label="anchor" href="#code-and-moderation"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="code_complete.html">code_complete()</a></code>
+
+        </dt>
+        <dd>Complete code</dd>
+
+        <dt>
+
+          <code><a href="moderate.html">moderate()</a></code>
+
+        </dt>
+        <dd>Find harmful or personal content</dd>
+      </dl></div><div class="section level2">
+      <h2 id="prompts-and-skills">Prompts and skills<a class="anchor" aria-label="anchor" href="#prompts-and-skills"></a></h2>
+
+      <div class="section-desc"><p>Stored at Mistral, with versions. Experimental.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="prompts.html">prompt_list()</a></code> <code><a href="prompts.html">prompt_get()</a></code> <code><a href="prompts.html">prompt_create()</a></code> <code><a href="prompts.html">prompt_update()</a></code> <code><a href="prompts.html">prompt_delete()</a></code> <code><a href="prompts.html">prompt_versions()</a></code> <code><a href="prompts.html">prompt_version_create()</a></code> <code><a href="prompts.html">prompt_version_update()</a></code>
+
+        </dt>
+        <dd>Prompts stored at Mistral</dd>
+
+        <dt>
+
+          <code><a href="skills.html">skill_list()</a></code> <code><a href="skills.html">skill_get()</a></code> <code><a href="skills.html">skill_create()</a></code> <code><a href="skills.html">skill_update()</a></code> <code><a href="skills.html">skill_delete()</a></code> <code><a href="skills.html">skill_versions()</a></code> <code><a href="skills.html">skill_version_create()</a></code> <code><a href="skills.html">skill_version_update()</a></code>
+
+        </dt>
+        <dd>Skills stored at Mistral</dd>
+      </dl></div><div class="section level2">
+      <h2 id="workflows">Workflows<a class="anchor" aria-label="anchor" href="#workflows"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="workflows.html">workflow_list()</a></code> <code><a href="workflows.html">workflow_get()</a></code> <code><a href="workflows.html">workflow_start()</a></code> <code><a href="workflows.html">execution_list()</a></code> <code><a href="workflows.html">execution_get()</a></code> <code><a href="workflows.html">execution_logs()</a></code> <code><a href="workflows.html">execution_signal()</a></code> <code><a href="workflows.html">execution_query()</a></code> <code><a href="workflows.html">execution_update()</a></code> <code><a href="workflows.html">execution_cancel()</a></code> <code><a href="workflows.html">execution_terminate()</a></code> <code><a href="workflows.html">schedule_list()</a></code> <code><a href="workflows.html">schedule_get()</a></code> <code><a href="workflows.html">schedule_create()</a></code> <code><a href="workflows.html">schedule_pause()</a></code> <code><a href="workflows.html">schedule_resume()</a></code> <code><a href="workflows.html">schedule_trigger()</a></code> <code><a href="workflows.html">schedule_delete()</a></code>
+
+        </dt>
+        <dd>Run workflows</dd>
       </dl></div><div class="section level2">
       <h2 id="files">Files<a class="anchor" aria-label="anchor" href="#files"></a></h2>
 

@@ -44,6 +44,19 @@ Mistral stores and searches the documents. Experimental.
   [`library_remove()`](http://mistral.tada.science/reference/libraries.md)
   : Libraries of documents, searched by Mistral
 
+## Search in documents
+
+Without a conversation. Experimental.
+
+- [`index_create()`](http://mistral.tada.science/reference/search_index.md)
+  [`index_get()`](http://mistral.tada.science/reference/search_index.md)
+  [`index_list()`](http://mistral.tada.science/reference/search_index.md)
+  [`index_add()`](http://mistral.tada.science/reference/search_index.md)
+  [`index_search()`](http://mistral.tada.science/reference/search_index.md)
+  [`index_remove()`](http://mistral.tada.science/reference/search_index.md)
+  [`index_delete()`](http://mistral.tada.science/reference/search_index.md)
+  : Search in many documents
+
 ## Documents
 
 - [`ocr()`](http://mistral.tada.science/reference/ocr.md) : Extract the
@@ -59,6 +72,9 @@ Mistral stores and searches the documents. Experimental.
   [`transcription_text()`](http://mistral.tada.science/reference/transcribe.md)
   [`transcription_segments()`](http://mistral.tada.science/reference/transcribe.md)
   : Transcribe audio
+- [`speak()`](http://mistral.tada.science/reference/speak.md)
+  [`voices()`](http://mistral.tada.science/reference/speak.md) : Turn
+  text into speech
 
 ## Batch
 
@@ -79,6 +95,58 @@ Many requests, for half the price.
 
 - [`embeddings()`](http://mistral.tada.science/reference/embeddings.md)
   : Turn text into numbers that capture its meaning
+
+## Code and moderation
+
+- [`code_complete()`](http://mistral.tada.science/reference/code_complete.md)
+  : Complete code
+- [`moderate()`](http://mistral.tada.science/reference/moderate.md) :
+  Find harmful or personal content
+
+## Prompts and skills
+
+Stored at Mistral, with versions. Experimental.
+
+- [`prompt_list()`](http://mistral.tada.science/reference/prompts.md)
+  [`prompt_get()`](http://mistral.tada.science/reference/prompts.md)
+  [`prompt_create()`](http://mistral.tada.science/reference/prompts.md)
+  [`prompt_update()`](http://mistral.tada.science/reference/prompts.md)
+  [`prompt_delete()`](http://mistral.tada.science/reference/prompts.md)
+  [`prompt_versions()`](http://mistral.tada.science/reference/prompts.md)
+  [`prompt_version_create()`](http://mistral.tada.science/reference/prompts.md)
+  [`prompt_version_update()`](http://mistral.tada.science/reference/prompts.md)
+  : Prompts stored at Mistral
+- [`skill_list()`](http://mistral.tada.science/reference/skills.md)
+  [`skill_get()`](http://mistral.tada.science/reference/skills.md)
+  [`skill_create()`](http://mistral.tada.science/reference/skills.md)
+  [`skill_update()`](http://mistral.tada.science/reference/skills.md)
+  [`skill_delete()`](http://mistral.tada.science/reference/skills.md)
+  [`skill_versions()`](http://mistral.tada.science/reference/skills.md)
+  [`skill_version_create()`](http://mistral.tada.science/reference/skills.md)
+  [`skill_version_update()`](http://mistral.tada.science/reference/skills.md)
+  : Skills stored at Mistral
+
+## Workflows
+
+- [`workflow_list()`](http://mistral.tada.science/reference/workflows.md)
+  [`workflow_get()`](http://mistral.tada.science/reference/workflows.md)
+  [`workflow_start()`](http://mistral.tada.science/reference/workflows.md)
+  [`execution_list()`](http://mistral.tada.science/reference/workflows.md)
+  [`execution_get()`](http://mistral.tada.science/reference/workflows.md)
+  [`execution_logs()`](http://mistral.tada.science/reference/workflows.md)
+  [`execution_signal()`](http://mistral.tada.science/reference/workflows.md)
+  [`execution_query()`](http://mistral.tada.science/reference/workflows.md)
+  [`execution_update()`](http://mistral.tada.science/reference/workflows.md)
+  [`execution_cancel()`](http://mistral.tada.science/reference/workflows.md)
+  [`execution_terminate()`](http://mistral.tada.science/reference/workflows.md)
+  [`schedule_list()`](http://mistral.tada.science/reference/workflows.md)
+  [`schedule_get()`](http://mistral.tada.science/reference/workflows.md)
+  [`schedule_create()`](http://mistral.tada.science/reference/workflows.md)
+  [`schedule_pause()`](http://mistral.tada.science/reference/workflows.md)
+  [`schedule_resume()`](http://mistral.tada.science/reference/workflows.md)
+  [`schedule_trigger()`](http://mistral.tada.science/reference/workflows.md)
+  [`schedule_delete()`](http://mistral.tada.science/reference/workflows.md)
+  : Run workflows
 
 ## Files
 
