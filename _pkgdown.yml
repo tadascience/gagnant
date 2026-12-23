@@ -19,6 +19,9 @@ reference:
   contents:
   - ocr
   - ocr_results
+- title: Batch
+  desc: Many requests, for half the price.
+  contents: batch
 - title: Embeddings
   contents: embeddings
 - title: Files

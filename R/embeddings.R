@@ -54,6 +54,10 @@ resp_embeddings <- function(resp, n, error_call = caller_env()) {
   if (length(data) != n) {
     cli::cli_abort("The API returned {length(data)} embedding{?s} for {n} text{?s}.", call = error_call)
   }
+  embedding_matrix(data)
+}
+
+embedding_matrix <- function(data) {
   data <- data[order(field(data, "index", integer()))]
   do.call(rbind, lapply(data, function(x) as.double(unlist(x$embedding))))
 }
