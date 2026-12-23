@@ -98,6 +98,10 @@ an array of objects inside it.
 The schema controls the form of the reply, not whether it is true: a model can
 still make up values. Ask for an exact quote with each value, then look for it
 in \code{\link[=ocr_pages]{ocr_pages()}}: this is more reliable than the page that the model gives.
+
+With both a \code{schema} and \code{tools}, the model may repeat its answer, which then
+cannot be read. Let the tools run first, and give their results to
+\code{chat_complete()} with the \code{schema}, but without \code{tools}.
 }
 
 \examples{

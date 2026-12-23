@@ -47,6 +47,10 @@
 #' still make up values. Ask for an exact quote with each value, then look for it
 #' in [ocr_pages()]: this is more reliable than the page that the model gives.
 #'
+#' With both a `schema` and `tools`, the model may repeat its answer, which then
+#' cannot be read. Let the tools run first, and give their results to
+#' `chat_complete()` with the `schema`, but without `tools`.
+#'
 #' @param system Instructions for the model: a string. They replace those of a
 #'   previous reply.
 #' @param schema A [JSON schema](https://json-schema.org), for a reply with
@@ -499,7 +503,9 @@ chat_data <- function(x) {
       c(
         "The reply is not structured data.",
         i = if (isTRUE(reason %in% c("length", "model_length"))) {
-          "It was cut before the end: increase {.arg max_tokens}."
+          "It was cut before the end: increase {.arg max_tokens}, or look for repetitions with {.fn chat_text}."
+        } else if (!is.null(attr(x, "schema"))) {
+          "See the text with {.fn chat_text}. With {.arg tools}, ask for the data in a separate call, without them."
         } else {
           "Use the {.arg schema} argument of {.fn chat_complete}."
         }
