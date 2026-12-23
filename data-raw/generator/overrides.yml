@@ -6,9 +6,12 @@
 # omit: parameters that are left out
 # parameters: by name in the spec. `name`: of the argument; `text`: replaces the
 #   description; `object`: also takes an object with this class; `wrap`: a string is the
-#   given field of an object
+#   given field of an object; `field`: with `object`, the field with the identifier, when
+#   it is not `id`; `call`: a function of R/generated.R that prepares the value;
+#   `required`: also when the spec says that it is optional
 # functions: by name, with the `id` of the operation, its `text`, and its `class` when
-#   it is not the one of the group
+#   it is not the one of the group. `inside`: the field of the response that has the
+#   object. `repeatable`: a POST that changes nothing, and can be sent again
 
 - file: prompts
   title: Prompts stored at Mistral
@@ -110,3 +113,104 @@
       parameters:
         version: {text: The number of a version.}
         aliases: {wrap: values}
+
+- file: workflows
+  title: Run workflows
+  class: gagnant_workflow
+  description: |
+    Start workflows, follow them, and run them on a schedule.
+
+    The code of a workflow is in Python and runs in a worker, on your side: see the
+    [documentation](https://docs.mistral.ai/studio/workflows). These functions are for
+    workflows that are already there.
+  sections:
+    Status: |
+      The `status` of an execution is `"RUNNING"` or `"RETRYING_AFTER_ERROR"`. Once it
+      has ended, it is `"COMPLETED"`, `"FAILED"`, `"CANCELED"`, `"TERMINATED"`,
+      `"TIMED_OUT"` or `"CONTINUED_AS_NEW"`. A completed execution has a `result`.
+  examples: |
+    workflow_list()
+
+    # start, and look later
+    execution <- workflow_start("monthly-report", input = list(month = "2026-12"))
+    execution <- execution_get(execution)
+    execution$status
+    execution$result
+
+    # every Monday at 9
+    schedule <- schedule_create(
+      list(cron_expressions = "0 9 * * 1", time_zone_name = "Europe/Paris"),
+      workflow = "monthly-report"
+    )
+    schedule_pause(schedule, note = "Holidays")
+    schedule_delete(schedule)
+  omit: [workflow_registration_id, workflow_version_id, workflow_task_queue, task_queue, active_only, custom_tracing_attributes, force_new_trace, traceparent, extensions, call_context, include_internal, available_in_chat_assistant, search_key, include_search_keys, deployment_status, user_id]
+  parameters:
+    workflow_identifier:
+      name: workflow
+      object: gagnant_workflow
+      text: A workflow from `workflow_get()` or `workflow_list()`, its name, or its identifier.
+    execution_id:
+      name: execution
+      object: gagnant_execution
+      field: execution_id
+      text: An execution from one of these functions, or its identifier.
+    schedule_id:
+      name: schedule
+      object: gagnant_schedule
+      field: schedule_id
+      text: "A schedule from one of these functions, or its identifier."
+    input: {call: as_input, text: "The input: a named list, with what the workflow expects."}
+    wait_for_result: {text: "Wait for the end, and return the result? For a workflow that takes long, use `execution_get()` instead."}
+    name: {text: "The name of the signal, the query or the update, in the code of the workflow."}
+    note: {text: A note about the change.}
+    status: {text: "Only list those with this status."}
+    search: {text: "Only list those with this text in their name, description or identifier."}
+    tags: {text: Only list workflows that have all these tags.}
+    exclude_tags: {text: Do not list workflows that have one of these tags.}
+    workflow_tags: {text: Only list executions of workflows that have all these tags.}
+    exclude_workflow_tags: {text: Do not list executions of workflows that have one of these tags.}
+    start_time_after: {text: "Only list executions that started then or later: a time, as a string such as `\"2026-12-01T00:00:00Z\"`."}
+    start_time_before: {text: Only list executions that started then or before.}
+    end_time_after: {text: Only list executions that ended then or later.}
+    end_time_before: {text: Only list executions that ended then or before.}
+    sort_by: {text: "The field to sort by. For executions, `\"start_time\"` or `\"end_time\"`."}
+    order: {text: "`\"asc\"` or `\"desc\"`."}
+    deployment_name: {name: deployment, text: The name of a deployment.}
+    include_shared: {text: "`FALSE` leaves out the shared workflows."}
+    archived: {text: "`TRUE` only lists archived workflows, and `FALSE` the others. The default is all."}
+    root_execution_id: {text: "Only list this execution, and those that it started."}
+    timeout_seconds: {text: "With `wait_for_result = TRUE`, the maximum time to wait."}
+    after: {text: "Only list what was logged at this time or later: a string such as `\"2026-12-01T00:00:00Z\"`."}
+    before: {text: Only list what was logged before this time.}
+    workflow_name: {text: Only list schedules of the workflow with this name.}
+  functions:
+    workflow_list: {id: get_workflows_v1_workflows_get, text: lists the workflows.}
+    workflow_get: {id: get_workflow_v1_workflows__workflow_identifier__get, inside: workflow, text: retrieves a workflow.}
+    workflow_start:
+      id: execute_workflow_v1_workflows__workflow_identifier__execute_post
+      class: gagnant_execution
+      text: starts a workflow.
+      omit: [execution_id]
+    execution_list: {id: list_runs_v1_workflows_runs_get, class: gagnant_execution, text: "lists the executions, the last one first."}
+    execution_get: {id: get_workflow_execution_v1_workflows_executions__execution_id__get, class: gagnant_execution, text: "retrieves an execution, with its status and its result."}
+    execution_logs: {id: get_workflow_execution_logs, class: gagnant_log, text: lists what an execution logged., omit: [run_id, activity_id]}
+    execution_signal: {id: signal_workflow_execution_v1_workflows_executions__execution_id__signals_post, class: gagnant_signal, text: "sends a signal to an execution, such as an approval that it waits for."}
+    execution_query: {id: query_workflow_execution_v1_workflows_executions__execution_id__queries_post, class: gagnant_query, repeatable: true, text: "asks an execution about its state. The answer is in `result`."}
+    execution_update: {id: update_workflow_execution_v1_workflows_executions__execution_id__updates_post, class: gagnant_update, text: "changes the state of an execution, and returns the answer in `result`."}
+    execution_cancel: {id: cancel_workflow_execution_v1_workflows_executions__execution_id__cancel_post, text: "asks an execution to stop, which lets it clean up."}
+    execution_terminate: {id: terminate_workflow_execution_v1_workflows_executions__execution_id__terminate_post, text: stops an execution at once.}
+    schedule_list: {id: get_schedules_v1_workflows_schedules_get, class: gagnant_schedule, text: lists the schedules.}
+    schedule_get: {id: get_schedule_v1_workflows_schedules__schedule_id__get, class: gagnant_schedule, text: "retrieves a schedule, with its next executions."}
+    schedule_create:
+      id: schedule_workflow_v1_workflows_schedules_post
+      class: gagnant_schedule
+      text: runs a workflow on a schedule.
+      omit: [schedule_id]
+      parameters:
+        schedule: {name: definition, call: as_schedule, text: "A named list, with the `input` of the workflow, and when to run it: `cron_expressions`, `calendars` or `intervals`, and `time_zone_name`."}
+        workflow_identifier: {required: true}
+    schedule_pause: {id: pause_schedule_v1_workflows_schedules__schedule_id__pause_post, text: pauses a schedule.}
+    schedule_resume: {id: resume_schedule_v1_workflows_schedules__schedule_id__resume_post, text: resumes a schedule.}
+    schedule_trigger: {id: trigger_schedule_v1_workflows_schedules__schedule_id__trigger_post, text: "runs the workflow now, once.", omit: [overlap]}
+    schedule_delete: {id: unschedule_workflow_v1_workflows_schedules__schedule_id__delete, text: deletes a schedule.}

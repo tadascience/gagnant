@@ -45,6 +45,8 @@ reference:
   contents:
   - prompts
   - skills
+- title: Workflows
+  contents: workflows
 - title: Files
   contents: files
 - title: Models
