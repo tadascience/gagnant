@@ -3,8 +3,6 @@ Title: Unofficial Client for the 'Mistral AI' API
 Version: 0.1.0
 Authors@R: c(
     person("Romain", "François", email = "romain@tada.science", role = c("aut", "cre")),
-    person("Felix", "Mil", email = "felix.mil.dev@gmail.com", role = "aut"),
-    person("James", "Wade", email = "github@jameshwade.com", role = "aut"),
     person("tada.science", role = "cph")
   )
 Description: An unofficial client for the 'Mistral AI' API

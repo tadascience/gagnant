@@ -25,8 +25,6 @@ Useful links:
 Authors:
 \itemize{
   \item Romain François \email{romain@tada.science}
-  \item Felix Mil \email{felix.mil.dev@gmail.com}
-  \item James Wade \email{github@jameshwade.com}
 }
 
 Other contributors:
