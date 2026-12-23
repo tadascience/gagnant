@@ -87,8 +87,18 @@ A chat from `chat_complete()` is in your R session. If you save it, for example 
 These settings are in your Mistral account, not in gagnant:
 
 - **Training.** Your data can be used to improve the models, depending on your plan and your settings. [How to opt out](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training).
-- **Zero data retention.** On request, Mistral does not keep the inputs and the outputs of chat, code completion, embeddings, moderation, OCR, speech and transcription. It [does not cover](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention) files, batches, conversations and libraries, nor models in preview. As `ocr()` uploads local files, they are outside of it until they are deleted.
-- **Region.** gagnant uses `api.mistral.ai`, and Mistral does not commit to a place for its requests. Mistral also has [endpoints for the European Union and the United States](https://docs.mistral.ai/inference/regional-inference), which gagnant cannot use yet.
+- **Zero data retention.** On request, Mistral does not keep the inputs and the outputs of chat, code completion, embeddings, moderation, OCR, speech and transcription. It [does not cover](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention) files, batches, conversations and libraries, nor models in preview. As `ocr()` uploads local files, they are outside of it until they are deleted, except with `MISTRAL_REGION`.
+- **Region.** By default, gagnant uses `api.mistral.ai`, and Mistral does not commit to a place for its requests. See the next section.
+
+## In the European Union or in the United States
+
+With the `MISTRAL_REGION` environment variable, all the requests go to an address where the models run in one region, `"eu"` or `"us"`:
+
+```{r}
+Sys.setenv(MISTRAL_REGION = "eu")
+```
+
+Nothing is then sent to another address: what is not available in the region is an error. `ocr()` puts local documents in its requests, so nothing is uploaded. What Mistral has to keep, such as conversations, libraries and search indexes, is not available. The [help](../reference/regions.html) has the details.
 
 ## To send less
 

@@ -12,6 +12,9 @@
 #' Meanwhile, only you can see the file. If R stops before the file is deleted,
 #' Mistral deletes it after an hour.
 #'
+#' With the `MISTRAL_REGION` environment variable, nothing is uploaded: the
+#' document is in the request. See [regions].
+#'
 #' A file that you uploaded yourself with [file_upload()] is never deleted.
 #'
 #' @section Documents:
@@ -107,6 +110,11 @@ ocr <- function(document,
   } else if (is_url(document)) {
     source <- url_name(document)
     chunk <- ocr_url_chunk(document)
+  } else if (!is.null(api_region())) {
+    # the regional addresses do not keep files: the document is in the request
+    if (keep) cli::cli_abort("{.code keep = TRUE} is not possible with {.envvar MISTRAL_REGION}: see {.topic gagnant::regions}.")
+    source <- basename(document)
+    chunk <- ocr_data_chunk(document)
   } else {
     source <- basename(document)
     file <- resp_file(perform(if (keep) {
@@ -188,6 +196,18 @@ ocr_url_chunk <- function(url) {
     list(type = "image_url", image_url = url)
   } else {
     list(type = "document_url", document_url = url)
+  }
+}
+
+# The content of a file, in the request.
+ocr_data_chunk <- function(path, error_call = caller_env()) {
+  check_file_exists(path, error_call = error_call)
+  type <- mime_type(path)
+  url <- paste0("data:", type, ";base64,", base64_file(path))
+  if (startsWith(type, "image/")) {
+    list(type = "image_url", image_url = url)
+  } else {
+    list(type = "document_url", document_url = url, document_name = basename(path))
   }
 }
 
