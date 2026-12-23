@@ -111,14 +111,67 @@
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reply</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/chat_complete.html">chat_complete</a></span><span class="op">(</span><span class="st">"Which datasets were used?"</span><span class="op">)</span></span></code></pre></div>
 <p>Check the answers against the pages. For this second question, the model also named datasets that are not in the four pages it was given.</p>
+<div class="section level3">
+<h3 id="extract-data-that-can-be-checked">Extract data that can be checked<a class="anchor" aria-label="anchor" href="#extract-data-that-can-be-checked"></a>
+</h3>
+<p>With a <a href="https://json-schema.org" class="external-link">JSON schema</a>, the reply is data. Ask for the exact sentence with each value:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">schema</span> <span class="op">&lt;-</span> <span class="st">r"({</span></span>
+<span><span class="st">  "type": "object",</span></span>
+<span><span class="st">  "properties": {</span></span>
+<span><span class="st">    "datasets": {</span></span>
+<span><span class="st">      "type": "array",</span></span>
+<span><span class="st">      "items": {</span></span>
+<span><span class="st">        "type": "object",</span></span>
+<span><span class="st">        "properties": {</span></span>
+<span><span class="st">          "name": {"type": "string"},</span></span>
+<span><span class="st">          "page": {"type": "integer"},</span></span>
+<span><span class="st">          "quote": {"type": "string", "description": "The exact sentence"}</span></span>
+<span><span class="st">        },</span></span>
+<span><span class="st">        "required": ["name", "page", "quote"],</span></span>
+<span><span class="st">        "additionalProperties": false</span></span>
+<span><span class="st">      }</span></span>
+<span><span class="st">    }</span></span>
+<span><span class="st">  },</span></span>
+<span><span class="st">  "required": ["datasets"],</span></span>
+<span><span class="st">  "additionalProperties": false</span></span>
+<span><span class="st">})"</span></span>
+<span></span>
+<span><span class="va">reply</span> <span class="op">&lt;-</span> <span class="va">doc</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/chat_complete.html">chat_complete</a></span><span class="op">(</span><span class="st">"Which datasets were used?"</span>, schema <span class="op">=</span> <span class="va">schema</span><span class="op">)</span></span>
+<span><span class="va">datasets</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chat_results.html">chat_data</a></span><span class="op">(</span><span class="va">reply</span><span class="op">)</span><span class="op">$</span><span class="va">datasets</span></span></code></pre></div>
+<p>Then look for each sentence in the document, to trace the value to its page:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">find_page</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">quote</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">pages</span><span class="op">$</span><span class="va">page</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="va">quote</span>, <span class="va">pages</span><span class="op">$</span><span class="va">markdown</span>, fixed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">]</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">datasets</span><span class="op">$</span><span class="va">found_on</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">datasets</span><span class="op">$</span><span class="va">quote</span>, <span class="va">find_page</span>, <span class="fl">1L</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">datasets</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"page"</span>, <span class="st">"found_on"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; # A tibble: 8 × 3</span></span>
+<span><span class="co">#&gt;   name         page found_on</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;       &lt;int&gt;    &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 WILDS           1        1</span></span>
+<span><span class="co">#&gt; 2 ImageNet        1        1</span></span>
+<span><span class="co">#&gt; 3 BREEDS          1        1</span></span>
+<span><span class="co">#&gt; 4 CIFAR           1        1</span></span>
+<span><span class="co">#&gt; 5 MNIST           1        1</span></span>
+<span><span class="co">#&gt; 6 ImageNet-C      2        3</span></span>
+<span><span class="co">#&gt; 7 ImageNet-v2     2        3</span></span>
+<span><span class="co">#&gt; 8 ImageNet-R      2        3</span></span></code></pre></div>
+<p>All the sentences are in the document, but the model gave the wrong page for the last three. A sentence that is not in the document would have <code>NA</code>.</p>
+</div>
+<div class="section level3">
+<h3 id="good-to-know">Good to know<a class="anchor" aria-label="anchor" href="#good-to-know"></a>
+</h3>
 <p><code>ocr_markdown(doc, page_markers = TRUE)</code> gives the same text as a string, for other packages such as <a href="https://ellmer.tidyverse.org" class="external-link">ellmer</a>.</p>
 <p>A local file is uploaded to Mistral, then deleted from their servers once it has been processed, unless you ask to keep it.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="previously-mistralai">Previously mistral.ai<a class="anchor" aria-label="anchor" href="#previously-mistralai"></a>
 </h2>
 <p>This package was called <code>mistral.ai</code> until December 2026. Its last version is still available:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"tadascience/gagnant@mistral.ai-final"</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>

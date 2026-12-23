@@ -10,6 +10,7 @@ with the prompt, such as a previous reply or a document.
 chat_complete(
   ...,
   system = NULL,
+  schema = NULL,
   model = "mistral-small-latest",
   temperature = NULL,
   max_tokens = NULL,
@@ -28,6 +29,12 @@ chat_complete(
 
   Instructions for the model: a string. They replace those of a previous
   reply.
+
+- schema:
+
+  A [JSON schema](https://json-schema.org), for a reply with structured
+  data: a string of JSON, or the same as an R list. See the section
+  below.
 
 - model:
 
@@ -53,7 +60,8 @@ chat_complete(
 
 A `gagnant_chat` object: a list with the fields that the API returned.
 Use
-[`chat_text()`](http://mistral.tada.science/reference/chat_results.md)
+[`chat_text()`](http://mistral.tada.science/reference/chat_results.md),
+[`chat_data()`](http://mistral.tada.science/reference/chat_results.md)
 and
 [`chat_usage()`](http://mistral.tada.science/reference/chat_results.md)
 to work with it.
@@ -94,6 +102,19 @@ name it: `prompt = "https://example.com"`.
 A reply includes the documents that were sent before it: do not give
 them again to continue. They count in the tokens of each call.
 
+## Structured data
+
+With a `schema`, the reply is JSON that follows it, and
+[`chat_data()`](http://mistral.tada.science/reference/chat_results.md)
+turns it into R objects. The top level of a schema must be an object.
+For a table, use an array of objects inside it.
+
+The schema controls the form of the reply, not whether it is true: a
+model can still make up values. Ask for an exact quote with each value,
+then look for it in
+[`ocr_pages()`](http://mistral.tada.science/reference/ocr_results.md):
+this is more reliable than the page that the model gives.
+
 ## Examples
 
 ``` r
@@ -113,5 +134,29 @@ chat_complete("What is the capital of France?", system = "Answer in one word.")
 ocr("report.pdf") |>
   chat_complete("What are the main findings? Cite the pages.") |>
   chat_complete("Which of them are new?")
+
+# extract a table
+schema <- r"({
+  "type": "object",
+  "properties": {
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "page": {"type": "integer"},
+          "quote": {"type": "string", "description": "The exact sentence"}
+        },
+        "required": ["name", "page", "quote"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["people"],
+  "additionalProperties": false
+})"
+reply <- doc |> chat_complete("Which people are mentioned?", schema = schema)
+chat_data(reply)$people
 }
 ```

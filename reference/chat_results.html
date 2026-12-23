@@ -3,12 +3,14 @@
 
 chat_text() gives the text of the reply, without the reasoning that some
 models return.
+chat_data() gives the data of a reply to a prompt with a schema.
 chat_usage() gives the number of tokens used.
 
 "><meta property="og:description" content="
 
 chat_text() gives the text of the reply, without the reasoning that some
 models return.
+chat_data() gives the data of a reply to a prompt with a schema.
 chat_usage() gives the number of tokens used.
 
 "><meta property="og:image" content="http://mistral.tada.science/logo.svg"></head><body>
@@ -47,12 +49,15 @@ chat_usage() gives the number of tokens used.
 
 <ul><li><p><code>chat_text()</code> gives the text of the reply, without the reasoning that some
 models return.</p></li>
+<li><p><code>chat_data()</code> gives the data of a reply to a prompt with a <code>schema</code>.</p></li>
 <li><p><code>chat_usage()</code> gives the number of tokens used.</p></li>
 </ul></div>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">chat_text</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">chat_data</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">chat_usage</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -70,6 +75,8 @@ models return.</p></li>
 
 <ul><li><p><code>chat_text()</code>: a string, or one string per reply when several were asked
 for with <code>n</code>. It is empty when the model only calls tools.</p></li>
+<li><p><code>chat_data()</code>: a list. In it, arrays of objects are tibbles, and other arrays
+are vectors when their values have the same type.</p></li>
 <li><p><code>chat_usage()</code>: a tibble with one row, and the columns <code>model</code>,
 <code>prompt_tokens</code>, <code>completion_tokens</code> and <code>total_tokens</code>.</p></li>
 </ul></div>

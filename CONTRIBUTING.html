@@ -49,6 +49,8 @@
 <li>
 <strong>Arguments</strong> have the names and the defaults of the spec, unless there is a reason that the documentation gives. Optional ones are <code>NULL</code>, and are not sent.</li>
 <li>
+<strong>JSON</strong> turns R vectors of length 1 into single values. Use <code><a href="https://rdrr.io/r/base/list.html" class="external-link">as.list()</a></code> for a field that must be an array, and read fields with <code>[[</code> when one name starts another, because <code>$</code> matches partial names.</li>
+<li>
 <strong>Objects</strong> are the parsed list, with a class such as <code>gagnant_file</code>. Do not drop the fields that the package does not know.</li>
 <li>
 <strong>Listings</strong> are tibbles, with a list-column that holds the objects.</li>

@@ -5,6 +5,7 @@
 - [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md)
   : Ask a model
 - [`chat_text()`](http://mistral.tada.science/reference/chat_results.md)
+  [`chat_data()`](http://mistral.tada.science/reference/chat_results.md)
   [`chat_usage()`](http://mistral.tada.science/reference/chat_results.md)
   : Work with the reply of a model
 
