@@ -148,6 +148,14 @@ are:</p><ul><li><p><code>"character"</code>, <code>"string"</code>, <code>"str"<
 </ul><p>An argument is <strong>a single value, unless its type ends with <code>[]</code></strong>: with <code>"int[]"</code>,
 the function receives a vector of whole numbers. <code>enum</code> then has the possible
 elements. Print the tool to see the result.</p>
+<p><code>"object"</code> is for a named list, and <code>"object[]"</code> for a tibble, with the elements
+or the columns in <code>properties</code>:</p>
+<p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"object[]"</span>, properties <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  name <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"chr"</span><span class="op">)</span>,</span>
+<span>  age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"int"</span><span class="op">)</span></span>
+<span><span class="op">)</span><span class="op">)</span></span></code></pre><p></p></div>
+<p>There are no dates in JSON: describe a text, such as "A date, as 2026-12-23", and
+convert it in the function.</p>
 <p>The model cannot use the arguments that a list of descriptions leaves out.</p>
     </div>
     <div class="section level2">
@@ -157,8 +165,9 @@ elements. Print the tool to see the result.</p>
 <p>The model chooses the arguments, and what it has read can influence it, such as
 instructions hidden in a document. Look at <code>chat_tool_calls()</code> before running
 anything that writes, sends or deletes. <code>chat_tool_results()</code> only runs the tools
-that you give it, with the arguments that their <code>parameters</code> describe. The
-functions should check the values.</p>
+that you give it, with the arguments that their <code>parameters</code> describe, and when
+their types are right. Otherwise the function does not run, and the model is told
+why. The functions should check the rest, such as paths or limits.</p>
 <p>The results are sent to Mistral, and so are the messages of errors.</p>
     </div>
     <div class="section level2">
