@@ -204,6 +204,12 @@ transcription_segments(interview)
 
 The segments are a tibble that says who spoke, and when.
 
+The other way round, `speak()` reads a text aloud. `voices()` lists the voices.
+
+``` r
+speak("Your order shipped this morning.", "order.mp3", voice = "gb_jane_neutral")
+```
+
 ### Send many requests for half the price
 
 A batch is processed when Mistral has time, usually within minutes. R does not have
