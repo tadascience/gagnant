@@ -35,4 +35,6 @@ jobs:
 
       - run: Rscript data-raw/generator/test-render.R
 
+      - run: Rscript data-raw/generator/test-changes.R
+
       - run: Rscript data-raw/generator/generate.R --check
