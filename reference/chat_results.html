@@ -76,7 +76,9 @@ models return.</p></li>
 <ul><li><p><code>chat_text()</code>: a string, or one string per reply when several were asked
 for with <code>n</code>. It is empty when the model only calls tools.</p></li>
 <li><p><code>chat_data()</code>: a list. In it, arrays of objects are tibbles, and other arrays
-are vectors when their values have the same type.</p></li>
+are vectors when their values have the same type. An empty array has the
+columns, or the type, that the <code>schema</code> describes: a table without rows is
+still a tibble.</p></li>
 <li><p><code>chat_usage()</code>: a tibble with one row, and the columns <code>model</code>,
 <code>prompt_tokens</code>, <code>completion_tokens</code> and <code>total_tokens</code>.</p></li>
 </ul></div>

@@ -30,7 +30,9 @@ chat_usage(x)
   asked for with `n`. It is empty when the model only calls tools.
 
 - `chat_data()`: a list. In it, arrays of objects are tibbles, and other
-  arrays are vectors when their values have the same type.
+  arrays are vectors when their values have the same type. An empty
+  array has the columns, or the type, that the `schema` describes: a
+  table without rows is still a tibble.
 
 - `chat_usage()`: a tibble with one row, and the columns `model`,
   `prompt_tokens`, `completion_tokens` and `total_tokens`.
