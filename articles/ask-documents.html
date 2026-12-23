@@ -38,6 +38,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/ask-documents.html">Ask questions across a set of documents</a></li>
+    <li><a class="dropdown-item" href="../articles/your-data.html">Where your data goes</a></li>
     <li><a class="dropdown-item" href="../articles/coverage.html">What is covered</a></li>
   </ul>
 </li>
@@ -321,7 +322,9 @@ computer until the model asks for them.</li>
 <strong>More documents than the model can read at once:</strong> a
 library can search them, but Mistral keeps them until you delete them,
 and conversations are about to be deprecated. For something that has to
-last, search with <code><a href="../reference/embeddings.html">embeddings()</a></code> instead.</li>
+last, use a <a href="../reference/search_index.html">search index</a>
+instead: it does not need a conversation, but Mistral keeps the text
+too.</li>
 </ul>
 <p>The <a href="https://github.com/tadascience/gagnant/blob/main/data-raw/article/ask-documents.R" class="external-link">script</a>
 and all the <a href="https://github.com/tadascience/gagnant/tree/main/data-raw/article" class="external-link">answers</a>

@@ -4,7 +4,8 @@ pkgdown_sha: ~
 articles:
   articles/ask-documents: ask-documents.html
   articles/coverage: coverage.html
-last_built: 2026-12-23T14:06Z
+  articles/your-data: your-data.html
+last_built: 2026-12-23T14:08Z
 urls:
   reference: http://mistral.tada.science/reference
   article: http://mistral.tada.science/articles

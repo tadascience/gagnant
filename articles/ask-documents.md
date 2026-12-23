@@ -189,9 +189,9 @@ eye.
 - **More documents than the model can read at once:** a library can
   search them, but Mistral keeps them until you delete them, and
   conversations are about to be deprecated. For something that has to
-  last, search with
-  [`embeddings()`](http://mistral.tada.science/reference/embeddings.md)
-  instead.
+  last, use a [search
+  index](http://mistral.tada.science/reference/search_index.md) instead:
+  it does not need a conversation, but Mistral keeps the text too.
 
 The
 [script](https://github.com/tadascience/gagnant/blob/main/data-raw/article/ask-documents.R)

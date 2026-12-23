@@ -107,6 +107,9 @@ gives the identifier of the file, for
 [`file_delete()`](http://mistral.tada.science/reference/files.md). With
 `keep = TRUE` the file is not deleted, and its identifier is reported.
 
+Meanwhile, only you can see the file. If R stops before the file is
+deleted, Mistral deletes it after an hour.
+
 A file that you uploaded yourself with
 [`file_upload()`](http://mistral.tada.science/reference/files.md) is
 never deleted.

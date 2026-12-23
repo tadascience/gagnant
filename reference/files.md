@@ -23,7 +23,12 @@ Files stay on Mistral's servers until they are deleted or expire.
 ## Usage
 
 ``` r
-file_upload(path, purpose = "ocr", visibility = c("workspace", "user"))
+file_upload(
+  path,
+  purpose = "ocr",
+  visibility = c("workspace", "user"),
+  expiry = NULL
+)
 
 file_list(
   purpose = NULL,
@@ -60,6 +65,12 @@ file_delete(file)
   Who can see the file: everyone in the `"workspace"`, or only the
   `"user"`.
 
+- expiry:
+
+  A number of hours. For `file_upload()`, when Mistral deletes the file,
+  from 1 to 336: by default, it is kept. For `file_url()`, when the URL
+  stops working, from 1 to 168.
+
 - search, source, sample_type, mimetypes:
 
   Only list the files that match. All but `search` accept several
@@ -77,10 +88,6 @@ file_delete(file)
 - overwrite:
 
   Replace `path` if it exists?
-
-- expiry:
-
-  Number of hours before the URL stops working, from 1 to 168.
 
 ## Value
 
