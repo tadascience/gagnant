@@ -1,6 +1,6 @@
 # Changelog
 
-## gagnant (development version)
+## gagnant 0.1.0
 
 First version for CRAN. The package was called `mistral.ai` before, and
 has been written again: its functions have new names, and it no longer
