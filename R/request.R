@@ -60,20 +60,22 @@ is_transient <- function(resp, repeatable) {
 perform <- function(req, error_call = caller_env()) {
   resp <- tryCatch(
     httr2::req_perform(req),
-    httr2_failure = function(cnd) {
-      reason <- conditionMessage(cnd$parent %||% cnd)
-      cli::cli_abort(
-        c("Could not reach the Mistral API.", x = "{reason}"),
-        class = c("gagnant_error_connection", "gagnant_error"),
-        call = error_call
-      )
-    }
+    httr2_failure = function(cnd) abort_connection(cnd, error_call = error_call)
   )
 
   if (httr2::resp_status(resp) >= 400) {
     abort_api(resp, error_call = error_call)
   }
   resp
+}
+
+abort_connection <- function(cnd, error_call = caller_env()) {
+  reason <- conditionMessage(cnd$parent %||% cnd)
+  cli::cli_abort(
+    c("Could not reach the Mistral API, or lost the connection.", x = "{reason}"),
+    class = c("gagnant_error_connection", "gagnant_error"),
+    call = error_call
+  )
 }
 
 abort_api <- function(resp, error_call = caller_env()) {
