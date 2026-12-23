@@ -192,26 +192,13 @@ test_that("descriptions are checked", {
   expect_error(tool_function(get_weather, "d", list(city = 1)), "must be a description")
 })
 
-test_that("types have the names of R, and [] for several values", {
+test_that("types are the ones of JSON schemas", {
   f <- function(x) x
-  type <- function(...) tool_info(tool_function(f, "d", list(x = list(...))))$parameters$properties$x
-  for (name in c("int", "integer")) expect_equal(type(type = name), list(type = "integer"))
-  for (name in c("dbl", "double", "numeric", "number")) expect_equal(type(type = name), list(type = "number"))
-  for (name in c("bool", "lgl", "logical", "boolean")) expect_equal(type(type = name), list(type = "boolean"))
-  for (name in c("string", "str", "chr", "character")) expect_equal(type(type = name), list(type = "string"))
-  for (name in names(schema_types)) {
-    expect_equal(type(type = paste0(name, "[]")), list(type = "array", items = type(type = name)))
+  for (type in c("int", "character", "integer[]")) {
+    expect_error(tool_function(f, "d", list(x = list(type = type))), "must be one of", info = type)
   }
-
-  expect_equal(
-    type(type = "chr[]", enum = c("new", "sold"), description = "Status", minItems = 1),
-    list(type = "array", items = list(type = "string", enum = list("new", "sold")), description = "Status", minItems = 1)
-  )
-  expect_equal(type(type = c("int", "null")), list(type = c("integer", "null")))
-  expect_error(type(type = "date"), "unknown type.*date")
-  expect_error(type(type = "int[][]"), "unknown type")
-  expect_error(type(type = 1), "unknown type")
-  expect_error(type(type = "int[]", items = list()), "both")
+  type <- list(type = c("integer", "null"))
+  expect_equal(tool_info(tool_function(f, "d", list(x = type)))$parameters$properties$x, type)
   several <- function(x = c(1, 2)) x
   expect_error(tool_function(several, "d"), "does not tell its type")
 })
@@ -219,8 +206,8 @@ test_that("types have the names of R, and [] for several values", {
 test_that("several values are a vector in the function", {
   received <- NULL
   f <- function(ids, status) { received <<- list(ids, status); "ok" }
-  tool <- tool_function(f, "d", list(ids = list(type = "int[]", description = "Rows"), status = list(type = "chr[]", enum = c("a", "b"))))
-  expect_output(print(tool), '* ids: integer[], required. Rows\n* status: several of "a", "b", required', fixed = TRUE)
+  tool <- tool_function(f, "d", list(ids = list(type = "array", items = list(type = "integer"), description = "Rows"), status = list(type = "array", items = list(type = "string", enum = c("a", "b")))))
+  expect_output(print(tool), '* ids: array of integer, required. Rows\n* status: several of "a", "b", required', fixed = TRUE)
   chat_tool_results(resp_chat(json(asks('{"ids":[3],"status":["a","b"]}', name = "f"))), tool)
   expect_equal(received, list(3L, c("a", "b")))
 })
@@ -229,10 +216,10 @@ test_that("the function only runs with the right types", {
   ran <- 0
   f <- function(n, status = "new", ids = NULL, people = NULL) ran <<- ran + 1
   tool <- tool_function(f, "d", list(
-    n = list(type = "int"),
-    status = list(type = "chr", enum = c("new", "sold")),
-    ids = list(type = "int[]"),
-    people = list(type = "object[]", properties = list(name = "Name", age = list(type = "int")), required = "name")
+    n = list(type = "integer"),
+    status = list(type = "string", enum = c("new", "sold")),
+    ids = list(type = "array", items = list(type = "integer")),
+    people = list(type = "array", items = list(type = "object", properties = list(name = list(type = "string"), age = list(type = "integer")), required = "name"))
   ))
   problem <- function(json) {
     expect_warning(out <- run_tool(tool, json), class = "gagnant_warning_tool_failed")
@@ -262,29 +249,29 @@ test_that("values have the type that was asked for", {
     expect_equal(out, list(content = "default", is_error = FALSE))
     received
   }
-  expect_identical(get('{"x":3.0}', type = "int"), 3L)
-  expect_identical(get('{"x":3}', type = "dbl"), 3)
-  expect_identical(get('{"x":3000000000}', type = "int"), 3e9)
-  expect_identical(get('{"x":3,"y":null}', type = "int[]"), 3L)
-  expect_identical(get('{"x":[]}', type = "int[]"), integer())
-  expect_identical(get('{"x":[]}', type = "chr[]"), character())
-  expect_identical(get('{"x":[1,2.5]}', type = "dbl[]"), c(1, 2.5))
-  expect_null(get('{"x":null}', type = c("int", "null")))
-  expect_identical(get('{"x":[[],[1,2]]}', type = "array", items = list(type = "int[]")), list(integer(), 1:2))
+  expect_identical(get('{"x":3.0}', type = "integer"), 3L)
+  expect_identical(get('{"x":3}', type = "number"), 3)
+  expect_identical(get('{"x":3000000000}', type = "integer"), 3e9)
+  expect_identical(get('{"x":3,"y":null}', type = "array", items = list(type = "integer")), 3L)
+  expect_identical(get('{"x":[]}', type = "array", items = list(type = "integer")), integer())
+  expect_identical(get('{"x":[]}', type = "array", items = list(type = "string")), character())
+  expect_identical(get('{"x":[1,2.5]}', type = "array", items = list(type = "number")), c(1, 2.5))
+  expect_null(get('{"x":null}', type = c("integer", "null")))
+  expect_identical(get('{"x":[[],[1,2]]}', type = "array", items = list(type = "array", items = list(type = "integer"))), list(integer(), 1:2))
 
-  people <- list(name = list(type = "chr"), age = list(type = "dbl"), ids = list(type = "int[]"))
+  people <- list(name = list(type = "string"), age = list(type = "number"), ids = list(type = "array", items = list(type = "integer")))
   expect_identical(
-    get('{"x":[{"name":"Ada","age":36,"ids":[]},{"name":"Bob","age":41,"ids":[1,2]}]}', type = "object[]", properties = people)$ids,
+    get('{"x":[{"name":"Ada","age":36,"ids":[]},{"name":"Bob","age":41,"ids":[1,2]}]}', type = "array", items = list(type = "object", properties = people))$ids,
     list(integer(), 1:2)
   )
-  expect_identical(get('{"x":[]}', type = "object[]", properties = people[1:2]), tibble(name = character(), age = double()))
+  expect_identical(get('{"x":[]}', type = "array", items = list(type = "object", properties = people[1:2])), tibble(name = character(), age = double()))
   expect_identical(get('{"x":{"name":"Ada","ids":[]}}', type = "object", properties = people), list(name = "Ada", ids = integer()))
   expect_identical(get('{"x":"anything"}', description = "Any", anyOf = list(list(type = "string"))), "anything")
 })
 
 test_that("arguments can already be an object", {
   f <- function(ids) paste(class(ids), length(ids))
-  tool <- tool_function(f, "d", list(ids = list(type = "int[]")))
+  tool <- tool_function(f, "d", list(ids = list(type = "array", items = list(type = "integer"))))
   expect_equal(run_tool(tool, list(ids = list(1L, 2L)))$content, "integer 2")
   expect_equal(run_tool(tool, list(ids = list()))$content, "integer 0")
 })
