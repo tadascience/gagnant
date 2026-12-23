@@ -168,7 +168,10 @@ forecast <- tool_function(
 )
 ```
 
-A JSON schema works too, as a string or a list. See `?chat_tools`.
+When the function does not tell the type, give it:
+`list(type = "int[]", description = "Row numbers")` is for several whole
+numbers. A JSON schema works too, as a string or a list. See
+`?chat_tools`.
 
 `tool_ocr()` is such a tool, for a model to read the documents of a
 folder:

@@ -76,14 +76,24 @@ running any code. An argument without a default is required.\tabular{ll}{
    \code{x = 0.5} \tab number \cr
    \code{x = TRUE} \tab true or false \cr
    \code{x = c("a", "b")} \tab one of these, as with \code{\link[=match.arg]{match.arg()}} \cr
-   \code{x = c(1, 2)} \tab several numbers \cr
 }
 
 
-When this is not right, such as for a number without a default, give a list with
-fields of a JSON schema instead of the description:
-\code{list(type = "number", description = "Price in euros")}. This is needed for other
-defaults, such as \code{Sys.Date()}. Print the tool to see the result.
+When this is not right, give a list with the type instead of the description:
+\code{list(type = "dbl", description = "Price in euros")}. This is needed for a number
+without a default, and for other defaults, such as \code{Sys.Date()} or \code{c(1, 2)}. The
+list can have other fields of a JSON schema, such as \code{enum} or \code{minimum}. The types
+are:
+\itemize{
+\item \code{"character"}, \code{"string"}, \code{"str"} or \code{"chr"}
+\item \code{"integer"} or \code{"int"}
+\item \code{"numeric"}, \code{"number"}, \code{"double"} or \code{"dbl"}
+\item \code{"logical"}, \code{"boolean"}, \code{"bool"} or \code{"lgl"}
+}
+
+An argument is \strong{a single value, unless its type ends with \verb{[]}}: with \code{"int[]"},
+the function receives a vector of whole numbers. \code{enum} then has the possible
+elements. Print the tool to see the result.
 
 The model cannot use the arguments that a list of descriptions leaves out.
 }

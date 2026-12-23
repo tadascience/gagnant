@@ -26,12 +26,21 @@
 #' | `x = 0.5` | number |
 #' | `x = TRUE` | true or false |
 #' | `x = c("a", "b")` | one of these, as with [match.arg()] |
-#' | `x = c(1, 2)` | several numbers |
 #'
-#' When this is not right, such as for a number without a default, give a list with
-#' fields of a JSON schema instead of the description:
-#' `list(type = "number", description = "Price in euros")`. This is needed for other
-#' defaults, such as `Sys.Date()`. Print the tool to see the result.
+#' When this is not right, give a list with the type instead of the description:
+#' `list(type = "dbl", description = "Price in euros")`. This is needed for a number
+#' without a default, and for other defaults, such as `Sys.Date()` or `c(1, 2)`. The
+#' list can have other fields of a JSON schema, such as `enum` or `minimum`. The types
+#' are:
+#'
+#' * `"character"`, `"string"`, `"str"` or `"chr"`
+#' * `"integer"` or `"int"`
+#' * `"numeric"`, `"number"`, `"double"` or `"dbl"`
+#' * `"logical"`, `"boolean"`, `"bool"` or `"lgl"`
+#'
+#' An argument is **a single value, unless its type ends with `[]`**: with `"int[]"`,
+#' the function receives a vector of whole numbers. `enum` then has the possible
+#' elements. Print the tool to see the result.
 #'
 #' The model cannot use the arguments that a list of descriptions leaves out.
 #'
@@ -204,6 +213,7 @@ signature_schema <- function(fn, described = NULL, name, error_call = caller_env
         call = error_call
       )
     }
+    given <- expand_type(given, argument, error_call = error_call)
     if (any(c("type", "enum", "const", "anyOf", "oneOf", "allOf", "$ref") %in% names(given))) {
       return(given)
     }
@@ -212,7 +222,7 @@ signature_schema <- function(fn, described = NULL, name, error_call = caller_env
       cli::cli_abort(
         c(
           "The default value of {.field {argument}} does not tell its type.",
-          i = "Give it in {.arg parameters}, such as {.code {argument} = list(type = \"string\")}."
+          i = "Give it in {.arg parameters}, such as {.code {argument} = list(type = \"string\")}, or {.code \"string[]\"} for several values."
         ),
         call = error_call
       )
@@ -250,9 +260,45 @@ default_type <- function(x) {
     list(type = type)
   } else if (type == "string") {
     list(type = type, enum = as.list(x))
-  } else {
-    list(type = "array", items = list(type = type))
   }
+}
+
+# The types of JSON schemas, and the names that R users give them.
+schema_types <- c(
+  string = "string", str = "string", chr = "string", character = "string",
+  integer = "integer", int = "integer",
+  number = "number", numeric = "number", double = "number", dbl = "number",
+  boolean = "boolean", bool = "boolean", logical = "boolean", lgl = "boolean",
+  array = "array", object = "object", null = "null"
+)
+
+# "int[]" is an array of integers. The fields that are not about the array, such as
+# `enum`, are about its elements.
+expand_type <- function(x, argument, error_call = caller_env()) {
+  if (is.null(x[["type"]])) {
+    return(x)
+  }
+  given <- unlist(x[["type"]])
+  several <- is_string(given) && endsWith(given, "[]")
+  type <- if (several) sub("[]", "", given, fixed = TRUE) else given
+  if (!is.character(type) || !all(type %in% names(schema_types))) {
+    cli::cli_abort(
+      c(
+        "{.field {argument}} in {.arg parameters} has an unknown type: {.val {given}}.",
+        i = "See {.help gagnant::tool_function} for the types."
+      ),
+      call = error_call
+    )
+  }
+  x$type <- unname(schema_types[type])
+  if (!several) {
+    return(x)
+  }
+  if ("items" %in% names(x)) {
+    cli::cli_abort("{.field {argument}} in {.arg parameters} has both {.val {given}} and {.field items}.", call = error_call)
+  }
+  about_array <- names(x) %in% c("description", "title", "default", "examples", "minItems", "maxItems", "uniqueItems")
+  c(list(type = "array", items = x[!about_array]), x[about_array])
 }
 
 # A constant, which can be a negative number.
@@ -424,13 +470,18 @@ parse_arguments <- function(x) {
   if (is.list(parsed) && !is.data.frame(parsed) && (length(parsed) == 0 || is_named(parsed))) parsed else x
 }
 
-property_type <- function(x) {
+property_type <- function(x, one = "one of") {
+  if (identical(x[["type"]], "array") && is.list(x[["items"]])) {
+    if (length(x[["items"]][["enum"]])) {
+      return(property_type(x[["items"]], "several of"))
+    }
+    return(paste0(property_type(x[["items"]]), "[]"))
+  }
   if (length(x[["enum"]])) {
-    return(paste("one of", paste(vapply(x[["enum"]], function(value) as.character(jsonlite::toJSON(value, auto_unbox = TRUE, null = "null")), ""), collapse = ", ")))
+    return(paste(one, paste(vapply(x[["enum"]], function(value) as.character(jsonlite::toJSON(value, auto_unbox = TRUE, null = "null")), ""), collapse = ", ")))
   }
   type <- paste(unlist(x[["type"]]), collapse = " or ")
-  items <- x[["items"]][["type"]]
-  if (!nzchar(type)) "any" else if (is_string(items)) paste(type, "of", items) else type
+  if (nzchar(type)) type else "any"
 }
 
 #' @export

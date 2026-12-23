@@ -101,8 +101,7 @@ tool_ocr <- function(dir, ..., max_pages = 20) {
     parameters = list(
       path = "Path of the document, as given by the list",
       pages = list(
-        type = "array",
-        items = list(type = "integer"),
+        type = "integer[]",
         description = paste0("Pages to read, counted from 1, at most ", max_pages, ". By default, the first ones.")
       )
     )
