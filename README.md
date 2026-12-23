@@ -69,10 +69,26 @@ Then ask about it. Pages are marked, so that the model can say which
 page its answer comes from:
 
 ``` r
-doc |>
-  chat_complete("What is the main finding? Cite the page.") |>
-  chat_complete("Which datasets were used?")
+reply <- doc |> chat_complete("What is the main finding? Cite the page.")
+reply
+#> <gagnant_chat> mistral-small-latest, 5,018 tokens
+#> The main finding of the paper is the introduction of a simple and effective
+#> method called **Average Thresholded Confidence (ATC)** for predicting a model's
+#> accuracy on an unlabeled target domain using only labeled source data and
+#> unlabeled target data. [...]
+#>
+#> This finding is summarized on **page 1** in the abstract and **page 2** in the
+#> introduction, where the authors state: [...]
 ```
+
+The reply is shortened here. To continue, give it back:
+
+``` r
+reply |> chat_complete("Which datasets were used?")
+```
+
+Check the answers against the pages. For this second question, the model
+also named datasets that are not in the four pages it was given.
 
 `ocr_markdown(doc, page_markers = TRUE)` gives the same text as a
 string, for other packages such as
