@@ -77,7 +77,7 @@ abort_event <- function(data, error_call = caller_env()) {
 
 # Streams a reply, calling `on_text` with each new piece of text, and returns
 # the same object as without streaming.
-stream_chat <- function(req, messages, on_text, error_call = caller_env()) {
+stream_chat <- function(req, messages, on_text, schema = NULL, error_call = caller_env()) {
   reply <- list()
   done <- perform_stream(req, error_call = error_call, function(chunk) {
     reply <<- add_chunk(reply, chunk)
@@ -95,7 +95,7 @@ stream_chat <- function(req, messages, on_text, error_call = caller_env()) {
       class = "gagnant_warning_incomplete"
     )
   }
-  new_chat(reply, messages)
+  new_chat(reply, messages, schema = schema)
 }
 
 add_chunk <- function(reply, chunk) {
