@@ -38,6 +38,7 @@ conversation_start(
   system = NULL,
   schema = NULL,
   tools = NULL,
+  library = NULL,
   model = "mistral-small-latest",
   temperature = NULL,
   max_tokens = NULL,
@@ -101,6 +102,12 @@ conversation_delete(conversation)
   Tools that the model can use: a result of
   [`chat_tool()`](http://mistral.tada.science/reference/chat_tools.md),
   a tool in the format of the API, or a list of them.
+
+- library:
+
+  A library that the model can search, from
+  [`library_create()`](http://mistral.tada.science/reference/libraries.md),
+  or a list of them. Identifiers also work.
 
 - model:
 

@@ -28,6 +28,21 @@ Mistral keeps the history. Experimental.
   [`conversation_delete()`](http://mistral.tada.science/reference/conversations.md)
   : Conversations stored by Mistral
 
+## Libraries
+
+Mistral stores and searches the documents. Experimental.
+
+- [`library_create()`](http://mistral.tada.science/reference/libraries.md)
+  [`library_list()`](http://mistral.tada.science/reference/libraries.md)
+  [`library_get()`](http://mistral.tada.science/reference/libraries.md)
+  [`library_delete()`](http://mistral.tada.science/reference/libraries.md)
+  [`library_upload()`](http://mistral.tada.science/reference/libraries.md)
+  [`library_documents()`](http://mistral.tada.science/reference/libraries.md)
+  [`library_wait()`](http://mistral.tada.science/reference/libraries.md)
+  [`library_text()`](http://mistral.tada.science/reference/libraries.md)
+  [`library_remove()`](http://mistral.tada.science/reference/libraries.md)
+  : Libraries of documents, searched by Mistral
+
 ## Documents
 
 - [`ocr()`](http://mistral.tada.science/reference/ocr.md) : Extract the

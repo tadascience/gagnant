@@ -81,6 +81,7 @@ retrieves one, without its replies.</p></li>
 <span>  system <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  schema <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  tools <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  library <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  model <span class="op">=</span> <span class="st">"mistral-small-latest"</span>,</span>
 <span>  temperature <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  max_tokens <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -142,6 +143,11 @@ below.</p></dd>
 <dt id="arg-tools">tools<a class="anchor" aria-label="anchor" href="#arg-tools"></a></dt>
 <dd><p>Tools that the model can use: a result of <code><a href="chat_tools.html">chat_tool()</a></code>, a tool
 in the format of the API, or a list of them.</p></dd>
+
+
+<dt id="arg-library">library<a class="anchor" aria-label="anchor" href="#arg-library"></a></dt>
+<dd><p>A library that the model can search, from <code><a href="libraries.html">library_create()</a></code>, or
+a list of them. Identifiers also work.</p></dd>
 
 
 <dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>

@@ -186,6 +186,20 @@
 <span><span class="fu"><a href="reference/conversations.html">conversation_delete</a></span><span class="op">(</span><span class="va">conv</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
+<h3 id="let-mistral-search-the-documents">Let Mistral search the documents<a class="anchor" aria-label="anchor" href="#let-mistral-search-the-documents"></a>
+</h3>
+<p>A library is a set of documents that Mistral stores and searches during a conversation. This part of the API is also in beta.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lib</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/libraries.html">library_create</a></span><span class="op">(</span><span class="st">"Annual reports"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/libraries.html">library_upload</a></span><span class="op">(</span><span class="va">lib</span>, <span class="st">"reports"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/libraries.html">library_wait</a></span><span class="op">(</span><span class="va">lib</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">conv</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/conversations.html">conversation_start</a></span><span class="op">(</span><span class="st">"Compare revenue across years"</span>, library <span class="op">=</span> <span class="va">lib</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/chat_results.html">chat_text</a></span><span class="op">(</span><span class="va">conv</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/libraries.html">library_delete</a></span><span class="op">(</span><span class="va">lib</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
 <h3 id="good-to-know">Good to know<a class="anchor" aria-label="anchor" href="#good-to-know"></a>
 </h3>
 <p><code>ocr_markdown(doc, page_markers = TRUE)</code> gives the same text as a string, for other packages such as <a href="https://ellmer.tidyverse.org" class="external-link">ellmer</a>.</p>
@@ -196,7 +210,7 @@
 <h2 id="previously-mistralai">Previously mistral.ai<a class="anchor" aria-label="anchor" href="#previously-mistralai"></a>
 </h2>
 <p>This package was called <code>mistral.ai</code> until December 2026. Its last version is still available:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"tadascience/gagnant@mistral.ai-final"</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>

@@ -187,6 +187,23 @@ conversation_history(conv)
 conversation_delete(conv)
 ```
 
+### Let Mistral search the documents
+
+A library is a set of documents that Mistral stores and searches during
+a conversation. This part of the API is also in beta.
+
+``` r
+
+lib <- library_create("Annual reports")
+library_upload(lib, "reports")
+library_wait(lib)
+
+conv <- conversation_start("Compare revenue across years", library = lib)
+chat_text(conv)
+
+library_delete(lib)
+```
+
 ### Good to know
 
 `ocr_markdown(doc, page_markers = TRUE)` gives the same text as a
