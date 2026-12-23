@@ -153,8 +153,10 @@ batch_delete(job)
   `id`, `result` and `error`. `result` is a list-column with the same
   objects as from
   [`chat_complete()`](http://mistral.tada.science/reference/chat_complete.md),
-  [`ocr()`](http://mistral.tada.science/reference/ocr.md) or
-  [`embeddings()`](http://mistral.tada.science/reference/embeddings.md),
+  [`ocr()`](http://mistral.tada.science/reference/ocr.md),
+  [`embeddings()`](http://mistral.tada.science/reference/embeddings.md)
+  or
+  [`transcribe()`](http://mistral.tada.science/reference/transcribe.md),
   and lists for other endpoints. When a request failed, `result` is
   `NULL` and `error` says why.
 

@@ -209,6 +209,17 @@ chat_sources(conv)
 library_delete(lib)
 ```
 
+### Transcribe a recording
+
+``` r
+
+interview <- transcribe("interview.mp3", diarize = TRUE)
+transcription_text(interview)
+transcription_segments(interview)
+```
+
+The segments are a tibble that says who spoke, and when.
+
 ### Send many requests for half the price
 
 A batch is processed when Mistral has time, usually within minutes. R

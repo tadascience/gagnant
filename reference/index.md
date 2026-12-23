@@ -53,6 +53,13 @@ Mistral stores and searches the documents. Experimental.
   [`ocr_save_images()`](http://mistral.tada.science/reference/ocr_results.md)
   : Work with the result of OCR
 
+## Audio
+
+- [`transcribe()`](http://mistral.tada.science/reference/transcribe.md)
+  [`transcription_text()`](http://mistral.tada.science/reference/transcribe.md)
+  [`transcription_segments()`](http://mistral.tada.science/reference/transcribe.md)
+  : Transcribe audio
+
 ## Batch
 
 Many requests, for half the price.

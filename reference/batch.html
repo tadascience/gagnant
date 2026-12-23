@@ -193,7 +193,8 @@ fields that the API returned. <code>batch_wait()</code> returns it invisibly, wi
 warning if the job did not succeed.</p></li>
 <li><p><code>batch_results()</code>: a tibble with one row per request, and the columns <code>id</code>,
 <code>result</code> and <code>error</code>. <code>result</code> is a list-column with the same objects as from
-<code><a href="chat_complete.html">chat_complete()</a></code>, <code><a href="ocr.html">ocr()</a></code> or <code><a href="embeddings.html">embeddings()</a></code>, and lists for other endpoints.
+<code><a href="chat_complete.html">chat_complete()</a></code>, <code><a href="ocr.html">ocr()</a></code>, <code><a href="embeddings.html">embeddings()</a></code> or <code><a href="transcribe.html">transcribe()</a></code>, and lists for
+other endpoints.
 When a request failed, <code>result</code> is <code>NULL</code> and <code>error</code> says why.</p></li>
 <li><p><code>batch_list()</code>: a tibble with one row per job. The <code>job</code> column holds the
 objects.</p></li>
