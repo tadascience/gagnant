@@ -1,27 +1,35 @@
-Package: mistral.ai
-Title: Interact with the 'Mistral.AI' Api
+Package: gagnant
+Title: Unofficial Client for the 'Mistral AI' API
 Version: 0.0.0.9000
 Authors@R: c(
     person("Romain", "François", email = "romain@tada.science", role = c("aut", "cre")),
     person("Felix", "Mil", email = "felix.mil.dev@gmail.com", role = "aut"),
-    person("James", "Wade", email = "github@jameshwade.com", role = "aut")
+    person("James", "Wade", email = "github@jameshwade.com", role = "aut"),
+    person("tada.science", role = "cph")
   )
-Description: Interact with the 'Mistral.AI' api.
+Description: An unofficial client for the 'Mistral AI' API
+    <https://docs.mistral.ai/api>. It is not affiliated with, nor endorsed
+    by, 'Mistral AI'.
 License: MIT + file LICENSE
-Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.1
-URL: http://mistral.tada.science/, https://github.com/tadascience/mistral.ai
-BugReports: https://github.com/tadascience/mistral.ai/issues
-Imports: 
+URL: https://github.com/tadascience/gagnant, http://mistral.tada.science/
+BugReports: https://github.com/tadascience/gagnant/issues
+Depends:
+    R (>= 4.1.0)
+Imports:
     cli,
     httr2,
-    purrr,
-    tibble,
-    stringr,
     jsonlite,
+    purrr,
     rlang,
-    slap
-Remotes: 
-    r-lib/httr2, 
+    slap,
+    stringr,
+    tibble
+Suggests:
+    testthat (>= 3.0.0),
+    withr
+Remotes:
     tadascience/slap
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2
