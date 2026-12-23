@@ -1,11 +1,25 @@
 # Package index
 
-## All functions
+## Documents
 
-- [`as_messages()`](http://mistral.tada.science/reference/as_messages.md)
-  : Convert object into a messages list
-- [`chat()`](http://mistral.tada.science/reference/chat.md)
-  [`stream()`](http://mistral.tada.science/reference/chat.md) : Chat
-  with the Mistral api
-- [`models()`](http://mistral.tada.science/reference/models.md) :
-  Retrieve all models available in the Mistral API
+- [`ocr()`](http://mistral.tada.science/reference/ocr.md) : Extract the
+  text of a document
+- [`ocr_markdown()`](http://mistral.tada.science/reference/ocr_results.md)
+  [`ocr_pages()`](http://mistral.tada.science/reference/ocr_results.md)
+  [`ocr_save_images()`](http://mistral.tada.science/reference/ocr_results.md)
+  : Work with the result of OCR
+
+## Files
+
+- [`file_upload()`](http://mistral.tada.science/reference/files.md)
+  [`file_list()`](http://mistral.tada.science/reference/files.md)
+  [`file_get()`](http://mistral.tada.science/reference/files.md)
+  [`file_download()`](http://mistral.tada.science/reference/files.md)
+  [`file_url()`](http://mistral.tada.science/reference/files.md)
+  [`file_delete()`](http://mistral.tada.science/reference/files.md) :
+  Files stored by Mistral
+
+## Models
+
+- [`models()`](http://mistral.tada.science/reference/models.md) : List
+  the available models

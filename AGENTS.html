@@ -43,13 +43,14 @@
 </div>
 <div class="section level2">
 <h2 id="conventions">Conventions<a class="anchor" aria-label="anchor" href="#conventions"></a></h2>
+<p>Read <code>CONTRIBUTING.md</code> before adding an endpoint.</p>
 <ul><li>
 <code>data-raw/openapi.yaml</code> is the reference for endpoints, fields and defaults. It is large: search it rather than reading it whole. Never edit it by hand.</li>
 <li>Tests run offline, without a key, with mocked responses. They cover success and API errors.</li>
-<li>Never call the real API from tests, examples or CI: it costs money and uploads files. Ask before calling it at all.</li>
+<li>Never call the real API from tests, examples or CI: it costs money and uploads files. <code>data-raw/live-api.R</code> is the only script that does. Ask before calling it at all.</li>
 <li>The key never appears in printed requests, errors, logs or test fixtures.</li>
-<li>Few dependencies: httr2 for HTTP. ellmer stays in Suggests.</li>
-<li>Functions have no <code>mistral_</code> prefix: they should read well as <code>gagnant::ocr()</code>.</li>
+<li>Few dependencies: httr2 for HTTP. The package does not depend on ellmer: results are plain R objects that work in any chat.</li>
+<li>Functions have no <code>mistral_</code> prefix: they should read well as <code><a href="reference/ocr.html">gagnant::ocr()</a></code>.</li>
 <li>API objects are plain lists with a light S3 class, and listings are tibbles. Keep fields that the package does not know.</li>
 <li>Functions that consume <code>...</code> collect it with <code>rlang::list2(...)</code>.</li>
 <li>Every exported function is documented, with an example that does not run without a key.</li>

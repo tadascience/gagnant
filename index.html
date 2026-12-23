@@ -58,8 +58,8 @@
 <!-- badges: start -->
 
 <p>gagnant is an <strong>unofficial</strong> R client for the <a href="https://docs.mistral.ai/api" class="external-link">Mistral AI API</a>. It is not affiliated with, nor endorsed by, Mistral AI.</p>
-<p>The goal is a complete way to use Mistral from R: documents, chat, conversations, agents, batch and audio, designed to work together. It stands on its own, and will also plug into <a href="https://ellmer.tidyverse.org" class="external-link">ellmer</a> chats.</p>
-<p><strong>The package is being rebuilt and is not ready for use.</strong> The <a href="https://github.com/tadascience/gagnant/milestones" class="external-link">milestones</a> show what is planned, starting with files and OCR.</p>
+<p>The goal is a complete way to use Mistral from R: documents, chat, conversations, agents, batch and audio, designed to work together. It stands on its own, and its results are plain R objects that work with other packages.</p>
+<p><strong>The package is in development.</strong> Files and OCR come first, and the <a href="https://github.com/tadascience/gagnant/milestones" class="external-link">milestones</a> show what is planned next.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -69,10 +69,43 @@
 <p>gagnant needs an API key from Mistral, in the <code>MISTRAL_API_KEY</code> environment variable.</p>
 </div>
 <div class="section level2">
+<h2 id="from-a-scanned-pdf-to-text-and-data">From a scanned PDF to text and data<a class="anchor" aria-label="anchor" href="#from-a-scanned-pdf-to-text-and-data"></a>
+</h2>
+<p><code><a href="reference/ocr.html">ocr()</a></code> reads a document: a file, or a URL as here with a paper from arXiv.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/tadascience/gagnant" class="external-link">gagnant</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">doc</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ocr.html">ocr</a></span><span class="op">(</span><span class="st">"https://arxiv.org/pdf/2201.04234"</span>, pages <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">doc</span></span>
+<span><span class="co">#&gt; &lt;gagnant_ocr&gt; https://arxiv.org/pdf/2201.04234</span></span>
+<span><span class="co">#&gt; 4 pages, 1 figure, 18,439 characters [mistral-ocr-latest]</span></span>
+<span><span class="co">#&gt; arXiv:2201.04234v3 [cs.LG] 15 Oct 2022 Published as a conference paper at ICLR …</span></span></code></pre></div>
+<p><code><a href="reference/ocr_results.html">ocr_pages()</a></code> turns the result into a tibble, with one row per page:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">pages</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ocr_results.html">ocr_pages</a></span><span class="op">(</span><span class="va">doc</span><span class="op">)</span></span>
+<span><span class="va">pages</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 10</span></span>
+<span><span class="co">#&gt;    page markdown       header footer width height   dpi images tables hyperlinks</span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt;          &lt;chr&gt;  &lt;chr&gt;  &lt;int&gt;  &lt;int&gt; &lt;int&gt; &lt;list&gt; &lt;list&gt; &lt;list&gt;</span></span>
+<span><span class="co">#&gt; 1     1 "arXiv:2201.0… &lt;NA&gt;   &lt;NA&gt;     791   1023    93 &lt;list&gt; &lt;list&gt; &lt;chr [6]&gt;</span></span>
+<span><span class="co">#&gt; 2     2 "Published as… &lt;NA&gt;   &lt;NA&gt;     791   1023    93 &lt;list&gt; &lt;list&gt; &lt;chr [0]&gt;</span></span>
+<span><span class="co">#&gt; 3     3 "Published as… &lt;NA&gt;   &lt;NA&gt;     791   1023    93 &lt;list&gt; &lt;list&gt; &lt;chr [0]&gt;</span></span>
+<span><span class="co">#&gt; 4     4 "Published as… &lt;NA&gt;   &lt;NA&gt;     791   1023    93 &lt;list&gt; &lt;list&gt; &lt;chr [0]&gt;</span></span>
+<span></span>
+<span><span class="co"># which pages mention a word?</span></span>
+<span><span class="va">pages</span><span class="op">$</span><span class="va">page</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"ImageNet"</span>, <span class="va">pages</span><span class="op">$</span><span class="va">markdown</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; [1] 1 3</span></span></code></pre></div>
+<p><code><a href="reference/ocr_results.html">ocr_markdown()</a></code> gives the whole document as one string. With markers around the pages, it is ready to send to any model, which can then say which page its answer comes from:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">text</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ocr_results.html">ocr_markdown</a></span><span class="op">(</span><span class="va">doc</span>, page_markers <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>For example, in an <a href="https://ellmer.tidyverse.org" class="external-link">ellmer</a> chat, this would be <code>chat$chat("What is the main finding? Cite the page.", text)</code>.</p>
+<p>A local file is uploaded to Mistral, then deleted from their servers once it has been processed, unless you ask to keep it.</p>
+</div>
+<div class="section level2">
 <h2 id="previously-mistralai">Previously mistral.ai<a class="anchor" aria-label="anchor" href="#previously-mistralai"></a>
 </h2>
 <p>This package was called <code>mistral.ai</code> until December 2026. Its last version is still available:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"tadascience/gagnant@mistral.ai-final"</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
@@ -92,6 +125,12 @@
 </ul>
 </div>
 
+<div class="community">
+<h2 data-toc-skip>Community</h2>
+<ul class="list-unstyled">
+<li><a href="CONTRIBUTING.html">Contributing guide</a></li>
+</ul>
+</div>
 
 <div class="citation">
 <h2 data-toc-skip>Citation</h2>

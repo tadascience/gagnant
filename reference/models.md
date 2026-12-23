@@ -1,32 +1,23 @@
-# Retrieve all models available in the Mistral API
+# List the available models
 
-Retrieve all models available in the Mistral API
+List the available models
 
 ## Usage
 
 ``` r
-models(error_call = caller_env())
+models()
 ```
-
-## Arguments
-
-- error_call:
-
-  The execution environment of a currently running function, e.g.
-  `caller_env()`. The function will be mentioned in error messages as
-  the source of the error. See the `call` argument of
-  [`abort()`](https://rlang.r-lib.org/reference/abort.html) for more
-  information.
 
 ## Value
 
-A character vector with the models available in the Mistral API
+A tibble with one row per model. The `model` column holds everything
+that the API returned about it, including fields without their own
+column.
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-  models()
-} # }
-
+if (FALSE) {
+models()
+}
 ```
