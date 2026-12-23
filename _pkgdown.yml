@@ -8,6 +8,8 @@ articles:
   navbar: ~
   contents:
   - articles/ask-documents
+  - articles/extract
+  - articles/batches
   - articles/tools
   - articles/your-data
   - articles/coverage
