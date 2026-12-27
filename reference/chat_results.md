@@ -57,9 +57,9 @@ chat_usage(x)
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 reply <- chat_complete("What is the capital of France?")
 chat_text(reply)
 chat_usage(reply)
-}
+} # }
 ```

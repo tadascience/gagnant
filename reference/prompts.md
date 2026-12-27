@@ -169,7 +169,7 @@ does not fill them: do it before you send the prompt, for example with
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 prompt <- prompt_create("support-reply", "Answer in {{language}}, in two sentences.")
 
 # a new version, that production uses
@@ -180,5 +180,5 @@ system <- gsub("{{language}}", "French", prompt$definition$content, fixed = TRUE
 chat_complete("Where is my order?", system = system)
 
 prompt_delete(prompt)
-}
+} # }
 ```

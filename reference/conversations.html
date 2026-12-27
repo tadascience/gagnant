@@ -3,6 +3,7 @@
 which it calls the Agents API, &quot;is about to be deprecated&quot;, without a date. Its
 replacement is only for Python. For code that has to last, use
 chat_complete().
+Experimental: Mistral also presents it as beta.
 With chat_complete(), each call sends everything that was said before. Here
 Mistral keeps the conversation, and each call only sends what is new.
 conversation_start() starts a conversation, and gets the first reply.
@@ -20,6 +21,7 @@ chat_usage(), chat_tool_calls() and chat_tool_results()."><meta property="og:des
 which it calls the Agents API, &quot;is about to be deprecated&quot;, without a date. Its
 replacement is only for Python. For code that has to last, use
 chat_complete().
+Experimental: Mistral also presents it as beta.
 With chat_complete(), each call sends everything that was said before. Here
 Mistral keeps the conversation, and each call only sends what is new.
 conversation_start() starts a conversation, and gets the first reply.
@@ -82,6 +84,7 @@ chat_usage(), chat_tool_calls() and chat_tool_results()."><meta property="og:ima
 which it calls the Agents API, "is about to be deprecated", without a date. Its
 replacement is only for Python. For code that has to last, use
 <code><a href="chat_complete.html">chat_complete()</a></code>.</p>
+<p><strong>Experimental</strong>: Mistral also presents it as beta.</p>
 <p>With <code><a href="chat_complete.html">chat_complete()</a></code>, each call sends everything that was said before. Here
 Mistral keeps the conversation, and each call only sends what is new.</p><ul><li><p><code>conversation_start()</code> starts a conversation, and gets the first reply.</p></li>
 <li><p><code>conversation_append()</code> continues it.</p></li>
@@ -267,7 +270,7 @@ documents, results of tools and replies. Delete it with
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">conv</span> <span class="op">&lt;-</span> <span class="fu">conversation_start</span><span class="op">(</span><span class="st">"Suggest a name for a sailing club in Marseille."</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">conv</span> <span class="op">&lt;-</span> <span class="fu">conversation_append</span><span class="op">(</span><span class="va">conv</span>, <span class="st">"Something shorter?"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="chat_results.html">chat_text</a></span><span class="op">(</span><span class="va">conv</span><span class="op">)</span></span></span>
@@ -278,7 +281,7 @@ documents, results of tools and replies. Delete it with
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">conversation_delete</span><span class="op">(</span><span class="va">conv</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">conversation_delete</span><span class="op">(</span><span class="va">other</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

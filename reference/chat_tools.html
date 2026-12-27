@@ -182,8 +182,7 @@ for each call, with the <code>id</code> from <code>chat_tool_calls()</code>:</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span></span></span>
-<span class="r-in"><span><span class="va">get_weather</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">city</span>, <span class="va">unit</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"celsius"</span>, <span class="st">"fahrenheit"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">get_weather</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">city</span>, <span class="va">unit</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"celsius"</span>, <span class="st">"fahrenheit"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span>  <span class="va">unit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.arg.html" class="external-link">match.arg</a></span><span class="op">(</span><span class="va">unit</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Heavy rain in"</span>, <span class="va">city</span>, <span class="st">"and 12 degrees"</span>, <span class="va">unit</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
@@ -194,6 +193,10 @@ for each call, with the <code>id</code> from <code>chat_tool_calls()</code>:</p>
 <span class="r-in"><span>  parameters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>city <span class="op">=</span> <span class="st">"Name of the city"</span>, unit <span class="op">=</span> <span class="st">"Unit of the temperature"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">weather</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;gagnant_tool&gt; get_weather(city, unit)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Current weather in a city</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> * city: string, required. Name of the city</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> * unit: one of "celsius", "fahrenheit". Unit of the temperature</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># the same, with a JSON schema</span></span></span>
 <span class="r-in"><span><span class="va">weather</span> <span class="op">&lt;-</span> <span class="fu">tool_function</span><span class="op">(</span></span></span>
@@ -209,13 +212,14 @@ for each call, with the <code>id</code> from <code>chat_tool_calls()</code>:</p>
 <span class="r-in"><span><span class="st">  })"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">reply</span> <span class="op">&lt;-</span> <span class="fu"><a href="chat_complete.html">chat_complete</a></span><span class="op">(</span><span class="st">"Do I need an umbrella in Lyon?"</span>, tools <span class="op">=</span> <span class="va">weather</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">chat_tool_calls</span><span class="op">(</span><span class="va">reply</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">reply</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">chat_tool_results</span><span class="op">(</span><span class="va">weather</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="chat_complete.html">chat_complete</a></span><span class="op">(</span>tools <span class="op">=</span> <span class="va">weather</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

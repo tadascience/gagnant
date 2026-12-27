@@ -46,7 +46,7 @@ page with
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 # the pages that are closest to a question
 pages <- ocr_pages(ocr("report.pdf"))
 x <- embeddings(pages$markdown)
@@ -56,5 +56,5 @@ cosine <- function(x, y) {
   tcrossprod(x, y) / tcrossprod(sqrt(rowSums(x^2)), sqrt(rowSums(y^2)))
 }
 pages$page[order(cosine(x, question), decreasing = TRUE)]
-}
+} # }
 ```

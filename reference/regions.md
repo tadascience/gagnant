@@ -51,12 +51,12 @@ documentation](https://docs.mistral.ai/inference/regional-inference).
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 Sys.setenv(MISTRAL_REGION = "eu")
 models()
 ocr("report.pdf")
 
 # the global address again
 Sys.unsetenv("MISTRAL_REGION")
-}
+} # }
 ```

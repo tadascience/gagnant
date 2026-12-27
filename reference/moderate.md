@@ -40,7 +40,7 @@ your own threshold.
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 scores <- moderate(c(
   weather = "Such a lovely day today.",
   contact = "Call Ada Lovelace on 555 0199."
@@ -48,5 +48,5 @@ scores <- moderate(c(
 scores[scores$flagged, ]
 
 moderate(chat_complete("How do I treat a cold?"))
-}
+} # }
 ```

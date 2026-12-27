@@ -308,7 +308,7 @@ execution has a `result`.
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 workflow_list()
 
 # start, and look later
@@ -324,5 +324,5 @@ schedule <- schedule_create(
 )
 schedule_pause(schedule, note = "Holidays")
 schedule_delete(schedule)
-}
+} # }
 ```

@@ -17,7 +17,7 @@ column.
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 models()
-}
+} # }
 ```

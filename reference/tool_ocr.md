@@ -105,7 +105,7 @@ runs the tools as soon as the model asks for them:
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 reports <- tool_ocr("reports")
 
 reply <- chat_complete("Which report mentions Lyon?", tools = reports)
@@ -115,5 +115,5 @@ chat_tool_calls(reply)
 reply <- reply |>
   chat_tool_results(reports) |>
   chat_complete(tools = reports)
-}
+} # }
 ```

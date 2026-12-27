@@ -106,7 +106,7 @@ file_delete(file)
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 file <- file_upload("report.pdf")
 ocr(file)
 file_url(file, expiry = 1)
@@ -115,5 +115,5 @@ file_delete(file)
 # delete the files uploaded for OCR
 uploaded <- file_list(purpose = "ocr")
 for (file in uploaded$file) file_delete(file)
-}
+} # }
 ```

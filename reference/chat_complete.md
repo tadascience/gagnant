@@ -141,7 +141,7 @@ then cannot be read. Let the tools run first, and give their results to
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 reply <- chat_complete("What is the capital of France?")
 reply
 chat_text(reply)
@@ -184,5 +184,5 @@ schema <- r"({
 })"
 reply <- doc |> chat_complete("Which people are mentioned?", schema = schema)
 chat_data(reply)$people
-}
+} # }
 ```

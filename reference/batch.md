@@ -181,7 +181,7 @@ results.
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 job <- batch_chat(
   c(lyon = "Describe Lyon.", nantes = "Describe Nantes."),
   system = "Answer in one sentence."
@@ -197,5 +197,5 @@ batch_wait(job)
 docs <- batch_results(job)
 ocr_markdown(docs$result[[1]])
 batch_delete(job)
-}
+} # }
 ```

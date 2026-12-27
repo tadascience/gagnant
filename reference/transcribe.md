@@ -95,7 +95,7 @@ transcription_segments(x)
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 talk <- transcribe("talk.mp3", language = "en", context_bias = c("tidyverse", "httr2"))
 transcription_text(talk)
 
@@ -105,5 +105,5 @@ transcription_segments(interview)
 
 # the text can be used in a chat
 chat_complete("Summarise this talk in three points.", user = transcription_text(talk))
-}
+} # }
 ```

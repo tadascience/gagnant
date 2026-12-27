@@ -148,7 +148,6 @@ message for each call, with the `id` from `chat_tool_calls()`:
 ## Examples
 
 ``` r
-if (FALSE) {
 get_weather <- function(city, unit = c("celsius", "fahrenheit")) {
   unit <- match.arg(unit)
   paste("Heavy rain in", city, "and 12 degrees", unit)
@@ -160,6 +159,10 @@ weather <- tool_function(
   parameters = list(city = "Name of the city", unit = "Unit of the temperature")
 )
 weather
+#> <gagnant_tool> get_weather(city, unit)
+#> Current weather in a city
+#> * city: string, required. Name of the city
+#> * unit: one of "celsius", "fahrenheit". Unit of the temperature
 
 # the same, with a JSON schema
 weather <- tool_function(
@@ -175,11 +178,12 @@ weather <- tool_function(
   })"
 )
 
+if (FALSE) { # \dontrun{
 reply <- chat_complete("Do I need an umbrella in Lyon?", tools = weather)
 chat_tool_calls(reply)
 
 reply |>
   chat_tool_results(weather) |>
   chat_complete(tools = weather)
-}
+} # }
 ```

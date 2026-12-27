@@ -131,12 +131,12 @@ They work as for
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 skill <- skill_create("review-r-code", list(
   description = "Use it to review R code.",
   body = "Check that each exported function has an example."
 ))
 skill_versions(skill)
 skill_delete(skill)
-}
+} # }
 ```

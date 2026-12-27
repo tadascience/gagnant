@@ -6,6 +6,8 @@ a date. Its replacement is only for Python. For code that has to last,
 use
 [`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md).
 
+**Experimental**: Mistral also presents it as beta.
+
 With
 [`chat_complete()`](https://tada.science/gagnant/reference/chat_complete.md),
 each call sends everything that was said before. Here Mistral keeps the
@@ -218,7 +220,7 @@ Tools that run at Mistral are given in the format of the API, such as
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 conv <- conversation_start("Suggest a name for a sailing club in Marseille.")
 conv <- conversation_append(conv, "Something shorter?")
 chat_text(conv)
@@ -229,5 +231,5 @@ other <- conversation_restart(conv, from = history$id[[2]], "In Occitan, please.
 
 conversation_delete(conv)
 conversation_delete(other)
-}
+} # }
 ```

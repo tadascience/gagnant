@@ -156,7 +156,7 @@ such as `list(type = "range", field = "year", gte = 2014)`.
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 files <- list.files("penguins", full.names = TRUE)
 docs <- lapply(files, ocr)
 
@@ -173,5 +173,5 @@ chat_complete(
 )
 
 index_delete(index)
-}
+} # }
 ```

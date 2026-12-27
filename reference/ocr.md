@@ -134,7 +134,7 @@ to use the result in a chat.
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # \dontrun{
 doc <- ocr("report.pdf")
 doc
 ocr_pages(doc)
@@ -147,5 +147,5 @@ file <- file_upload("report.pdf")
 ocr(file, pages = 1)
 ocr(file, pages = 2)
 file_delete(file)
-}
+} # }
 ```
