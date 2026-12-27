@@ -105,7 +105,7 @@ cannot be read. Let the tools run first, and give their results to
 }
 
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 reply <- chat_complete("What is the capital of France?")
 reply
 chat_text(reply)
@@ -148,5 +148,5 @@ schema <- r"({
 })"
 reply <- doc |> chat_complete("Which people are mentioned?", schema = schema)
 chat_data(reply)$people
-\dontshow{\}) # examplesIf}
+}
 }

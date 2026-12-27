@@ -14,7 +14,7 @@ that the API returned about it, including fields without their own column.
 List the available models
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 models()
-\dontshow{\}) # examplesIf}
+}
 }

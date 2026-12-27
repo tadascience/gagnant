@@ -58,7 +58,8 @@
 #' * `prompt_delete()`: `NULL`, invisibly.
 #'
 #' @name prompts
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' prompt <- prompt_create("support-reply", "Answer in {{language}}, in two sentences.")
 #'
 #' # a new version, that production uses
@@ -69,6 +70,7 @@
 #' chat_complete("Where is my order?", system = system)
 #'
 #' prompt_delete(prompt)
+#' }
 NULL
 
 #' @rdname prompts

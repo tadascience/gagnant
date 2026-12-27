@@ -52,7 +52,8 @@
 #'   the `index` of a page counts from 0.
 #' @seealso [ocr_markdown()] to use the result in a chat.
 #' @export
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' doc <- ocr("report.pdf")
 #' doc
 #' ocr_pages(doc)
@@ -65,6 +66,7 @@
 #' ocr(file, pages = 1)
 #' ocr(file, pages = 2)
 #' file_delete(file)
+#' }
 ocr <- function(document,
                 ...,
                 model = "mistral-ocr-latest",

@@ -70,7 +70,8 @@
 #' * `library_delete()` and `library_remove()`: `NULL`, invisibly.
 #'
 #' @name libraries
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' lib <- library_create("Annual reports")
 #' library_upload(lib, "reports")
 #' library_wait(lib)
@@ -83,6 +84,7 @@
 #' library_text(docs$document[[1]])
 #'
 #' library_delete(lib)
+#' }
 NULL
 
 #' @rdname libraries

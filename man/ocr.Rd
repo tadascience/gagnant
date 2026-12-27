@@ -92,7 +92,7 @@ A URL is treated as an image when its path ends with the extension of one.
 }
 
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 doc <- ocr("report.pdf")
 doc
 ocr_pages(doc)
@@ -105,7 +105,7 @@ file <- file_upload("report.pdf")
 ocr(file, pages = 1)
 ocr(file, pages = 2)
 file_delete(file)
-\dontshow{\}) # examplesIf}
+}
 }
 \seealso{
 \code{\link[=ocr_markdown]{ocr_markdown()}} to use the result in a chat.

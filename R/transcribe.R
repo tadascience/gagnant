@@ -34,7 +34,8 @@
 #'   `timestamps` or `diarize`.
 #'
 #' @export
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' talk <- transcribe("talk.mp3", language = "en", context_bias = c("tidyverse", "httr2"))
 #' transcription_text(talk)
 #'
@@ -44,6 +45,7 @@
 #'
 #' # the text can be used in a chat
 #' chat_complete("Summarise this talk in three points.", user = transcription_text(talk))
+#' }
 transcribe <- function(audio,
                        ...,
                        model = "voxtral-mini-transcribe-3",

@@ -99,7 +99,8 @@
 #'   invisibly.
 #'
 #' @name workflows
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' workflow_list()
 #'
 #' # start, and look later
@@ -115,6 +116,7 @@
 #' )
 #' schedule_pause(schedule, note = "Holidays")
 #' schedule_delete(schedule)
+#' }
 NULL
 
 #' @rdname workflows

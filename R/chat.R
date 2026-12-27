@@ -73,7 +73,8 @@
 #'   returned. Use [chat_text()], [chat_data()] and [chat_usage()] to work with
 #'   it.
 #' @export
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' reply <- chat_complete("What is the capital of France?")
 #' reply
 #' chat_text(reply)
@@ -116,6 +117,7 @@
 #' })"
 #' reply <- doc |> chat_complete("Which people are mentioned?", schema = schema)
 #' chat_data(reply)$people
+#' }
 chat_complete <- function(...,
                           system = NULL,
                           schema = NULL,
@@ -470,10 +472,12 @@ text_chunk <- function(text) {
 #'   `prompt_tokens`, `completion_tokens`, `connector_tokens` and `total_tokens`.
 #'   `connector_tokens` are those of the tools that run at Mistral.
 #' @name chat_results
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' reply <- chat_complete("What is the capital of France?")
 #' chat_text(reply)
 #' chat_usage(reply)
+#' }
 NULL
 
 #' @rdname chat_results

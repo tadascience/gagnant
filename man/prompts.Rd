@@ -131,7 +131,7 @@ them: do it before you send the prompt, for example with \code{\link[=gsub]{gsub
 }
 
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 prompt <- prompt_create("support-reply", "Answer in {{language}}, in two sentences.")
 
 # a new version, that production uses
@@ -142,5 +142,5 @@ system <- gsub("{{language}}", "French", prompt$definition$content, fixed = TRUE
 chat_complete("Where is my order?", system = system)
 
 prompt_delete(prompt)
-\dontshow{\}) # examplesIf}
+}
 }

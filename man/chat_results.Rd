@@ -49,9 +49,9 @@ when a tool that runs at Mistral found them, such as the search of a library.
 }
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 reply <- chat_complete("What is the capital of France?")
 chat_text(reply)
 chat_usage(reply)
-\dontshow{\}) # examplesIf}
+}
 }

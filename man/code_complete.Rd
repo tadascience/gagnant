@@ -47,12 +47,12 @@ A \code{gagnant_chat} object, as from \code{\link[=chat_complete]{chat_complete(
 and \code{suffix}. To ask for code in words, use \code{\link[=chat_complete]{chat_complete()}}.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 code <- code_complete(
   "celsius <- function(fahrenheit) {\n",
   suffix = "\n}\ncelsius(212)",
   max_tokens = 50
 )
 chat_text(code)
-\dontshow{\}) # examplesIf}
+}
 }

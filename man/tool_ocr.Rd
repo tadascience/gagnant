@@ -89,7 +89,7 @@ chat$register_tool(ellmer::tool(
 }
 
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 reports <- tool_ocr("reports")
 
 reply <- chat_complete("Which report mentions Lyon?", tools = reports)
@@ -99,5 +99,5 @@ chat_tool_calls(reply)
 reply <- reply |>
   chat_tool_results(reports) |>
   chat_complete(tools = reports)
-\dontshow{\}) # examplesIf}
+}
 }

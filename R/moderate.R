@@ -16,7 +16,8 @@
 #'   its position.
 #'
 #' @export
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' scores <- moderate(c(
 #'   weather = "Such a lovely day today.",
 #'   contact = "Call Ada Lovelace on 555 0199."
@@ -24,6 +25,7 @@
 #' scores[scores$flagged, ]
 #'
 #' moderate(chat_complete("How do I treat a cold?"))
+#' }
 moderate <- function(x, ..., model = "mistral-moderation-2603") {
   check_dots_empty()
   check_string(model)

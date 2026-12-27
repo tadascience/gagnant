@@ -125,7 +125,6 @@ for each call, with the \code{id} from \code{chat_tool_calls()}:
 }
 
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
 get_weather <- function(city, unit = c("celsius", "fahrenheit")) {
   unit <- match.arg(unit)
   paste("Heavy rain in", city, "and 12 degrees", unit)
@@ -152,11 +151,12 @@ weather <- tool_function(
   })"
 )
 
+\dontrun{
 reply <- chat_complete("Do I need an umbrella in Lyon?", tools = weather)
 chat_tool_calls(reply)
 
 reply |>
   chat_tool_results(weather) |>
   chat_complete(tools = weather)
-\dontshow{\}) # examplesIf}
+}
 }

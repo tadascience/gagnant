@@ -150,13 +150,13 @@ render_help <- function(group, functions) {
       paste0("* ", code(x), ": a tibble. The `", sub("^gagnant_", "", functions[[x[[1]]]]$class), "` column holds the objects.")
     })),
     if (length(is("silent"))) paste0("* ", code(is("silent")), ": `NULL`, invisibly."),
-    "", paste("@name", group$file), "@examplesIf FALSE"
+    "", paste("@name", group$file), "@examples", "\\dontrun{"
   )
   wrapped <- unlist(lapply(lines, function(line) {
     if (nchar(line) <= 82) return(line)
     strwrap(line, 82, exdent = if (grepl("^(@|\\*)", line)) 2 else 0)
   }))
-  sub(" +$", "", paste("#'", c(wrapped, strsplit(trimws(group$examples), "\n")[[1]])))
+  sub(" +$", "", paste("#'", c(wrapped, strsplit(trimws(group$examples), "\n")[[1]], "}")))
 }
 
 # Code -------------------------------------------------------------------------

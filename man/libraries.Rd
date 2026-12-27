@@ -121,7 +121,7 @@ uploaded.
 }
 
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 lib <- library_create("Annual reports")
 library_upload(lib, "reports")
 library_wait(lib)
@@ -134,5 +134,5 @@ docs <- library_documents(lib)
 library_text(docs$document[[1]])
 
 library_delete(lib)
-\dontshow{\}) # examplesIf}
+}
 }
