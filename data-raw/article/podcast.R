@@ -1,5 +1,5 @@
 # The answers of vignettes/articles/podcast.Rmd. Run by hand: it costs money (about 13
-# cents for each transcription of 34 minutes), sends the recording to Mistral, and needs
+# cents for each of the two transcriptions of 34 minutes), sends the recording to Mistral, and needs
 # MISTRAL_API_KEY and ffmpeg.
 #
 # Usage: Rscript data-raw/article/podcast.R <folder with episode.mp3 and transcript.html> <results folder>
@@ -70,7 +70,7 @@ terms <- c(
   "rOpenSci", "Sharon Machlis", "btw", "Claude Code"
 )
 
-talk <- step("transcript", if (dry) {
+get_transcript <- function(terms) if (dry) {
   new_transcription(list(
     text = paste(published$text, collapse = " "),
     segments = Map(
@@ -84,7 +84,8 @@ talk <- step("transcript", if (dry) {
     model = "voxtral-mini-transcribe-3-1", language = "en",
     speaker_references = voices, context_bias = terms
   )
-})
+}
+talk <- step("transcript", get_transcript(terms))
 segments <- transcription_segments(talk$value)
 
 # The notes ----------------------------------------------------------------
@@ -230,3 +231,19 @@ print(data.frame(
 utils::write.csv(segments, file.path(out, "podcast-segments.csv"), row.names = FALSE)
 utils::write.csv(packages, file.path(out, "podcast-packages-first.csv"), row.names = FALSE)
 utils::write.csv(again, file.path(out, "podcast-packages.csv"), row.names = FALSE)
+
+# The second transcription --------------------------------------------------
+
+# The same, with the names that the first one got wrong. They were chosen after reading it.
+more_terms <- c("Martin Maechler", "Peter Dalgaard", "Ross Ihaka", "bslib", "golem")
+talk_2 <- step("transcript-2", get_transcript(c(terms, more_terms)))
+segments_2 <- transcription_segments(talk_2$value)
+utils::write.csv(segments_2, file.path(out, "podcast-segments-2.csv"), row.names = FALSE)
+
+cat("\nNames: number of times in the first and in the second transcript\n")
+print(data.frame(
+  term = c(terms, more_terms),
+  first = vapply(c(terms, more_terms), count, 1L, text = paste(segments$text, collapse = " ")),
+  second = vapply(c(terms, more_terms), count, 1L, text = paste(segments_2$text, collapse = " ")),
+  row.names = NULL
+))
