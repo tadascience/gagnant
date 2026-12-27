@@ -178,7 +178,7 @@ Checks on the rows say nothing about the rows that are not there. For that, we r
 | Start | In the transcript | Package |
 |---|---|---|
 | 21:56 | "if I'm building a shiny app" | shiny |
-| 21:56 | "the golden framework" | golem, probably |
+| 21:56 | "the golden framework" | golem |
 | 22:10 | "BS live for the UI" | bslib |
 | 24:22 | "I want to stay in the tidyverse" | tidyverse |
 
