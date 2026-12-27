@@ -58,12 +58,33 @@ Only documents inside `dir`: PDF, Office and OpenDocument files, images,
 and text files with the extension `txt`, `md` or `csv`. Hidden files are
 left out, and so are symbolic links that lead outside of `dir`.
 
+## Help the model choose
+
+The model chooses from the names of the files, and nothing else: a name
+such as `emperor-penguin-1888.pdf` says more than `sclater-1888.pdf`. It
+may also answer without looking, so say that there are documents, in the
+prompt or in `system`:
+
+    chat_complete(
+      "How heavy was the largest emperor penguin?",
+      system = "Answer from the documents. Use the tool to find and read them.",
+      tools = tool_ocr("penguins")
+    )
+
+After each document, the tool tells the model to read another one if the
+answer is not there, as long as there are some that it has not read. It
+can still choose the wrong one, or stop too early:
+[`chat_tool_calls()`](https://tada.science/gagnant/reference/chat_tools.md)
+shows what it reads. When you know which document has the answer, use
+[`ocr()`](https://tada.science/gagnant/reference/ocr.md) instead.
+
 ## Cost
 
 Each document is processed once, with all its pages, the first time that
 the model reads it. The result is kept in memory by the tool: keep using
 the same one, rather than calling `tool_ocr()` again. A file that has
-changed is processed again.
+changed is processed again. When the answer is in none of the documents,
+the model may read all of them.
 
 ## With ellmer
 
