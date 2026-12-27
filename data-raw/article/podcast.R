@@ -137,9 +137,44 @@ notes <- step("notes", if (dry) {
     )
   ))
 } else {
-  reply <- chat_complete(paste(lines, collapse = "\n"), question, schema = schema, temperature = 0)
+  reply <- chat_complete(question, user = paste(lines, collapse = "\n"), schema = schema, temperature = 0)
   saveRDS(reply, file.path(out, "raw-notes.rds"))
   list(data = chat_data(reply), usage = chat_usage(reply))
+})
+
+# The first answer had 12 rows, 11 of them about R itself. So ask again, for packages only,
+# and say what to do with names that the transcript spells wrong.
+package_schema <- r"({
+  "type": "object",
+  "properties": {
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "heard": {"type": "string", "description": "The name, exactly as it is in the transcript"},
+          "package": {"type": ["string", "null"], "description": "The name of the package on CRAN, or null if you are not sure"},
+          "quote": {"type": "string", "description": "The sentence with the name, copied exactly from the transcript"}
+        },
+        "required": ["heard", "package", "quote"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["packages"],
+  "additionalProperties": false
+})"
+package_question <- paste(
+  "This is the transcript of a podcast about R. Which add-on packages for R do the speakers name?",
+  "Give one row for each package. R itself, Python packages, companies, projects and AI tools are not R packages.",
+  "The transcript was made by a machine, so the name of a package can be spelled wrong, or as ordinary words."
+)
+again <- step("packages", if (dry) {
+  list(data = tibble(heard = "BTW", package = "btw", quote = "this BTW package really lets your coding agent access"))
+} else {
+  reply <- chat_complete(package_question, user = paste(lines, collapse = "\n"), schema = package_schema, temperature = 0)
+  saveRDS(reply, file.path(out, "raw-packages.rds"))
+  list(data = chat_data(reply)$packages, usage = chat_usage(reply))
 })
 
 # The checks ---------------------------------------------------------------
@@ -160,6 +195,13 @@ row <- vapply(packages$quote, find_quote, 1L, segments = segments, USE.NAMES = F
 packages$found_at <- ifelse(is.na(row), NA, clock(segments$start[row]))
 packages$found_speaker <- segments$speaker[row]
 
+again <- again$value$data
+row <- vapply(again$quote, find_quote, 1L, segments = segments, USE.NAMES = FALSE)
+again$start <- ifelse(is.na(row), NA, clock(segments$start[row]))
+again$speaker <- segments$speaker[row]
+# the name must be in its quote
+again$in_quote <- mapply(function(name, quote) grepl(simplify(name), simplify(quote), fixed = TRUE), again$heard, again$quote)
+
 # Who speaks, each second, in the two transcripts. The published one has no end times,
 # so only the seconds that a segment of ours covers are compared.
 seconds <- unlist(Map(
@@ -174,6 +216,8 @@ cat("\nSpeakers, in seconds (ours in rows, published in columns)\n")
 print(table(ours, theirs, useNA = "ifany"))
 cat("\nTopics\n"); print(as.data.frame(notes$value$data$topics), right = FALSE)
 cat("\nPackages\n"); print(as.data.frame(packages), right = FALSE)
+cat("\nPackages, second question\n"); print(as.data.frame(again), right = FALSE)
+cat("\nSeconds where the speakers differ:", clock(seconds[ours != theirs]), "\n")
 cat("\nNames: number of times in ours and in the published transcript\n")
 count <- function(term, text) lengths(regmatches(text, gregexpr(term, text, fixed = TRUE)))
 print(data.frame(
@@ -184,4 +228,5 @@ print(data.frame(
 ))
 
 utils::write.csv(segments, file.path(out, "podcast-segments.csv"), row.names = FALSE)
-utils::write.csv(packages, file.path(out, "podcast-packages.csv"), row.names = FALSE)
+utils::write.csv(packages, file.path(out, "podcast-packages-first.csv"), row.names = FALSE)
+utils::write.csv(again, file.path(out, "podcast-packages.csv"), row.names = FALSE)
