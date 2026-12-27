@@ -18,11 +18,31 @@
 #' text files with the extension `txt`, `md` or `csv`. Hidden files are left out,
 #' and so are symbolic links that lead outside of `dir`.
 #'
+#' @section Help the model choose:
+#' The model chooses from the names of the files, and nothing else: a name such as
+#' `emperor-penguin-1888.pdf` says more than `sclater-1888.pdf`. It may also
+#' answer without looking, so say that there are documents, in the prompt or in
+#' `system`:
+#'
+#' ```r
+#' chat_complete(
+#'   "How heavy was the largest emperor penguin?",
+#'   system = "Answer from the documents. Use the tool to find and read them.",
+#'   tools = tool_ocr("penguins")
+#' )
+#' ```
+#'
+#' After each document, the tool tells the model to read another one if the
+#' answer is not there, as long as there are some that it has not read. It can
+#' still choose the wrong one, or stop too early: [chat_tool_calls()] shows what
+#' it reads. When you know which document has the answer, use [ocr()] instead.
+#'
 #' @section Cost:
 #' Each document is processed once, with all its pages, the first time that the
 #' model reads it. The result is kept in memory by the tool: keep using the same
 #' one, rather than calling `tool_ocr()` again. A file that has changed is
-#' processed again.
+#' processed again. When the answer is in none of the documents, the model may
+#' read all of them.
 #'
 #' @section With ellmer:
 #' The tool is an R function, with the arguments `path` and `pages`. ellmer runs
@@ -76,6 +96,7 @@ tool_ocr <- function(dir, ..., max_pages = 20) {
   # a later change of the working directory must not change the folder
   dir <- real_path(dir)
   cache <- new.env(parent = emptyenv())
+  already_read <- character()
 
   read_document <- function(path = NULL, pages = NULL) {
     documents <- list_documents(dir)
@@ -89,7 +110,14 @@ tool_ocr <- function(dir, ..., max_pages = 20) {
       cache[[key]] <- do.call(ocr, c(list(file), options), quote = TRUE)
     }
     source <- names(documents)[match(file, documents)]
-    document_pages(cache[[key]], source, pages, max_pages)
+    text <- document_pages(cache[[key]], source, pages, max_pages)
+
+    # models tend to stop after one document, even when it is not the right one
+    already_read <<- union(already_read, file)
+    if (!all(documents %in% already_read)) {
+      text <- paste0(text, "\n\nIf the answer is not in this document, read another one.")
+    }
+    text
   }
 
   tool_function(

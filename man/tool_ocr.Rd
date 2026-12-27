@@ -41,12 +41,33 @@ text files with the extension \code{txt}, \code{md} or \code{csv}. Hidden files 
 and so are symbolic links that lead outside of \code{dir}.
 }
 
+\section{Help the model choose}{
+
+The model chooses from the names of the files, and nothing else: a name such as
+\verb{emperor-penguin-1888.pdf} says more than \verb{sclater-1888.pdf}. It may also
+answer without looking, so say that there are documents, in the prompt or in
+\code{system}:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{chat_complete(
+  "How heavy was the largest emperor penguin?",
+  system = "Answer from the documents. Use the tool to find and read them.",
+  tools = tool_ocr("penguins")
+)
+}\if{html}{\out{</div>}}
+
+After each document, the tool tells the model to read another one if the
+answer is not there, as long as there are some that it has not read. It can
+still choose the wrong one, or stop too early: \code{\link[=chat_tool_calls]{chat_tool_calls()}} shows what
+it reads. When you know which document has the answer, use \code{\link[=ocr]{ocr()}} instead.
+}
+
 \section{Cost}{
 
 Each document is processed once, with all its pages, the first time that the
 model reads it. The result is kept in memory by the tool: keep using the same
 one, rather than calling \code{tool_ocr()} again. A file that has changed is
-processed again.
+processed again. When the answer is in none of the documents, the model may
+read all of them.
 }
 
 \section{With ellmer}{
