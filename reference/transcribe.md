@@ -104,6 +104,6 @@ interview <- transcribe("interview.wav", diarize = TRUE)
 transcription_segments(interview)
 
 # the text can be used in a chat
-chat_complete(transcription_text(talk), "Summarise this talk in three points.")
+chat_complete("Summarise this talk in three points.", user = transcription_text(talk))
 }
 ```
