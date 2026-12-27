@@ -87,9 +87,10 @@ in three places, where one person starts to speak just after the other.
 | Martin Mochskler | Martin Moxkler | no |
 | BS live | BSLIB | no |
 
-So hints help, but they are only hints: rOpenSci was one of them. The
-last two names should be Martin Maechler and bslib. We did not run it
-without hints, so we cannot say which names they fixed.
+The last two names should be Martin Maechler and bslib. Hints are only
+hints: rOpenSci was one of them. We did not run it without any, so we
+cannot say which of these names they fixed. [A second
+transcription](#give-the-names-that-were-wrong) says more.
 
 ## Ask for notes
 
@@ -216,14 +217,45 @@ that, we read the transcript:
 | 22:10 | “BS live for the UI”              | bslib     |
 | 24:22 | “I want to stay in the tidyverse” | tidyverse |
 
-Two of these are errors of the transcript that the notes inherit. A
-second transcription, with the names of these packages in
-`context_bias`, may find them.
+Two of these are errors of the transcript that the notes inherit: golem
+and bslib.
+
+## Give the names that were wrong
+
+Now that we know which names are wrong, they can be hints too. We made a
+second transcription, with the same hints and five more:
+
+``` r
+
+more <- c("Martin Maechler", "Peter Dalgaard", "Ross Ihaka", "bslib", "golem")
+```
+
+All five are now right:
+
+| Start | First transcript     | Second transcript   |
+|-------|----------------------|---------------------|
+| 03:04 | Martin Mochskler     | Martin Maechler     |
+| 03:04 | Peter Delgard        | Peter Dalgaard      |
+| 04:04 | Ross Ahaka           | Ross Ihaka          |
+| 21:56 | the golden framework | the golem framework |
+| 22:10 | BS live              | bslib               |
+| 03:04 | Kurt Hornik          | Kurt Hornick        |
+
+The last row is the other way around: Kurt Hornik was right, was not in
+the hints, and is now wrong. rOpenSci is still not right. Otherwise,
+only a few words such as “you know” differ, out of 5,600, and the
+speakers are the same.
+
+This is one run, about names that we had already seen: it does not
+measure how well hints work. But a second transcription costs as much as
+the first, so give all the names that you know from the start, such as
+the people and the packages of the show notes and of the pages they link
+to.
 
 ## For your recordings
 
 - **Keep the three steps apart:** the transcript, the notes, the checks.
-  The transcript is the expensive one, and only has to be made once.
+  The transcript is the expensive one: save it.
 - **Ask one thing at a time.** The question that asked for less gave
   more.
 - **Let R do what R can do,** such as finding when something was said,
