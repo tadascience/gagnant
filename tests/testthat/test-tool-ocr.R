@@ -29,6 +29,30 @@ test_that("a document is uploaded, read, and processed once", {
   expect_match(second, "This is 1 of 2 pages")
 })
 
+test_that("the model is told to read another document while there are some left", {
+  local_api(
+    json(file_body()), json(ocr_body()), json(list(deleted = TRUE)),
+    json(file_body()), json(ocr_body()), json(list(deleted = TRUE))
+  )
+  read <- tool_ocr(local_reports(), max_pages = 1)
+  hint <- "If the answer is not in this document, read another one."
+
+  first <- read("a.pdf")
+  expect_match(first, "This is 1 of 2 pages.*\n\nIf the answer")
+  expect_match(read("a.pdf", pages = 2), hint, fixed = TRUE)
+  expect_no_match(read("2025/b.PDF"), hint, fixed = TRUE)
+  expect_no_match(read("a.pdf"), hint, fixed = TRUE)
+})
+
+test_that("a document alone in its folder has no such hint", {
+  local_api(json(file_body()), json(ocr_body()), json(list(deleted = TRUE)))
+  dir <- withr::local_tempdir()
+  writeLines("a", file.path(dir, "a.pdf"))
+  text <- tool_ocr(dir)("a.pdf")
+  expect_match(text, "First page")
+  expect_no_match(text, "read another one")
+})
+
 test_that("a file that changed is processed again", {
   log <- local_api(
     json(file_body()), json(ocr_body()), json(list(deleted = TRUE)),
