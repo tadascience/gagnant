@@ -30,7 +30,8 @@
 #'   fields that the API returned.
 #'
 #' @export
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' voices(language = "en")
 #' speak("Your order shipped this morning.", "order.mp3", voice = "gb_jane_neutral")
 #'
@@ -38,6 +39,7 @@
 #' doc <- ocr("report.pdf")
 #' summary <- chat_complete(doc, "Summarise this report in three sentences.")
 #' speak(chat_text(summary), "summary.mp3", voice = "gb_jane_neutral")
+#' }
 speak <- function(text,
                   path,
                   voice,

@@ -33,7 +33,8 @@
 #'   invisibly.
 #'
 #' @name ocr_results
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' doc <- ocr("report.pdf", include_image_base64 = TRUE)
 #' writeLines(ocr_markdown(doc), "report.md")
 #' ocr_pages(doc)
@@ -42,6 +43,7 @@
 #'
 #' # text to send to a model, for example with the chat() method of an ellmer chat
 #' text <- ocr_markdown(doc, page_markers = TRUE)
+#' }
 NULL
 
 #' @rdname ocr_results

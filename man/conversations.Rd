@@ -118,6 +118,8 @@ which it calls the Agents API, "is about to be deprecated", without a date. Its
 replacement is only for Python. For code that has to last, use
 \code{\link[=chat_complete]{chat_complete()}}.
 
+\strong{Experimental}: Mistral also presents it as beta.
+
 With \code{\link[=chat_complete]{chat_complete()}}, each call sends everything that was said before. Here
 Mistral keeps the conversation, and each call only sends what is new.
 \itemize{
@@ -171,7 +173,7 @@ Tools that run at Mistral are given in the format of the API, such as
 }
 
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 conv <- conversation_start("Suggest a name for a sailing club in Marseille.")
 conv <- conversation_append(conv, "Something shorter?")
 chat_text(conv)
@@ -182,5 +184,5 @@ other <- conversation_restart(conv, from = history$id[[2]], "In Occitan, please.
 
 conversation_delete(conv)
 conversation_delete(other)
-\dontshow{\}) # examplesIf}
+}
 }

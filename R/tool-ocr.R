@@ -69,7 +69,8 @@
 #'
 #' @return A tool, as from [tool_function()], named `read_document`.
 #' @export
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' reports <- tool_ocr("reports")
 #'
 #' reply <- chat_complete("Which report mentions Lyon?", tools = reports)
@@ -79,6 +80,7 @@
 #' reply <- reply |>
 #'   chat_tool_results(reports) |>
 #'   chat_complete(tools = reports)
+#' }
 tool_ocr <- function(dir, ..., max_pages = 20) {
   check_string(dir)
   if (!dir.exists(dir)) {

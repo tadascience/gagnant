@@ -14,13 +14,15 @@
 #'   [chat_text()].
 #'
 #' @export
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' code <- code_complete(
 #'   "celsius <- function(fahrenheit) {\n",
 #'   suffix = "\n}\ncelsius(212)",
 #'   max_tokens = 50
 #' )
 #' chat_text(code)
+#' }
 code_complete <- function(prompt,
                           suffix = NULL,
                           ...,

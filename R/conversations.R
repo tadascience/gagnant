@@ -6,6 +6,8 @@
 #' replacement is only for Python. For code that has to last, use
 #' [chat_complete()].
 #'
+#' **Experimental**: Mistral also presents it as beta.
+#'
 #' With [chat_complete()], each call sends everything that was said before. Here
 #' Mistral keeps the conversation, and each call only sends what is new.
 #'
@@ -86,7 +88,8 @@
 #' * `conversation_delete()`: `NULL`, invisibly.
 #'
 #' @name conversations
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' conv <- conversation_start("Suggest a name for a sailing club in Marseille.")
 #' conv <- conversation_append(conv, "Something shorter?")
 #' chat_text(conv)
@@ -97,6 +100,7 @@
 #'
 #' conversation_delete(conv)
 #' conversation_delete(other)
+#' }
 NULL
 
 #' @rdname conversations

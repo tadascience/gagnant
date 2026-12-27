@@ -60,7 +60,8 @@
 #' * `index_remove()` and `index_delete()`: `NULL`, invisibly.
 #'
 #' @name search_index
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' files <- list.files("penguins", full.names = TRUE)
 #' docs <- lapply(files, ocr)
 #'
@@ -77,6 +78,7 @@
 #' )
 #'
 #' index_delete(index)
+#' }
 NULL
 
 #' @rdname search_index

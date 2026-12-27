@@ -238,7 +238,7 @@ has ended, it is \code{"COMPLETED"}, \code{"FAILED"}, \code{"CANCELED"}, \code{"
 }
 
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 workflow_list()
 
 # start, and look later
@@ -254,5 +254,5 @@ schedule <- schedule_create(
 )
 schedule_pause(schedule, note = "Holidays")
 schedule_delete(schedule)
-\dontshow{\}) # examplesIf}
+}
 }

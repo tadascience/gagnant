@@ -32,7 +32,7 @@ them fails, there is no result. A single text that is too long for the model is
 an error of the API: split it first, for example by page with \code{\link[=ocr_pages]{ocr_pages()}}.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 # the pages that are closest to a question
 pages <- ocr_pages(ocr("report.pdf"))
 x <- embeddings(pages$markdown)
@@ -42,5 +42,5 @@ cosine <- function(x, y) {
   tcrossprod(x, y) / tcrossprod(sqrt(rowSums(x^2)), sqrt(rowSums(y^2)))
 }
 pages$page[order(cosine(x, question), decreasing = TRUE)]
-\dontshow{\}) # examplesIf}
+}
 }

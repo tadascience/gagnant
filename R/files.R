@@ -40,7 +40,8 @@
 #' * `file_delete()`: `NULL`, invisibly.
 #'
 #' @name files
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' file <- file_upload("report.pdf")
 #' ocr(file)
 #' file_url(file, expiry = 1)
@@ -49,6 +50,7 @@
 #' # delete the files uploaded for OCR
 #' uploaded <- file_list(purpose = "ocr")
 #' for (file in uploaded$file) file_delete(file)
+#' }
 NULL
 
 #' @rdname files

@@ -28,7 +28,7 @@ The scores come from a model, which can be wrong. \code{flagged} is the decision
 Mistral: for a stricter or a looser one, compare \code{score} to your own threshold.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 scores <- moderate(c(
   weather = "Such a lovely day today.",
   contact = "Call Ada Lovelace on 555 0199."
@@ -36,5 +36,5 @@ scores <- moderate(c(
 scores[scores$flagged, ]
 
 moderate(chat_complete("How do I treat a cold?"))
-\dontshow{\}) # examplesIf}
+}
 }

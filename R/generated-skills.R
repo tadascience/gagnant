@@ -46,13 +46,15 @@
 #' * `skill_delete()`: `NULL`, invisibly.
 #'
 #' @name skills
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' skill <- skill_create("review-r-code", list(
 #'   description = "Use it to review R code.",
 #'   body = "Check that each exported function has an example."
 #' ))
 #' skill_versions(skill)
 #' skill_delete(skill)
+#' }
 NULL
 
 #' @rdname skills

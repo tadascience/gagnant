@@ -18,7 +18,8 @@
 #' @return A numeric matrix with one row per text, in the same order. The names
 #'   of `text` are the names of the rows.
 #' @export
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' # the pages that are closest to a question
 #' pages <- ocr_pages(ocr("report.pdf"))
 #' x <- embeddings(pages$markdown)
@@ -28,6 +29,7 @@
 #'   tcrossprod(x, y) / tcrossprod(sqrt(rowSums(x^2)), sqrt(rowSums(y^2)))
 #' }
 #' pages$page[order(cosine(x, question), decreasing = TRUE)]
+#' }
 embeddings <- function(text, model = "mistral-embed", dimension = NULL, options = list()) {
   check_texts(text)
   check_string(model)

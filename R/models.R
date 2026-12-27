@@ -3,8 +3,10 @@
 #' @return A tibble with one row per model. The `model` column holds everything
 #'   that the API returned about it, including fields without their own column.
 #' @export
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' models()
+#' }
 models <- function() {
   resp_models(perform(req_models()))
 }

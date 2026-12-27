@@ -56,7 +56,7 @@ you need, or start a new chat for unrelated questions.
 }
 
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 doc <- ocr("report.pdf", include_image_base64 = TRUE)
 writeLines(ocr_markdown(doc), "report.md")
 ocr_pages(doc)
@@ -65,5 +65,5 @@ ocr_save_images(doc, ".")
 
 # text to send to a model, for example with the chat() method of an ellmer chat
 text <- ocr_markdown(doc, page_markers = TRUE)
-\dontshow{\}) # examplesIf}
+}
 }

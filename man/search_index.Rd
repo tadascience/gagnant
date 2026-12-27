@@ -120,7 +120,7 @@ of the index. For more, such as a range, give a filter as in the
 }
 
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 files <- list.files("penguins", full.names = TRUE)
 docs <- lapply(files, ocr)
 
@@ -137,5 +137,5 @@ chat_complete(
 )
 
 index_delete(index)
-\dontshow{\}) # examplesIf}
+}
 }

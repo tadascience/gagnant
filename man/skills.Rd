@@ -98,12 +98,12 @@ They work as for \link{prompts}.
 }
 
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 skill <- skill_create("review-r-code", list(
   description = "Use it to review R code.",
   body = "Check that each exported function has an example."
 ))
 skill_versions(skill)
 skill_delete(skill)
-\dontshow{\}) # examplesIf}
+}
 }

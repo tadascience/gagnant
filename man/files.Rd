@@ -85,7 +85,7 @@ several times.
 Files stay on Mistral's servers until they are deleted or expire.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 file <- file_upload("report.pdf")
 ocr(file)
 file_url(file, expiry = 1)
@@ -94,5 +94,5 @@ file_delete(file)
 # delete the files uploaded for OCR
 uploaded <- file_list(purpose = "ocr")
 for (file in uploaded$file) file_delete(file)
-\dontshow{\}) # examplesIf}
+}
 }

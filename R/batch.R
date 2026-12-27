@@ -62,7 +62,8 @@
 #' * `batch_delete()`: `NULL`, invisibly.
 #'
 #' @name batch
-#' @examplesIf FALSE
+#' @examples
+#' \dontrun{
 #' job <- batch_chat(
 #'   c(lyon = "Describe Lyon.", nantes = "Describe Nantes."),
 #'   system = "Answer in one sentence."
@@ -78,6 +79,7 @@
 #' docs <- batch_results(job)
 #' ocr_markdown(docs$result[[1]])
 #' batch_delete(job)
+#' }
 NULL
 
 #' @rdname batch

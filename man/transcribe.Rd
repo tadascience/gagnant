@@ -71,7 +71,7 @@ the API returned. It is invisible when \code{stream = TRUE}.
 }
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontrun{
 talk <- transcribe("talk.mp3", language = "en", context_bias = c("tidyverse", "httr2"))
 transcription_text(talk)
 
@@ -81,5 +81,5 @@ transcription_segments(interview)
 
 # the text can be used in a chat
 chat_complete("Summarise this talk in three points.", user = transcription_text(talk))
-\dontshow{\}) # examplesIf}
+}
 }
